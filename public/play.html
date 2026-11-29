@@ -36,6 +36,10 @@
         <span class="hud-label">💡 힌트</span>
         <strong><span id="hint-count-display">0</span> / 3</strong>
       </button>
+      <button id="btn-sound" class="hud-item hud-btn hud-sound" type="button" aria-pressed="true" title="배경음·효과음 켜기/끄기">
+        <span class="hud-label">🎵 소리</span>
+        <strong>🔊 켜짐</strong>
+      </button>
       <button id="btn-open-accuse" class="hud-item hud-btn hud-accuse" type="button" disabled>
         🔒 범인 지목까지 01:00
       </button>
@@ -131,6 +135,7 @@
           <span><i class="legend-dot" style="background: var(--accent);"></i>🔎 조사 가능</span>
           <span><i class="legend-dot" style="background: var(--danger);"></i>🔒 선행 단서 필요</span>
           <span><i class="legend-dot" style="background: var(--success);"></i>✔ 단서 획득 완료</span>
+          <span><i class="legend-dot" style="background: #2a8a8a;"></i>🔐 비밀번호·퍼즐</span>
         </div>
       </div>
 
@@ -250,6 +255,21 @@
     </div>
   </div>
 
+  <!-- 잠금 장치 모달: 번호 자물쇠 / 다이얼 자물쇠 / 순서 퍼즐 (play.js 가 채운다) -->
+  <div id="lock-modal" class="modal-backdrop">
+    <div class="modal-card lock-card">
+      <span id="lock-kind" class="login-badge">🔐 잠금 장치</span>
+      <h3 id="lock-title"></h3>
+      <p id="lock-prompt"></p>
+      <div id="lock-body" class="lock-body"></div>
+      <p id="lock-msg" class="lock-msg" role="status" aria-live="polite"></p>
+      <div class="modal-actions">
+        <button id="lock-cancel" type="button" class="btn">닫기</button>
+        <button id="lock-submit" type="button" class="btn btn-primary">🔓 열어 보기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 힌트 모달 -->
   <div id="hint-modal" class="modal-backdrop">
     <div class="modal-card">
@@ -281,6 +301,7 @@
     </div>
   </div>
 
+  <script defer src="./js/sound.js"></script>
   <script defer src="./js/play.js"></script>
 </body>
 </html>

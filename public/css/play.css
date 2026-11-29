@@ -77,6 +77,20 @@
   color: var(--accent);
 }
 
+.hud-sound {
+  min-width: 96px;
+}
+
+.hud-sound strong {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.hud-sound[aria-pressed="false"] strong {
+  color: var(--text-muted);
+}
+
 /* 범인 지목: HUD 오른쪽 끝의 빨간 버튼 */
 .hud-accuse {
   flex-direction: row;
@@ -1310,4 +1324,249 @@
   .msg {
     max-width: 92%;
   }
+}
+
+/* =================================================================
+   잠금 장치 모달: 번호 자물쇠 · 다이얼 자물쇠 · 순서 퍼즐
+================================================================== */
+.lock-card {
+  max-width: 560px;
+  border-color: var(--accent);
+}
+
+.lock-card.is-wrong {
+  animation: lockShake 0.42s ease;
+  border-color: var(--danger);
+}
+
+.lock-card.is-open {
+  animation: lockOpen 0.38s ease forwards;
+}
+
+@keyframes lockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes lockOpen {
+  to { transform: scale(1.04); opacity: 0; border-color: var(--success); }
+}
+
+.lock-body {
+  margin: 6px 0 10px;
+}
+
+.lock-msg {
+  min-height: 1.4em;
+  color: #ef6a71 !important;
+  font-weight: 700;
+}
+
+/* 번호 자물쇠 */
+.lock-screen {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.lock-cell {
+  width: 48px;
+  height: 58px;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  background: #050606;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #7dffb4;
+  text-shadow: 0 0 10px rgba(125, 255, 180, 0.6);
+}
+
+.lock-cell.filled {
+  border-color: var(--accent);
+}
+
+.lock-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 72px);
+  justify-content: center;
+  gap: 8px;
+}
+
+.lock-key {
+  height: 52px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #2a3030, #181c1c);
+  color: var(--text-main);
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #000;
+}
+
+.lock-key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #000;
+}
+
+.lock-text {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  background: #050606;
+  color: #7dffb4;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.lock-text:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* 다이얼 자물쇠 */
+.dial-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 96px;
+  padding: 10px 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1c2121, #0d1010);
+}
+
+.dial-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.dial-value {
+  min-width: 80px;
+  padding: 8px 6px;
+  border-radius: 4px;
+  background: #050606;
+  border: 1px solid var(--accent-deep);
+  color: var(--accent);
+  font-size: 1.05rem;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.dial-btn {
+  width: 44px;
+  height: 30px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: #222828;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.dial-btn:hover {
+  border-color: var(--accent);
+}
+
+/* 순서 퍼즐 */
+.seq-help {
+  font-size: 0.82rem !important;
+  margin-bottom: 8px !important;
+}
+
+.seq-pool {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.seq-card {
+  text-align: left;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--paper), var(--paper-dark));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.seq-slots {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.seq-slot {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 3px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.seq-slot.filled {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.seq-no {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #111;
+  font-weight: 900;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 현장: 비밀번호·퍼즐이 걸린 물건의 배지 */
+.scene-hotspot.state-code .hotspot-pulse {
+  background-color: #2a8a8a;
+  color: #fff;
+  animation: markerPulse 1.8s infinite;
+}
+
+.scene-hotspot.state-code .hotspot-label {
+  border-color: #4fb3a1;
+}
+
+@media (max-width: 560px) {
+  .lock-pad { grid-template-columns: repeat(3, 64px); }
+  .dial { min-width: 80px; }
 }

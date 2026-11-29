@@ -55,15 +55,34 @@ export function unlockByShow(rules, { suspectId, clueId, unlocked }) {
 }
 
 /**
+ * 잠금 장치(비밀번호·퍼즐)의 공개 정보. 정답(answer)은 절대 내보내지 않는다.
+ * kind: code(번호 자물쇠) | dial(다이얼 자물쇠) | sequence(순서 퍼즐)
+ */
+export function publicLock(lock) {
+  if (!lock) return null;
+  const { answer, ...rest } = lock; // eslint-disable-line no-unused-vars
+  return rest;
+}
+
+// 띄어쓰기·대소문자 차이는 정답으로 인정한다.
+const normalizeAnswer = (v) => String(v ?? "").replace(/\s+/g, "").toUpperCase();
+
+/**
  * 현장 조사.
  * status: NOTHING(아무것도 없음) | ALREADY(이미 얻음) | LOCKED(조건 부족) | UNLOCKED(새 단서)
+ *         CODE(잠금 장치: 비밀번호·퍼즐 입력 필요) | WRONG(입력이 틀림)
+ * code: 잠금 장치에 입력한 값. 없으면 잠금 장치를 보여 준다.
  */
-export function unlockByInvestigate(rules, { target, unlocked }) {
+export function unlockByInvestigate(rules, { target, unlocked, code }) {
   const have = new Set(unlocked);
   const rule = rules.find((r) => r.type === "investigate" && r.target === target);
   if (!rule) return { status: "NOTHING" };
   if (have.has(rule.clueId)) return { status: "ALREADY", clueId: rule.clueId };
   if (!hasAll(have, rule.requires)) return { status: "LOCKED" };
+  if (rule.lock) {
+    if (code == null || code === "") return { status: "CODE", lock: publicLock(rule.lock) };
+    if (normalizeAnswer(code) !== normalizeAnswer(rule.lock.answer)) return { status: "WRONG", lock: publicLock(rule.lock) };
+  }
   return { status: "UNLOCKED", clueId: rule.clueId };
 }
 
@@ -83,6 +102,11 @@ const CONFESSION_PATTERNS = [
   /(내가|제가)\s*(대장님?|한기주|그\s*사람)(을|를)?\s*(때렸|내리쳤|쳤|밀었|죽였)/,
   /(내가|제가)\s*(케이스|아이피스)[^.?!]{0,10}(때렸|내리쳤|휘둘렀)/,
   /(내가|제가)\s*(물|보온병)[^.?!]{0,10}(부었|뿌렸|얼렸)/,
+  /(내가|제가)\s*(봉투|공연비|돈)(을|를)?\s*(훔쳤|가져갔|꺼냈|숨겼)/,
+  /(내가|제가)\s*(셰프님?|문|걸쇠|냉동\s*창고)[^.?!]{0,12}(잠갔|가뒀|걸었|닫았)/,
+  /(내가|제가)\s*와인(을|를)?\s*(바꿔치|가짜로|빼돌|팔았)/,
+  /(내가|제가)\s*(등대지기|마도현|그\s*사람|어르신)(을|를)?\s*(밀었|떠밀|죽였)/,
+  /(내가|제가)\s*(신호|모스)[^.?!]{0,12}(보냈)/,
 ];
 export function looksLikeConfession(text) {
   return CONFESSION_PATTERNS.some((re) => re.test(String(text || "")));

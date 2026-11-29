@@ -660,6 +660,29 @@ h1, h2, h3, h4 {
   gap: 40px 28px;
 }
 
+/* 난이도 구분 제목 (그리드 한 줄 전체) */
+.difficulty-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 10px 0 -14px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-strong);
+  font-size: 1.35rem;
+  color: var(--text-main);
+}
+
+.difficulty-heading small {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.difficulty-heading:first-child {
+  margin-top: 0;
+}
+
 .episode-card {
   position: relative;
   color: var(--ink);
