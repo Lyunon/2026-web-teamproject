@@ -1,19 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateScore, canAccuse, createPlayClock } from '../public/js/scoring.js';
+import { calculateScore, canAccuse, createPlayClock, formatScore } from '../public/js/scoring.js';
 import { createSharePayload } from '../public/js/kakao-share-data.js';
 import accuse from '../api/accuse.js';
 import { loadCase } from '../api/_lib/caseStore.js';
-const points = (time, hints=0, correct=true) => calculateScore({isCorrect:correct,elapsedSeconds:time,hintCount:hints});
-for (const [seconds, expected] of [[60,1000],[599,1000],[600,1000],[601,800],[1079,800],[1080,650],[1081,650]]) {
-  test(`시간 경계 ${seconds}초 → ${expected}점`, () => assert.equal(points(seconds).score,expected));
+const points = (time, hints=0, correct=true, difficulty='보통') => calculateScore({isCorrect:correct,elapsedSeconds:time,hintCount:hints,difficulty});
+for (const [difficulty, seconds, expected] of [
+  ['쉬움',600,700],['쉬움',1200,400],['쉬움',61,969.5],
+  ['보통',600,790],['보통',1200,580],['보통',505,823.25],['보통',601,789.65],
+  ['어려움',600,850],['어려움',1800,550],['어려움',601,849.75],
+]) {
+  test(`${difficulty} ${seconds}초 → ${expected}점`, () => assert.equal(points(seconds,0,true,difficulty).score,expected));
 }
-test('힌트 회당 100점, 실패/과도한 감점의 최저 0점', () => {
-  assert.equal(points(60,1).score,900);
-  assert.equal(points(601,2).score,600);
-  assert.equal(points(1080,3).score,350);
-  assert.equal(points(1080,20).score,0);
+test('1초 차이도 점수에 드러남 (동점 방지)', () => {
+  assert.notEqual(points(300).score, points(301).score);
+  assert.equal(points(300).scoreCents - points(301).scoreCents, 35);
+});
+test('힌트 회당 100점, 정답 최저 100점, 오답 0점', () => {
+  assert.equal(points(505,1).score,723.25);
+  assert.equal(points(600,3,true,'어려움').score,550);
+  assert.equal(points(3000,0,true,'쉬움').score,100);
+  assert.equal(points(60,20).score,100);
   assert.equal(points(60,0,false).score,0);
+});
+test('알 수 없는 난이도는 보통 속도', () => assert.equal(points(600,0,true,undefined).score,790));
+test('점수 표시는 소수 둘째 자리 고정', () => {
+  assert.equal(formatScore(1000),'1,000.00'); assert.equal(formatScore(823.5),'823.50');
 });
 test('지목 경계 59초 거절, 60초 허용 및 잘못된 시간 거절', () => {
   assert.equal(canAccuse(59),false);assert.equal(canAccuse(60),true);
@@ -28,11 +40,11 @@ test('40초 저장 후 이어서 20초: 오프라인 시간 제외, 60초에서 
   const saved=JSON.parse(JSON.stringify({elapsedSeconds:clock(),hintCount:2}));
   now+=3600000;
   const resumed=createPlayClock(saved.elapsedSeconds,()=>now);
-  assert.equal(resumed(),60);assert.equal(points(resumed(),saved.hintCount).score,800);
+  assert.equal(resumed(),60);assert.equal(points(resumed(),saved.hintCount).score,779);
 });
 test('탭 타이머 호출이 늦어져도 실제 경과 시간으로 시간 감점', () => {
   let now=0;const clock=createPlayClock(590,()=>now);
-  now=11000;assert.equal(clock(),601);assert.equal(points(clock()).score,800);
+  now=11000;assert.equal(clock(),601);assert.equal(points(clock()).score,789.65);
 });
 test('새 게임은 저장된 시간과 별개로 0초부터 시작',()=>{
   const clock=createPlayClock(0,()=>1000);assert.equal(clock(),0);assert.equal(canAccuse(clock()),false);
@@ -49,14 +61,17 @@ test('API는 1분 미만/시간 누락 요청을 거절하고 정답을 노출�
     const r=await request({elapsedSeconds:seconds});assert.equal(r.status,400);assert.equal(r.data,undefined);
   }
 });
-test('API·결과 공통 계산·카카오 공유 점수 일치 (18분, 힌트 2회)',async()=>{
+test('API·결과 공통 계산·카카오 공유 점수 일치 (보통 18분, 힌트 2회)',async()=>{
   const r=await request({elapsedSeconds:1080,hintCount:2});
-  assert.equal(r.status,200);assert.equal(r.data.score,450);
-  assert.equal(r.data.base,1000);assert.equal(r.data.timePenalty,350);assert.equal(r.data.hintPenalty,200);
-  assert.equal(r.data.scoringVersion,2);
+  assert.equal(casePublic.difficulty,'보통');
+  assert.equal(r.status,200);assert.equal(r.data.score,422);
+  assert.equal(r.data.base,1000);assert.equal(r.data.timePenalty,378);assert.equal(r.data.hintPenalty,200);
+  assert.equal(r.data.scoringVersion,3);
   const calculated=points(1080,2);assert.equal(r.data.score,calculated.score);
   const share=createSharePayload({nickname:'탐정',caseTitle:'사건',isCorrect:true,finalScore:calculated.score,elapsedSeconds:1080,hintCount:2});
-  assert.match(share.text,/450점/);
+  assert.match(share.text,/422\.00점/);
+  const odd=createSharePayload({nickname:'탐정',caseTitle:'사건',isCorrect:true,finalScore:789.65,elapsedSeconds:601,hintCount:0});
+  assert.match(odd.text,/789\.65점/);
 });
 test('API 오답 0점',async()=>{
   const wrong=casePublic.suspects.find(s=>s.id!==caseSecret.culprit).id;

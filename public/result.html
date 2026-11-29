@@ -42,31 +42,31 @@
         <ul class="score-breakdown">
           <li class="score-row">
             <span>기본 사건 해결 점수</span>
-            <strong id="base-score-val">+1,000점</strong>
+            <strong id="base-score-val" style="white-space: nowrap;">+1,000.00점</strong>
           </li>
           <li class="score-row">
-            <span>⏱️ 해결 소요 시간 (<span id="elapsed-time-label">01:20</span>)</span>
-            <strong id="time-penalty-val" style="color: var(--danger);">-0점</strong>
+            <span>⏱️ 해결 소요 시간 (<span id="elapsed-time-label">01:20</span>)<small id="time-rate-label" style="display:block; font-size:0.75rem; color:var(--text-muted);">초당 -0.35점</small></span>
+            <strong id="time-penalty-val" style="color: var(--danger); white-space: nowrap;">-0.00점</strong>
           </li>
           <li class="score-row">
             <span>💡 힌트 사용 차감 (<span id="hint-used-label">0회</span> × -100점)</span>
-            <strong id="hint-penalty-val" style="color: var(--danger);">-0점</strong>
+            <strong id="hint-penalty-val" style="color: var(--danger); white-space: nowrap;">-0.00점</strong>
           </li>
         </ul>
 
         <div class="score-total-box">
           <span>최종 획득 점수</span>
-          <span id="final-score-val" class="score-total-value">1,000점</span>
+          <span id="final-score-val" class="score-total-value">1,000.00점</span>
         </div>
 
         <p style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
-          * 해결 점수 1,000점에서 10분까지 0점, 10분 초과~18분 미만 200점, 18분 이상 350점을 차감합니다. 힌트는 회당 100점 차감하며, 실패 및 최저 점수는 0점입니다.<br />
+          * 해결 점수 1,000점에서 수사 시간 1초마다 쉬움 0.50점 · 보통 0.35점 · 어려움 0.25점을 차감합니다. 힌트는 회당 100점 차감하며, 정답이면 최저 100점, 실패는 0점입니다.<br />
           * 랭킹에는 수사관마다 첫 번째 지목 기록만 반영되며, 정답일 때만 등록됩니다
         </p>
       </section>
 
       <!-- 오른쪽: 데이터베이스 연동 수사관 랭킹 보드 -->
-      <section class="ranking-card">
+      <section class="ranking-card" id="ranking-card">
         <h3>
           <span>🏆 수사관 명예의 전당</span>
           <span style="font-size: 0.78rem; color: var(--text-muted);">미리보기 · 예시 랭킹</span>
@@ -88,6 +88,55 @@
         </table>
       </section>
 
+      <!-- 수사 매뉴얼을 마쳤을 때: 랭킹 대신 실전 안내 -->
+      <section class="ranking-card guide-card" id="tutorial-guide" hidden>
+        <h3>
+          <span>📘 실전 수사 가이드</span>
+          <span style="font-size: 0.78rem; color: var(--text-muted);">매뉴얼 기록은 랭킹에 남지 않아요</span>
+        </h3>
+
+        <div class="guide-block">
+          <h4>📊 채점 기준</h4>
+          <table class="guide-table">
+            <thead><tr><th>항목</th><th>점수</th></tr></thead>
+            <tbody>
+              <tr><td>사건 해결 (정답)</td><td><strong>+1,000.00점</strong>에서 시작</td></tr>
+              <tr><td>⏱️ 수사 시간</td><td>1초마다 🟢 쉬움 −0.50 · 🟡 보통 −0.35 · 🔴 어려움 −0.25</td></tr>
+              <tr><td>💡 힌트</td><td>한 번에 −100점</td></tr>
+              <tr><td>최저 점수</td><td>정답이면 최소 100점 · 오답은 0점</td></tr>
+            </tbody>
+          </table>
+          <p class="guide-example">예) 보통 사건을 8분 25초에 풀고 힌트 1번 → 1000 − 176.75 − 100 = <strong>723.25점</strong></p>
+        </div>
+
+        <div class="guide-block">
+          <h4>🏆 랭킹 규칙</h4>
+          <ul class="guide-list">
+            <li>사건마다 랭킹이 따로 있어요.</li>
+            <li><b>첫 번째 지목만</b> 반영되고, <b>정답일 때만</b> 등록돼요. 신중하게 지목하세요!</li>
+            <li>점수가 같으면 더 빨리 푼 수사관이 위에 올라요.</li>
+          </ul>
+        </div>
+
+        <div class="guide-block">
+          <h4>🔐 잠금 장치 종류</h4>
+          <div class="guide-chips">
+            <span>🔢 번호 자물쇠</span><span>🎛️ 다이얼 자물쇠</span><span>🧩 순서 퍼즐</span><span>🔤 암호 해독</span>
+          </div>
+          <p class="guide-note">답은 언제나 <b>용의자의 진술</b>이나 <b>현장 단서</b> 속에 있어요. 틀려도 감점은 없어요.</p>
+        </div>
+
+        <div class="guide-block">
+          <h4>💡 고득점 요령</h4>
+          <ol class="guide-list">
+            <li>현장의 🔎 물건부터 빠르게 훑어 단서를 모으세요.</li>
+            <li>진술 속 <b>숫자·날짜·시간</b>은 잠금 장치의 열쇠일 수 있어요.</li>
+            <li>증거는 <b>관련 있는 사람</b>에게 제시해야 새 단서가 열려요.</li>
+            <li>거짓말과 어긋나는 증거를 찾으면 범인이 보여요. 힌트는 아껴 쓰세요.</li>
+          </ol>
+        </div>
+      </section>
+
     </div>
 
     <section class="share-card" aria-labelledby="share-title">
@@ -101,8 +150,8 @@
 
     <!-- 3. 하단 이동 버튼 -->
     <div class="result-actions">
-      <a href="./play.html" class="btn">🔄 이 사건 다시 수사하기</a>
-      <a href="./cases.html" class="btn btn-primary">📂 다른 사건 에피소드 고르기</a>
+      <a href="./play.html" class="btn" id="btn-retry-case">🔄 이 사건 다시 수사하기</a>
+      <a href="./cases.html" class="btn btn-primary" id="btn-pick-case">📂 다른 사건 에피소드 고르기</a>
     </div>
 
   </main>

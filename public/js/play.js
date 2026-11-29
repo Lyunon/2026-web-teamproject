@@ -3,6 +3,74 @@
 
 // 1. 배경 테마별 방 일러스트 SVG 템플릿 (저택 서재 / 미술관 전시실 / 특급열차 객실)
 const SCENE_THEME_BACKGROUNDS = {
+  // 튜토리얼: F5 수사본부 사무실의 밤
+  hq_office: `      <svg class="crime-scene-bg-svg" viewBox="0 0 1280 680" preserveAspectRatio="xMidYMid slice">
+      <defs>
+<linearGradient id="hqWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3a44"/><stop offset="1" stop-color="#1f272f"/></linearGradient>
+<linearGradient id="hqFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#171411"/></linearGradient>
+<linearGradient id="hqNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1424"/><stop offset="1" stop-color="#1c2a40"/></linearGradient>
+<linearGradient id="hqDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5a45"/><stop offset="1" stop-color="#3f3427"/></linearGradient>
+<linearGradient id="hqMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6770"/><stop offset="0.5" stop-color="#7b858e"/><stop offset="1" stop-color="#4b545c"/></linearGradient>
+<linearGradient id="hqFridge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5d8"/><stop offset="1" stop-color="#9aa3a8"/></linearGradient>
+<radialGradient id="hqLamp" cx="640" cy="0" r="720" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="rgba(255,236,190,0.22)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/></radialGradient>
+<radialGradient id="hqVig" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="rgba(0,0,0,0)"/><stop offset="1" stop-color="rgba(0,0,0,0.55)"/></radialGradient>
+<pattern id="hqTile" width="80" height="40" patternUnits="userSpaceOnUse"><rect width="80" height="40" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.2"/></pattern>
+      </defs>
+<rect width="1280" height="680" fill="url(#hqWall)"/>
+<rect y="455" width="1280" height="225" fill="url(#hqFloor)"/>
+<rect y="455" width="1280" height="225" fill="url(#hqTile)"/>
+<rect y="448" width="1280" height="9" fill="#11161b"/>
+<!-- 밤 창문 -->
+<rect x="40" y="70" width="230" height="250" fill="#1a2027"/>
+<rect x="52" y="82" width="206" height="226" fill="url(#hqNight)"/>
+<g fill="#ffd98a" opacity="0.7"><rect x="70" y="250" width="10" height="14"/><rect x="92" y="232" width="10" height="14"/><rect x="130" y="262" width="10" height="14"/><rect x="190" y="240" width="10" height="14"/><rect x="220" y="270" width="10" height="14"/></g>
+<path d="M52 300 L80 230 L110 300 Z M100 300 L150 210 L200 300 Z M180 300 L225 240 L258 300 Z" fill="#0a0f18"/>
+<circle cx="210" cy="120" r="16" fill="#f3ead0" opacity="0.85"/>
+<path d="M155 82V308M52 195H258" stroke="#1a2027" stroke-width="6"/>
+<g stroke="rgba(0,0,0,0.35)" stroke-width="3"><path d="M52 100H258M52 130H258M52 160H258"/></g>
+<!-- 화이트보드 -->
+<rect x="318" y="60" width="330" height="200" rx="4" fill="#6f7a82"/>
+<rect x="328" y="70" width="310" height="180" fill="#e9ecec"/>
+<text x="345" y="102" font-family="Nanum Pen Script, cursive" font-size="28" fill="#c3262e">반장님 생일 D-1 🎂</text>
+<text x="345" y="140" font-family="Nanum Pen Script, cursive" font-size="22" fill="#24418a">20:00 케이크 냉장고 보관</text>
+<text x="345" y="170" font-family="Nanum Pen Script, cursive" font-size="22" fill="#24418a">22:00 사라짐?!</text>
+<text x="345" y="205" font-family="Nanum Pen Script, cursive" font-size="22" fill="#222">남은 사람: 신입 · 청소반장 · 선임</text>
+<circle cx="600" cy="110" r="18" fill="none" stroke="#c3262e" stroke-width="3"/>
+<rect x="328" y="250" width="310" height="8" fill="#555f66"/>
+<!-- 시계 -->
+<circle cx="745" cy="95" r="34" fill="#151a1f"/><circle cx="745" cy="95" r="29" fill="#e8e3d4"/>
+<path d="M745 95V74M745 95L758 101" stroke="#111" stroke-width="3" stroke-linecap="round"/>
+<!-- 냉장고 -->
+<rect x="728" y="180" width="150" height="275" rx="8" fill="url(#hqFridge)"/>
+<path d="M728 285H878" stroke="#7f878c" stroke-width="3"/>
+<rect x="852" y="210" width="8" height="55" rx="3" fill="#6b7378"/><rect x="852" y="300" width="8" height="70" rx="3" fill="#6b7378"/>
+<rect x="752" y="205" width="40" height="30" fill="#ffe27a" transform="rotate(-6 772 220)"/>
+<text x="757" y="226" font-family="Nanum Pen Script, cursive" font-size="14" fill="#333" transform="rotate(-6 772 220)">손대지 마!</text>
+<ellipse cx="803" cy="458" rx="90" ry="10" fill="rgba(0,0,0,0.4)"/>
+<!-- 사물함 -->
+<g>
+<rect x="935" y="140" width="300" height="315" fill="#262d33"/>
+<g fill="url(#hqMetal)" stroke="#2b3238" stroke-width="2">
+<rect x="942" y="148" width="68" height="300"/><rect x="1015" y="148" width="68" height="300"/><rect x="1088" y="148" width="68" height="300"/><rect x="1161" y="148" width="68" height="300"/>
+</g>
+<g fill="#2b3238"><rect x="955" y="170" width="42" height="4"/><rect x="955" y="180" width="42" height="4"/><rect x="1028" y="170" width="42" height="4"/><rect x="1028" y="180" width="42" height="4"/><rect x="1101" y="170" width="42" height="4"/><rect x="1101" y="180" width="42" height="4"/><rect x="1174" y="170" width="42" height="4"/><rect x="1174" y="180" width="42" height="4"/></g>
+<g fill="#d9c48e"><rect x="960" y="210" width="32" height="14"/><rect x="1033" y="210" width="32" height="14"/><rect x="1106" y="210" width="32" height="14"/><rect x="1179" y="210" width="32" height="14"/></g>
+<g fill="#1b1f23"><rect x="996" y="290" width="8" height="26" rx="2"/><rect x="1069" y="290" width="8" height="26" rx="2"/><rect x="1142" y="290" width="8" height="26" rx="2"/><rect x="1215" y="290" width="8" height="26" rx="2"/></g>
+</g>
+<!-- 책상들 -->
+<rect x="70" y="395" width="420" height="22" fill="url(#hqDesk)"/>
+<rect x="85" y="417" width="14" height="110" fill="#2e261d"/><rect x="460" y="417" width="14" height="110" fill="#2e261d"/>
+<rect x="330" y="417" width="130" height="95" fill="#4a3d2e"/><path d="M330 450H460M330 482H460" stroke="#2e261d" stroke-width="3"/>
+<rect x="120" y="330" width="120" height="70" rx="4" fill="#15191d"/><rect x="128" y="337" width="104" height="54" fill="#2c4a5e"/>
+<rect x="172" y="400" width="16" height="0" fill="#15191d"/>
+<g fill="#e7dfcb"><rect x="270" y="380" width="60" height="14" transform="rotate(-4 300 387)"/><rect x="275" y="372" width="60" height="12" transform="rotate(3 305 378)"/></g>
+<rect x="400" y="368" width="22" height="28" rx="3" fill="#a8161f"/>
+<rect x="540" y="430" width="160" height="18" fill="url(#hqDesk)"/>
+<rect x="552" y="448" width="12" height="90" fill="#2e261d"/><rect x="676" y="448" width="12" height="90" fill="#2e261d"/>
+<rect x="580" y="395" width="70" height="36" rx="3" fill="#1b2025"/>
+<rect width="1280" height="680" fill="url(#hqLamp)"/>
+<rect width="1280" height="680" fill="url(#hqVig)"/>
+      </svg>`,
   mansion_study: `
       <svg class="crime-scene-bg-svg" viewBox="0 0 1280 680" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -1250,7 +1318,17 @@ const SUSPECT_FIGURES = {
 };
 
 // 2-2. 에피소드별 소리 (public/js/sound.js). 배경음 1개 + 상황별 효과음. 사건 분위기에 맞춰 고른다.
+// 튜토리얼 인물은 기존 그림을 재사용한다.
+SUSPECT_FIGURES.rookie = SUSPECT_FIGURES.assistant;
+SUSPECT_FIGURES.janitor = SUSPECT_FIGURES.innkeeper;
+SUSPECT_FIGURES.senior = SUSPECT_FIGURES.caretaker;
+
 const EPISODE_SOUND = {
+  // 튜토리얼: 가벼운 째깍 시계, 밝은 효과음
+  'tutorial-000': {
+    bgm: 'clock',
+    sfx: { clue: 'chime', locked: 'buzz', message: 'blip', hint: 'sparkle', accuse: 'gavel', success: 'fanfare', fail: 'descend' },
+  },
   // 폭우 속 저택 독살: 빗소리와 천둥, 고전 추리물 같은 타자기·판사봉·도장
   'mansion-001': {
     bgm: 'rain',
@@ -1286,6 +1364,20 @@ const DEFAULT_SOUND = { bgm: 'clock', sfx: {} };
 
 // 3. 에피소드별 현장 배치 (사건 JSON 에 scene 이 없을 때 쓰는 기본 배치)
 const EPISODES_DB = {
+  'tutorial-000': {
+    id: 'tutorial-000',
+    public: {
+      title: '수사 매뉴얼 · 사라진 생일 케이크',
+      roomTitle: 'F5 수사본부 사무실 (훈련)',
+      sceneTheme: 'hq_office',
+      hotspots: [
+        { mode: 'clue', clueId: 'k01', iconType: 'schedule_sheet', label: '📋 사건 개요 화이트보드', x: 31, y: 12 },
+        { mode: 'investigate', target: 'office_fridge', clueId: 'k02', iconType: 'freezer_door', label: '🧊 사무실 냉장고', x: 58, y: 36 },
+        { mode: 'investigate', target: 'senior_desk', clueId: 'k06', iconType: 'drawer', label: '🍪 선임 형사의 책상', x: 24, y: 58 },
+        { mode: 'investigate', target: 'rookie_locker', clueId: 'k04', iconType: 'school_locker', label: '🔐 신입 형사의 사물함', x: 82, y: 33, lock: true }
+      ]
+    },
+  },
   'mansion-001': {
     id: 'mansion-001',
     public: {
@@ -1459,6 +1551,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   let elapsedSeconds = 0;
   let investigating = false;
   let asking = false;
+  let IS_TUTORIAL = false; // 수사 매뉴얼(튜토리얼) 사건: 저장·이어하기 없음, 1분 제한 없음, 랭킹 없음
+  const accuseOk = (sec) => (IS_TUTORIAL ? validCount(sec) : canAccuse(sec));
+  let currentScreen = document.querySelector('.screen.active')?.id?.replace('screen-', '') || 'scene';
 
   // ---------- 작은 도우미 ----------
   function mk(tag, className, text) {
@@ -1527,7 +1622,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
   }
   function save() {
-    if (!ready) return;
+    if (!ready || IS_TUTORIAL) return;
     const s = snapshot();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...s, savedAt: Date.now() }));
@@ -1585,7 +1680,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateTimer() {
     if (clock && !finished) elapsedSeconds = clock();
     if (timerDisplay) timerDisplay.textContent = formatTime(elapsedSeconds);
-    const enabled = ready && canAccuse(elapsedSeconds) && !finished;
+    const enabled = ready && accuseOk(elapsedSeconds) && !finished;
     if (accuseButton) {
       accuseButton.disabled = !enabled;
       accuseButton.textContent = enabled ? '🚨 범인 지목하기' :
@@ -1607,6 +1702,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ---------- 화면 전환 ----------
   function switchScreen(key) {
     if (!screens[key]) return;
+    currentScreen = key;
     Object.keys(screens).forEach((k) => screens[k].el.classList.toggle('active', k === key));
     $('current-screen-badge').textContent = `현재 화면: ${screens[key].label}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1616,8 +1712,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // ---------- 목록 항목 ----------
-  function selectableItem({ icon, strong, sub, selected, onClick, onInfo }) {
+  function selectableItem({ icon, strong, sub, selected, onClick, onInfo, id }) {
     const li = document.createElement('li');
+    if (id) li.dataset.id = id; // 수사 매뉴얼이 가리킬 항목을 찾을 때 쓴다
     const btn = mk('button', `selectable-item${selected ? ' selected' : ''}`);
     btn.type = 'button';
     const left = document.createElement('span');
@@ -1644,6 +1741,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     view.hotspots.forEach((hs) => {
       const btn = mk('button', 'scene-hotspot');
       btn.type = 'button';
+      btn.dataset.spot = hs.target || hs.clueId || '';
       btn.style.left = `${hs.x}%`;
       btn.style.top = `${hs.y}%`;
       const done = hs.mode === 'clue' || investigatedTargets.has(hs.target);
@@ -2014,7 +2112,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     list.innerHTML = '';
     suspects.forEach((s) => {
       list.appendChild(selectableItem({
-        icon: '👤', strong: s.name, sub: s.role, selected: s.id === currentSuspectId,
+        icon: '👤', strong: s.name, sub: s.role, selected: s.id === currentSuspectId, id: s.id,
         onClick: () => {
           currentSuspectId = s.id;
           renderInterrogateSuspects();
@@ -2072,7 +2170,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const c = allCluesMap[cid];
       if (!c) return;
       list.appendChild(selectableItem({
-        icon: '📌', strong: c.title, sub: c.location, selected: selectedClueIdForChat === cid,
+        icon: '📌', strong: c.title, sub: c.location, selected: selectedClueIdForChat === cid, id: cid,
         onClick: () => selectClueForChat(cid),
         onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id), 'interrogate'),
       }));
@@ -2244,7 +2342,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   accuseButton?.addEventListener('click', () => {
     updateTimer();
-    if (ready && canAccuse(elapsedSeconds) && !finished) {
+    if (ready && accuseOk(elapsedSeconds) && !finished) {
       play('accuse');
       accuseModal.classList.add('open');
     }
@@ -2255,7 +2353,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('accuse-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     updateTimer();
-    if (accusing || !ready || !canAccuse(elapsedSeconds) || finished) return;
+    if (accusing || !ready || !accuseOk(elapsedSeconds) || finished) return;
     const checked = document.querySelector('input[name="accused_suspect"]:checked');
     if (!checked) return;
     accusing = true;
@@ -2271,6 +2369,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         playerUid: uid,
         caseId: CASE_ID,
         caseTitle: startData.title,
+        tutorial: IS_TUTORIAL,
+        difficulty: startData.difficulty ?? r.difficulty ?? null,
         accusedSuspect: suspectLabel(checked.value),
         isCorrect: r.correct,
         base: r.base,
@@ -2317,9 +2417,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   suspects = startData.suspects || [];
+  IS_TUTORIAL = startData.tutorial === true;
   addClues(startData.clues);
   suspects.forEach((s) => { chatLogs[s.id] = []; apiHistory[s.id] = []; });
-  await restoreLatest();
+  if (IS_TUTORIAL) ready = true; // 매뉴얼은 매번 처음부터 (이어하기를 묻지 않는다)
+  else await restoreLatest();
   clock = createPlayClock(elapsedSeconds);
   updateTimer();
   let lastSavedSecond = elapsedSeconds;
@@ -2359,6 +2461,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('chat-target-name').textContent = `${suspects[0].name} (${suspects[0].role})`;
   }
   toast(`✨ [${startData.title}] 현장이 로드되었습니다! 화면 속 물건을 클릭해 단서를 수집하세요.`);
+
+  // 수사 매뉴얼: 코치 화면(tutorial.js)이 읽을 수 있게 현재 상태만 읽기 전용으로 알려 준다.
+  if (IS_TUTORIAL) {
+    window.F5Game = {
+      has: (id) => unlockedClueIds.has(id),
+      screen: () => currentScreen,
+      suspect: () => currentSuspectId,
+      selectedClue: () => selectedClueIdForChat,
+      asking: () => asking,
+      investigating: () => investigating,
+      goto: (key) => switchScreen(key),
+    };
+    import('./tutorial.js').then((m) => m.startTutorial()).catch((err) => console.warn('[tutorial]', err));
+  }
 
   // 배경음: 브라우저 정책상 첫 클릭 전에는 소리가 나지 않을 수 있다 (sound.js 가 첫 클릭에서 이어서 재생한다).
   const soundBtn = $('btn-sound');

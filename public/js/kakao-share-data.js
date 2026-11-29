@@ -5,6 +5,8 @@ export const SDK_URL = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js'
 export const SDK_INTEGRITY = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
 
 function integer(value) { return Number.isSafeInteger(value) && value >= 0; }
+// 점수는 소수 둘째 자리까지 허용한다 (채점 v3).
+function scoreValue(value) { return Number.isFinite(value) && value >= 0 && Number.isSafeInteger(Math.round(value * 100)) && Math.abs(value * 100 - Math.round(value * 100)) < 1e-6; }
 function cleanText(value, length) {
   if (typeof value !== 'string') throw new Error('공유할 정보가 올바르지 않습니다.');
   const text = value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim();
@@ -24,7 +26,7 @@ export function canShareResult(stored, uid, displayed) {
     && stored.isMotiveCorrect === displayed.isMotiveCorrect);
 }
 export function createSharePayload({ nickname, caseTitle, isCorrect, finalScore, elapsedSeconds, hintCount }) {
-  if (typeof isCorrect !== 'boolean' || ![finalScore, elapsedSeconds, hintCount].every(integer)) {
+  if (typeof isCorrect !== 'boolean' || !scoreValue(finalScore) || ![elapsedSeconds, hintCount].every(integer)) {
     throw new Error('게임 결과를 확인할 수 없어 공유하지 못했습니다.');
   }
   const minutes = Math.floor(elapsedSeconds / 60);
@@ -36,7 +38,7 @@ export function createSharePayload({ nickname, caseTitle, isCorrect, finalScore,
       `${cleanText(nickname, 12)} 탐정의 도전`,
       `사건: ${cleanText(caseTitle, 60)}`,
       `결과: ${isCorrect ? '사건 해결 성공!' : '사건 해결 실패 · 다시 도전!'}`,
-      `최종 점수: ${finalScore.toLocaleString('ko-KR')}점`,
+      `최종 점수: ${finalScore.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}점`,
       `소요 시간: ${minutes}분 ${seconds}초 · 힌트: ${hintCount}회`,
       '나보다 높은 점수에 도전해 보세요!',
     ].join('\n'),
