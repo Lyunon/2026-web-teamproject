@@ -186,7 +186,7 @@
           </div>
 
           <div class="section-panel" style="flex: 1;">
-            <h3>📌 제시할 단서 선택 (show)</h3>
+            <h3><span>📌 제시할 단서</span><span>🔍 누르면 내용 보기</span></h3>
             <ul id="interrogate-clue-list" class="item-list"></ul>
           </div>
         </div>
@@ -212,12 +212,11 @@
           <div id="chat-messages" class="chat-messages"></div>
 
           <div class="selected-clue-banner">
-            <span id="selected-clue-indicator">현재 선택된 제시 단서: 없음 (일반 질문 ask)</span>
-            <span id="suspect-keyword-tip" style="font-size: 0.78rem; color: var(--text-muted);"></span>
+            <div id="selected-clue-indicator" class="selected-clue-detail" aria-live="polite"></div>
           </div>
 
           <form id="chat-form" class="chat-input-form">
-            <input type="text" id="chat-input" placeholder="용의자에게 질문하거나 왼쪽 아래에서 단서를 선택한 뒤 전송하세요..." autocomplete="off" required />
+            <input type="text" id="chat-input" placeholder="질문을 입력하세요. 단서를 골랐다면 질문 없이 보내도 돼요." autocomplete="off" maxlength="300" />
             <button id="btn-chat-submit" type="submit" class="btn btn-primary">전송</button>
           </form>
         </div>
