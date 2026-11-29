@@ -1573,16 +1573,15 @@
 
 /* ---------- 수사 매뉴얼 코치 ---------- */
 #coach-root { position: fixed; inset: 0; z-index: 5000; pointer-events: none; }
-#coach-root.is-dim { background: rgba(5, 6, 8, 0.62); }
-.coach-block { position: fixed; display: none; pointer-events: auto; background: transparent; }
+#coach-root.is-dim .coach-block { background: rgba(5, 6, 8, 0.66); }
+.coach-block { position: fixed; display: none; pointer-events: auto; background: rgba(5, 6, 8, 0.66); }
 .coach-hole {
   position: fixed; display: none; pointer-events: none; border-radius: 10px;
   border: 3px solid var(--accent);
-  box-shadow: 0 0 0 9999px rgba(5, 6, 8, 0.62), 0 0 24px 4px rgba(232, 185, 35, 0.55);
-  transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+  box-shadow: 0 0 24px 4px rgba(232, 185, 35, 0.55);
   animation: coachGlow 1.6s ease-in-out infinite;
 }
-@keyframes coachGlow { 50% { box-shadow: 0 0 0 9999px rgba(5, 6, 8, 0.62), 0 0 34px 10px rgba(232, 185, 35, 0.75); } }
+@keyframes coachGlow { 50% { box-shadow: 0 0 34px 10px rgba(232, 185, 35, 0.75); } }
 .coach-pointer {
   position: fixed; display: none; font-size: 30px; pointer-events: none;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); animation: coachTap 1s ease-in-out infinite;

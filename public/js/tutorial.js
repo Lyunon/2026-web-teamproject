@@ -240,7 +240,12 @@ export function startTutorial() {
   });
   // 다시 보기 중이면 [다음]으로 한 단계씩 돌아오고, 지금 단계에서는 설명 단계만 [다음]으로 넘긴다.
   nextBtn.addEventListener('click', () => { if (reviewing() || steps[i].next) go(i + 1); });
-  prevBtn.addEventListener('click', () => { if (i > 0) go(i - 1); });
+  prevBtn.addEventListener('click', () => {
+    if (i <= 0) return;
+    // 열려 있는 게임 창(범인 지목, 단서, 잠금 장치)은 닫고 설명을 다시 보여 준다. 창은 다시 열면 되고 진행 상태는 그대로다.
+    document.querySelectorAll('.modal-backdrop.open, .evidence-Popup-backdrop.open').forEach((m) => m.classList.remove('open'));
+    go(i - 1);
+  });
 
   function go(n) {
     i = Math.max(0, Math.min(n, steps.length - 1));
@@ -272,21 +277,16 @@ export function startTutorial() {
     const pad = 8;
     let r = el ? el.getBoundingClientRect() : null;
     if (r && (r.width === 0 || r.height === 0)) r = null;
-    // 구멍 + 바깥 클릭 막기 (설명 단계는 카드 말고 전부 막는다)
-    if (r && !info) {
+    // 구멍 + 바깥 클릭 막기. 구멍 둘레 네 판이 화면을 어둡게 하고 클릭을 막는다.
+    // 설명만 보는 단계에서는 구멍 자체도 클릭을 막는다.
+    if (r) {
       const x = Math.max(0, r.left - pad), y = Math.max(0, r.top - pad);
       const x2 = Math.min(W, r.right + pad), y2 = Math.min(H, r.bottom + pad);
-      Object.assign(hole.style, { display: 'block', left: `${x}px`, top: `${y}px`, width: `${x2 - x}px`, height: `${y2 - y}px` });
+      Object.assign(hole.style, { display: 'block', left: `${x}px`, top: `${y}px`, width: `${x2 - x}px`, height: `${y2 - y}px`, pointerEvents: info ? 'auto' : 'none' });
       Object.assign(blocks.top.style, { display: 'block', left: '0', top: '0', width: `${W}px`, height: `${y}px` });
-      Object.assign(blocks.bottom.style, { display: 'block', left: '0', top: `${y2}px`, width: `${W}px`, height: `${H - y2}px` });
+      Object.assign(blocks.bottom.style, { display: 'block', left: '0', top: `${y2}px`, width: `${W}px`, height: `${Math.max(0, H - y2)}px` });
       Object.assign(blocks.left.style, { display: 'block', left: '0', top: `${y}px`, width: `${x}px`, height: `${y2 - y}px` });
-      Object.assign(blocks.right.style, { display: 'block', left: `${x2}px`, top: `${y}px`, width: `${W - x2}px`, height: `${y2 - y}px` });
-      root.classList.remove('is-dim');
-    } else if (r) {
-      // 설명 단계: 대상을 비추되 클릭은 막는다
-      Object.assign(hole.style, { display: 'block', left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + pad * 2}px`, height: `${r.height + pad * 2}px` });
-      Object.assign(blocks.top.style, { display: 'block', left: '0', top: '0', width: `${W}px`, height: `${H}px` });
-      ['bottom', 'left', 'right'].forEach((k) => { blocks[k].style.display = 'none'; });
+      Object.assign(blocks.right.style, { display: 'block', left: `${x2}px`, top: `${y}px`, width: `${Math.max(0, W - x2)}px`, height: `${y2 - y}px` });
       root.classList.remove('is-dim');
     } else {
       hole.style.display = 'none';
