@@ -42,25 +42,25 @@
         <ul class="score-breakdown">
           <li class="score-row">
             <span>기본 사건 해결 점수</span>
-            <strong id="base-score-val">+1,000점</strong>
+            <strong id="base-score-val" style="white-space: nowrap;">+1,000.00점</strong>
           </li>
           <li class="score-row">
-            <span>⏱️ 해결 소요 시간 (<span id="elapsed-time-label">01:20</span>)</span>
-            <strong id="time-penalty-val" style="color: var(--danger);">-0점</strong>
+            <span>⏱️ 해결 소요 시간 (<span id="elapsed-time-label">01:20</span>)<small id="time-rate-label" style="display:block; font-size:0.75rem; color:var(--text-muted);">초당 -0.35점</small></span>
+            <strong id="time-penalty-val" style="color: var(--danger); white-space: nowrap;">-0.00점</strong>
           </li>
           <li class="score-row">
             <span>💡 힌트 사용 차감 (<span id="hint-used-label">0회</span> × -100점)</span>
-            <strong id="hint-penalty-val" style="color: var(--danger);">-0점</strong>
+            <strong id="hint-penalty-val" style="color: var(--danger); white-space: nowrap;">-0.00점</strong>
           </li>
         </ul>
 
         <div class="score-total-box">
           <span>최종 획득 점수</span>
-          <span id="final-score-val" class="score-total-value">1,000점</span>
+          <span id="final-score-val" class="score-total-value">1,000.00점</span>
         </div>
 
         <p style="margin-top: 14px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
-          * 해결 점수 1,000점에서 10분까지 0점, 10분 초과~18분 미만 200점, 18분 이상 350점을 차감합니다. 힌트는 회당 100점 차감하며, 실패 및 최저 점수는 0점입니다.<br />
+          * 해결 점수 1,000점에서 수사 시간 1초마다 쉬움 0.50점 · 보통 0.35점 · 어려움 0.25점을 차감합니다. 힌트는 회당 100점 차감하며, 정답이면 최저 100점, 실패는 0점입니다.<br />
           * 랭킹에는 수사관마다 첫 번째 지목 기록만 반영되며, 정답일 때만 등록됩니다
         </p>
       </section>

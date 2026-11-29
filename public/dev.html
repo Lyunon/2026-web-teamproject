@@ -261,7 +261,7 @@ function renderResult() {
     ? "정답입니다. 범인은 " + suspectName(r.culprit) + "입니다."
     : "틀렸습니다.";
   const sc = document.createElement("div");
-  sc.textContent = "점수 " + r.score + " (범인 " + r.base + " - 힌트 감점 " + r.penalty + ")";
+  sc.textContent = "점수 " + Number(r.score).toFixed(2) + " (기본 " + r.base + " - 시간 감점 " + Number(r.timePenalty).toFixed(2) + " - 힌트 감점 " + r.hintPenalty + ")";
   const pre = document.createElement("pre");
   pre.textContent = r.solutionExplain;
   box.append(h, sc, pre);

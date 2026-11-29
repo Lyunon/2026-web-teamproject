@@ -2271,6 +2271,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         playerUid: uid,
         caseId: CASE_ID,
         caseTitle: startData.title,
+        difficulty: startData.difficulty ?? r.difficulty ?? null,
         accusedSuspect: suspectLabel(checked.value),
         isCorrect: r.correct,
         base: r.base,

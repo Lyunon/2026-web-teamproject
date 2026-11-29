@@ -5,7 +5,7 @@ const result = { nickname:'이원준1', caseTitle:'송림 저택의 마지막 �
 const stored = { ...result, playerUid:'user-1', isMethodCorrect:true, isMotiveCorrect:true };
 test('닉네임/점수/기록을 표시하고 모바일과 PC 모두 운영 사이트로 연결', () => {
   const p = createSharePayload(result);
-  assert.equal(p.objectType,'text'); assert.match(p.text,/이원준1/); assert.match(p.text,/1,250점/);
+  assert.equal(p.objectType,'text'); assert.match(p.text,/이원준1/); assert.match(p.text,/1,250\.00점/);
   assert.match(p.text,/3분 20초/); assert.match(p.text,/힌트: 1회/);
   assert.equal(p.link.webUrl,GAME_URL); assert.equal(p.link.mobileWebUrl,GAME_URL);
   assert.equal(p.buttonTitle,'나도 도전하기');
@@ -18,7 +18,7 @@ test('실패 결과와 0점도 정확하게 공유', () => {
   const p=createSharePayload({...result,isCorrect:false,finalScore:0});assert.match(p.text,/해결 실패/);assert.match(p.text,/0점/);
 });
 test('잘못된 숫자와 빈 제목은 공유 거절', () => {
-  for(const value of [NaN, Infinity, -1, 0.5, '100']) assert.throws(()=>createSharePayload({...result,finalScore:value}));
+  for(const value of [NaN, Infinity, -1, 0.555, '100']) assert.throws(()=>createSharePayload({...result,finalScore:value}));
   assert.throws(()=>createSharePayload({...result,caseTitle:''}));
 });
 test('긴 제목과 줄바꿈을 정리하여 텍스트 템플릿 길이 유지', () => {

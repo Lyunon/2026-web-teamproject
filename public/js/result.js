@@ -31,9 +31,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const verdictSubEl = document.getElementById('verdict-subtitle');
   const scoreStatusBadge = document.getElementById('score-status-badge');
 
-  const { calculateScore } = await import('./scoring.js');
+  const { calculateScore, formatScore, decayPerSecond } = await import('./scoring.js');
+  const difficulty = stored?.difficulty;
   const { base: baseScore, timePenalty, hintPenalty, score: finalScore } =
-    calculateScore({ isCorrect, elapsedSeconds, hintCount });
+    calculateScore({ isCorrect, elapsedSeconds, hintCount, difficulty });
 
   // URL 값이 들어가므로 innerHTML 대신 텍스트 노드로 넣는다.
   if (isCorrect) {
@@ -58,12 +59,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     scoreStatusBadge.textContent = '수사 실패 (오답)';
   }
 
-  document.getElementById('base-score-val').textContent = `+${baseScore.toLocaleString()}점 (사건 해결)`;
+  const rate = decayPerSecond(difficulty);
+  document.getElementById('base-score-val').textContent = `+${formatScore(baseScore)}점 (사건 해결)`;
   document.getElementById('elapsed-time-label').textContent = formatTime(elapsedSeconds);
-  document.getElementById('time-penalty-val').textContent = `-${timePenalty.toLocaleString()}점`;
+  const rateLabel = document.getElementById('time-rate-label');
+  if (rateLabel) rateLabel.textContent = `${difficulty ? difficulty + ' · ' : ''}초당 -${rate.toFixed(2)}점`;
+  document.getElementById('time-penalty-val').textContent = `-${formatScore(timePenalty)}점`;
   document.getElementById('hint-used-label').textContent = `${hintCount}회`;
-  document.getElementById('hint-penalty-val').textContent = `-${hintPenalty.toLocaleString()}점`;
-  document.getElementById('final-score-val').textContent = `${finalScore.toLocaleString()}점`;
+  document.getElementById('hint-penalty-val').textContent = `-${formatScore(hintPenalty)}점`;
+  document.getElementById('final-score-val').textContent = `${formatScore(finalScore)}점`;
 
   // ---------- 랭킹 (서버) ----------
   const tbody = document.getElementById('ranking-tbody');
@@ -83,7 +87,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     [`${r.rank}위`, r.isMe ? `${r.nickname} [나]` : r.nickname, formatTime(r.elapsedSeconds), `${r.hintCount}회`]
       .forEach((t) => { const td = document.createElement('td'); td.textContent = t; tr.appendChild(td); });
     const td = document.createElement('td');
-    td.appendChild(strong(`${Number(r.score).toLocaleString()}점`));
+    td.appendChild(strong(`${formatScore(r.score)}점`));
     tr.appendChild(td);
     return tr;
   }
