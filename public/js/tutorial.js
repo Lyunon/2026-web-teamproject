@@ -201,7 +201,9 @@ export function startTutorial() {
   const steps = buildSteps(G);
   const indexOf = (name) => steps.findIndex((s) => s.name === name);
   let i = 0;
-  let entered = -1;
+  let entered = '';
+  let maxReached = 0; // 지금까지 도달한 가장 먼 단계. 이보다 앞이면 '다시 보기' 중이다.
+  const reviewing = () => i < maxReached;
   let collapsed = false;
 
   const root = document.createElement('div');
@@ -218,7 +220,7 @@ export function startTutorial() {
         <span class="coach-tools"><button type="button" class="coach-fold">접기</button><button type="button" class="coach-quit">매뉴얼 끝내기</button></span></div>
       <h4 class="coach-title"></h4>
       <div class="coach-body"></div>
-      <div class="coach-actions"><button type="button" class="btn btn-primary btn-sm coach-next"></button></div>
+      <div class="coach-actions"><button type="button" class="btn coach-prev">◀ 이전</button><button type="button" class="btn btn-primary coach-next"></button></div>
     </div>`;
   document.body.appendChild(root);
   const hole = root.querySelector('.coach-hole');
@@ -226,6 +228,7 @@ export function startTutorial() {
   const card = root.querySelector('.coach-card');
   const blocks = Object.fromEntries([...root.querySelectorAll('.coach-block')].map((b) => [b.dataset.side, b]));
   const nextBtn = root.querySelector('.coach-next');
+  const prevBtn = root.querySelector('.coach-prev');
 
   root.querySelector('.coach-quit').addEventListener('click', () => {
     if (confirm('수사 매뉴얼을 끝내고 사건 목록으로 돌아갈까요?')) location.href = './cases.html';
@@ -235,21 +238,25 @@ export function startTutorial() {
     card.classList.toggle('is-collapsed', collapsed);
     root.querySelector('.coach-fold').textContent = collapsed ? '펼치기' : '접기';
   });
-  nextBtn.addEventListener('click', () => { if (steps[i].next) go(i + 1); });
+  // 다시 보기 중이면 [다음]으로 한 단계씩 돌아오고, 지금 단계에서는 설명 단계만 [다음]으로 넘긴다.
+  nextBtn.addEventListener('click', () => { if (reviewing() || steps[i].next) go(i + 1); });
+  prevBtn.addEventListener('click', () => { if (i > 0) go(i - 1); });
 
   function go(n) {
     i = Math.max(0, Math.min(n, steps.length - 1));
     tick();
   }
 
-  function enter(step) {
-    entered = i;
-    step.enter?.();
-    card.querySelector('.coach-step').textContent = `STEP ${i + 1} / ${steps.length}`;
+  function enter(step, review) {
+    entered = `${i}:${review}`;
+    if (!review) step.enter?.();
+    card.classList.toggle('is-review', review);
+    card.querySelector('.coach-step').textContent = `STEP ${i + 1} / ${steps.length}${review ? ' · 다시 보기' : ''}`;
     card.querySelector('.coach-title').textContent = step.title;
     card.querySelector('.coach-body').innerHTML = step.html; // 이 파일에 적힌 고정 문구만 넣는다
-    nextBtn.hidden = !step.next;
-    nextBtn.textContent = step.next || '';
+    prevBtn.hidden = i === 0;
+    nextBtn.hidden = !(review || step.next);
+    nextBtn.textContent = review ? (i + 1 === maxReached ? '지금 단계로 ▶' : '다음 ▶') : (step.next || '');
     card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
     const el = step.target?.();
     if (el && !el.closest('.modal-backdrop, .evidence-Popup-backdrop')) {
@@ -258,14 +265,15 @@ export function startTutorial() {
     }
   }
 
-  function place(el, step) {
+  function place(el, step, review) {
+    const info = Boolean(step.next) || review; // 설명만 보는 단계: 화면 클릭은 막는다
     const W = innerWidth;
     const H = innerHeight;
     const pad = 8;
     let r = el ? el.getBoundingClientRect() : null;
     if (r && (r.width === 0 || r.height === 0)) r = null;
     // 구멍 + 바깥 클릭 막기 (설명 단계는 카드 말고 전부 막는다)
-    if (r && !step.next) {
+    if (r && !info) {
       const x = Math.max(0, r.left - pad), y = Math.max(0, r.top - pad);
       const x2 = Math.min(W, r.right + pad), y2 = Math.min(H, r.bottom + pad);
       Object.assign(hole.style, { display: 'block', left: `${x}px`, top: `${y}px`, width: `${x2 - x}px`, height: `${y2 - y}px` });
@@ -288,7 +296,7 @@ export function startTutorial() {
     }
 
     // 손가락: 클릭해야 하는 작은 대상에만
-    const small = r && !step.next && r.width < 420 && r.height < 260;
+    const small = r && !info && r.width < 420 && r.height < 260;
     pointer.style.display = small ? 'block' : 'none';
     if (small) {
       pointer.style.left = `${Math.min(W - 40, r.left + r.width / 2 - 14)}px`;
@@ -317,16 +325,24 @@ export function startTutorial() {
 
   function tick() {
     let step = steps[i];
-    // 되돌아가야 하는 경우 (예: 모달을 닫아 버림)
-    const back = step.back?.();
-    if (back) { i = indexOf(back); step = steps[i]; }
-    // 이미 끝난 단계는 건너뛴다 (예: 단서 창에서 바로 심문실로 간 경우)
-    let guard = 0;
-    while (!step.next && step.done?.() && i < steps.length - 1 && guard++ < steps.length) {
-      i += 1; step = steps[i];
+    const review = reviewing();
+    if (!review) {
+      // 되돌아가야 하는 경우 (예: 모달을 닫아 버림)
+      const back = step.back?.();
+      if (back) { i = indexOf(back); maxReached = i; step = steps[i]; }
+      // 이미 끝난 단계는 건너뛴다 (예: 단서 창에서 바로 심문실로 간 경우)
+      let guard = 0;
+      while (!step.next && step.done?.() && i < steps.length - 1 && guard++ < steps.length) {
+        i += 1; step = steps[i];
+      }
+      maxReached = Math.max(maxReached, i);
     }
-    if (entered !== i) enter(step);
-    place(step.target?.() || null, step);
+    if (entered !== `${i}:${review}`) enter(step, review);
+    let el = step.target?.() || null;
+    // 창(모달)이 열려 있으면 그 뒤에 가려진 물건은 비추지 않는다 (다시 보기 중 헷갈리지 않게)
+    const modal = document.querySelector('.modal-backdrop.open, .evidence-Popup-backdrop.open');
+    if (el && modal && !modal.contains(el)) el = null;
+    place(el, step, review);
   }
 
   setInterval(tick, 200);
