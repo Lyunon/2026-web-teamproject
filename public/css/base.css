@@ -1103,3 +1103,36 @@ button:disabled { cursor: not-allowed; opacity: .6; transform: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 사건 목록: 수사 매뉴얼 배너 */
+.manual-banner {
+  display: flex; align-items: center; gap: 18px; margin: 0 0 26px; padding: 16px 20px;
+  color: var(--text-main); text-decoration: none;
+  background: repeating-linear-gradient(-45deg, rgba(232, 185, 35, 0.09) 0 14px, transparent 14px 28px), rgba(18, 20, 24, 0.85);
+  border: 2px dashed var(--accent); border-radius: 8px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.manual-banner:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(232, 185, 35, 0.18); }
+.manual-icon { font-size: 2.2rem; }
+.manual-text { flex: 1; display: grid; gap: 4px; }
+.manual-text strong { font-family: var(--font-display, 'Black Han Sans'), sans-serif; font-weight: 400; font-size: 1.2rem; color: var(--accent); }
+.manual-text small { color: var(--text-muted); font-size: 0.86rem; line-height: 1.5; }
+.manual-cta { white-space: nowrap; }
+@media (max-width: 640px) {
+  .manual-banner { flex-wrap: wrap; gap: 10px; padding: 14px; }
+  .manual-cta { width: 100%; text-align: center; }
+}
+
+/* 결과: 수사 매뉴얼 실전 가이드 */
+.guide-card[hidden], .share-card[hidden], .ranking-card[hidden] { display: none; }
+.guide-block { padding: 12px 14px; margin-bottom: 10px; background: rgba(6, 7, 7, 0.55); border: 1px solid var(--border); border-radius: 4px; }
+.guide-block h4 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 400; font-size: 1rem; color: var(--accent); }
+.guide-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.guide-table th, .guide-table td { padding: 7px 6px; text-align: left; border-bottom: 1px dashed var(--border); vertical-align: top; }
+.guide-table th { color: var(--text-muted); font-size: 0.75rem; letter-spacing: .06em; }
+.guide-table td:first-child { white-space: nowrap; color: var(--text-muted); }
+.guide-example, .guide-note { margin: 8px 0 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+.guide-example strong { color: var(--accent); }
+.guide-list { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 0.88rem; line-height: 1.5; }
+.guide-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-chips span { padding: 4px 10px; border-radius: 999px; background: rgba(232, 185, 35, 0.12); border: 1px solid rgba(232, 185, 35, 0.35); font-size: 0.84rem; }

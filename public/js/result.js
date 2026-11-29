@@ -36,8 +36,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   const { base: baseScore, timePenalty, hintPenalty, score: finalScore } =
     calculateScore({ isCorrect, elapsedSeconds, hintCount, difficulty });
 
+  const isTutorial = stored?.tutorial === true;
+  const retryCaseId = (stored && stored.caseId) || '';
+  const retryLink = document.getElementById('btn-retry-case');
+  if (retryLink && /^[a-z0-9-]{1,40}$/.test(retryCaseId)) retryLink.href = `./play.html?case=${retryCaseId}`;
+
   // URL 값이 들어가므로 innerHTML 대신 텍스트 노드로 넣는다.
-  if (isCorrect) {
+  if (isTutorial) {
+    // 수사 매뉴얼: 랭킹·공유 대신 실전 안내를 보여 준다.
+    bannerEl.className = `result-banner ${isCorrect ? 'success' : 'fail'}`;
+    document.getElementById('verdict-badge').textContent = isCorrect ? 'TRAINING CLEAR' : 'TRAINING FAILED';
+    verdictTitleEl.textContent = isCorrect ? '수사 매뉴얼 통과 · 수사관 자격 획득' : '아쉽지만 범인이 아니었어요';
+    verdictSubEl.replaceChildren(
+      ...(isCorrect
+        ? ['지목한 용의자 ', strong(`[${accusedSuspect}]`), '가 범인이 맞습니다! 이제 실전 사건에 도전할 준비가 됐어요.', br(), br(),
+          strong('[사건 진상 해설]'), br(), solutionExplain]
+        : ['지목한 용의자 ', strong(`[${accusedSuspect}]`), '는 범인이 아니었어요.', br(),
+          '사물함에서 나온 증거와, 그 증거를 보여 줬을 때 말을 바꾼 사람을 떠올려 보세요. 매뉴얼은 몇 번이든 다시 할 수 있어요.']),
+    );
+    scoreStatusBadge.textContent = '연습 채점 · 기록되지 않음';
+    document.getElementById('ranking-card')?.setAttribute('hidden', '');
+    document.getElementById('tutorial-guide')?.removeAttribute('hidden');
+    document.querySelector('.share-card')?.setAttribute('hidden', '');
+    if (retryLink) retryLink.textContent = '🔄 매뉴얼 다시 하기';
+    const pick = document.getElementById('btn-pick-case');
+    if (pick) pick.textContent = '🕵️ 실전 사건 고르러 가기';
+  } else if (isCorrect) {
     bannerEl.className = 'result-banner success';
     document.getElementById('verdict-badge').textContent = 'CASE CLOSED';
     verdictTitleEl.textContent = '사건 해결 · 범인 검거';
@@ -109,9 +133,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       messageRow('랭킹을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
     }
   }
-  if (tbody) loadRanking(); // 공유 준비를 기다리게 하지 않는다
+  if (tbody && !isTutorial) loadRanking(); // 공유 준비를 기다리게 하지 않는다
 
   // 화면에 표시한 최종 점수를 그대로 공유한다. 정답은 전달하지 않는다.
+  if (isTutorial) return;
   try {
     const { canShareResult } = await import('./kakao-share-data.js');
     const displayed = { isCorrect, isMethodCorrect, isMotiveCorrect, elapsedSeconds, hintCount };
