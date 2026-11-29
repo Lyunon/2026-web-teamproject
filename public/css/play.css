@@ -1616,3 +1616,7 @@
 .coach-card.is-collapsed .coach-body,
 .coach-card.is-collapsed .coach-actions { display: none; }
 .coach-card.is-collapsed .coach-title { margin-bottom: 0; font-size: 1rem; }
+.coach-actions { gap: 8px; }
+.coach-actions .coach-prev { margin-right: auto; }
+.coach-card.is-review { border-top-color: var(--info); }
+.coach-card.is-review .coach-step { color: var(--info); }
