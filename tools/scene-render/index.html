@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>사건 현장 그림 만들기</title>
+  <style>body{margin:0;background:#111;color:#ddd;font:14px sans-serif}canvas{display:block;width:100%;height:auto}#msg{padding:8px 12px}</style>
+</head>
+<body>
+  <div id="msg">준비 중…</div>
+  <canvas id="c"></canvas>
+  <script type="module">
+    // 주소: index.html?scene=mansion&w=1920&spp=300&save=1   (server.py 로 열면 그림이 public/images/scenes 에 저장된다)
+    import { render, hotspotRects } from './renderer.js';
+    const q = new URLSearchParams(location.search);
+    const msg = document.getElementById('msg');
+    window.renderStatus = { done: false };
+    try {
+      const mod = await import(`./scenes/${(q.get('scene') || 'mansion').replace(/[^a-z-]/g, '')}.js?${Date.now()}`);
+      const width = Number(q.get('w')) || 960;
+      const height = Math.round(width * 680 / 1280);
+      const spp = Number(q.get('spp')) || 64;
+      const scene = mod.build();
+      const rects = hotspotRects(scene, mod.camera, width / height);
+      const started = Date.now();
+      window.renderStatus = { done: false, prims: scene.prims.length, groups: scene.groups.length, rects };
+      const canvas = document.getElementById('c');
+      await render(canvas, scene, mod.camera, mod.lights, {
+        width, height, spp, exposure: mod.exposure,
+        onProgress: (n, total) => { window.renderStatus.progress = n; msg.textContent = `${n} / ${total}  (${Math.round((Date.now() - started) / 1000)}초)`; },
+      });
+      if (q.get('save')) {
+        const blob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.88));
+        const res = await fetch(`/save?name=${mod.name}`, { method: 'POST', body: blob });
+        window.renderStatus.saved = await res.text();
+      }
+      window.renderStatus.seconds = Math.round((Date.now() - started) / 1000);
+      window.renderStatus.done = true;
+    } catch (err) {
+      window.renderStatus = { done: true, error: String(err.message || err) };
+      msg.textContent = window.renderStatus.error;
+    }
+  </script>
+</body>
+</html>
