@@ -330,6 +330,67 @@
       parts.push(drone(bus, [31, 38], { type: 'sawtooth', cutoff: 180, gain: 0.04, lfo: 0.04 }));
       return parts;
     },
+    // H. 조용한 서고: 느린 괘종시계 + 드문 피아노 아르페지오 + 책장 넘기는 소리
+    library(bus) {
+      const parts = [];
+      const echo = makeEcho(bus, 0.5, 0.35, 0.4);
+      parts.push(loopNoise(bus, { type: 'lowpass', freq: 300, gain: 0.025 }));
+      parts.push(scheduler((t, i) => noise(bus, t, { freq: i % 2 ? 1400 : 1900, q: 9, d: 0.035, peak: 0.09 }), 1.1));
+      const chords = [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 66]];
+      parts.push(scheduler((t, i) => {
+        const chord = chords[Math.floor(i / 8) % 4];
+        const step = i % 8;
+        if (step < 4) tone(echo, t, { freq: midi(chord[step] + 12), type: 'triangle', a: 0.008, d: 1.8, peak: 0.075 });
+        if (step === 0) tone(bus, t, { freq: midi(chord[0] - 12), a: 0.05, d: 4, peak: 0.08 });
+      }, 0.6));
+      parts.push(scheduler((t, i) => {
+        if (i === 0) return;
+        noise(bus, t, { type: 'highpass', freq: 2600, a: 0.08, d: 0.22, peak: 0.07, sweepTo: 5200 });
+      }, () => 9 + Math.random() * 8));
+      return parts;
+    },
+
+    // I. 서커스 회전목마: 살짝 어긋난 오르골 왈츠 + 천막을 흔드는 바람
+    carousel(bus) {
+      const parts = [];
+      const beat = 60 / 108;
+      const echo = makeEcho(bus, beat * 0.66, 0.3, 0.35);
+      const bass = [45, 40, 41, 40, 38, 45, 40, 45];
+      const mel = [81, 84, 88, 87, 84, 80, 81, 77, 76, 77, 81, 80, 76, 74, 72, 71, 72, 76, 75, 76, 80, 81, 76, 69];
+      parts.push(scheduler((t, i) => {
+        const bar = Math.floor(i / 3) % 8;
+        if (i % 3 === 0) tone(bus, t, { freq: midi(bass[bar]), type: 'triangle', a: 0.01, d: beat * 1.4, peak: 0.13 });
+        else [57, 60].forEach((n) => tone(bus, t, { freq: midi(n + (bar % 2 ? -1 : 0)), a: 0.01, d: beat * 0.5, peak: 0.028 }));
+        const n = mel[i % mel.length];
+        tone(echo, t, { freq: midi(n), a: 0.004, d: beat * 1.1, peak: 0.06, detune: Math.random() * 28 - 14 });
+        tone(echo, t, { freq: midi(n + 12), a: 0.004, d: beat * 0.4, peak: 0.015 });
+      }, beat));
+      parts.push(loopNoise(bus, { type: 'bandpass', freq: 420, q: 0.7, gain: 0.035 }));
+      parts.push(drone(bus, [33], { type: 'sawtooth', cutoff: 150, gain: 0.035, lfo: 0.09 }));
+      return parts;
+    },
+
+    // J. 심해 기지: 수압의 낮은 울림 + 소나 + 올라가는 기포 + 선체 삐걱임
+    abyss(bus) {
+      const parts = [];
+      const echo = makeEcho(bus, 0.7, 0.5, 0.5);
+      parts.push(drone(bus, [28, 35], { type: 'sawtooth', cutoff: 160, gain: 0.07, lfo: 0.03 }));
+      parts.push(loopNoise(bus, { type: 'lowpass', freq: 240, q: 0.8, gain: 0.09 }));
+      parts.push(scheduler((t) => tone(echo, t + 0.5, { freq: 1180, a: 0.01, d: 1.6, peak: 0.075, glideTo: 1150 }), 6.5));
+      parts.push(scheduler((t, i) => {
+        if (i === 0) return;
+        const n = 3 + Math.floor(Math.random() * 6);
+        for (let k = 0; k < n; k++) {
+          const f = 300 + Math.random() * 500;
+          tone(bus, t + k * 0.07, { freq: f, a: 0.005, d: 0.08, peak: 0.035, glideTo: f * 2.1 });
+        }
+      }, () => 3.5 + Math.random() * 5));
+      parts.push(scheduler((t, i) => {
+        if (i === 0) return;
+        tone(echo, t, { freq: 70 + Math.random() * 40, type: 'square', a: 0.4, d: 1.6, peak: 0.025, glideTo: 48 });
+      }, () => 11 + Math.random() * 10));
+      return parts;
+    },
   };
 
   // ---------- 효과음 후보 ----------

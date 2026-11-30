@@ -187,8 +187,9 @@ function buildSteps(G) {
       name: 'accuse-pick',
       target: () => $('#accuse-modal .accuse-card'),
       title: '⑤ 최종 지목',
-      html: `지금까지의 증거를 떠올려 범인을 고르고 <b>[⚖️ 이 사람을 지목한다]</b>를 누르세요.<br>
-        <small>🧁 사라진 포크 · 👀 청소 반장의 목격담 · 🍴 사물함 속 포크 · 😳 말을 바꾼 진술</small>`,
+      html: `<b>① 범인</b>과 <b>② 결정적 증거</b>를 하나씩 고르고 <b>[⚖️ 이 사람을 지목한다]</b>를 누르세요.<br>
+        증거가 틀리면 −200점이에요.
+        <small>범행을 직접 보여 주는 단서를 고르세요. 사라진 물건이 어디서 나왔죠?</small>`,
       done: () => false,
       back: () => (!isOpen('accuse-modal') ? 'accuse' : null),
     },
@@ -223,6 +224,7 @@ export function startTutorial() {
       <div class="coach-actions"><button type="button" class="btn coach-prev">◀ 이전</button><button type="button" class="btn btn-primary coach-next"></button></div>
     </div>`;
   document.body.appendChild(root);
+  document.body.classList.add('has-coach'); // 범인 지목 창이 안내 카드 자리를 비워 두게 한다 (play.css)
   const hole = root.querySelector('.coach-hole');
   const pointer = root.querySelector('.coach-pointer');
   const card = root.querySelector('.coach-card');
