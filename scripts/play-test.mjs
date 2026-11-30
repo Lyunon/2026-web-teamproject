@@ -1,6 +1,6 @@
 // 터미널에서 사건 1개를 직접 돌려 보는 테스트 스크립트.
 // Firestore, 로그인, 프런트 없이 시드 JSON + Gemini만으로 동작한다.
-// 실행: node --env-file=.env scripts/play-test.mjs
+// 실행: node --env-file=.env scripts/play-test.mjs [사건 id]   (기본: studio-003)
 // 주의: 용의자에게 말을 걸 때마다 Gemini 요청이 1회 소모된다. (무료 티어 RPD 500)
 
 import fs from "node:fs";
@@ -22,8 +22,9 @@ import {
 } from "../api/_lib/rules.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const caseId = process.argv[2] || "studio-003";
 const data = JSON.parse(
-  fs.readFileSync(path.join(root, "data", "cases", "mansion-001.json"), "utf8")
+  fs.readFileSync(path.join(root, "data", "cases", `${caseId}.json`), "utf8")
 );
 const casePublic = data.public;
 const caseSecret = data.secret;
@@ -61,9 +62,9 @@ function help() {
   console.log(`
 명령어
   /suspects              용의자 목록
-  /talk <id>             대화할 용의자 선택 (butler, secretary, son, wife, doctor)
+  /talk <id>             대화할 용의자 선택 (${casePublic.suspects.map((s) => s.id).join(", ")})
   /clues                 확보한 단서 목록
-  /show <단서id>          현재 용의자에게 단서 제시 (예: /show c05)
+  /show <단서id>          현재 용의자에게 단서 제시
   /investigate <대상>     현장 조사 (${investigateTargets(caseSecret.unlockRules).join(", ")})
   /hint                  힌트 (횟수가 기록됨)
   /accuse <id>           범인 지목 (게임 종료)

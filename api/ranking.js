@@ -1,4 +1,4 @@
-// GET /api/ranking?caseId=mansion-001&limit=10
+// GET /api/ranking?caseId=studio-003&limit=10
 // 사건별 랭킹. uid 는 내보내지 않는다. 로그인 토큰을 보내면 내 순위(me)도 함께 준다.
 
 import { route } from "./_lib/http.js";

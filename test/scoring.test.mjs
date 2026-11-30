@@ -49,12 +49,12 @@ test('탭 타이머 호출이 늦어져도 실제 경과 시간으로 시간 감
 test('새 게임은 저장된 시간과 별개로 0초부터 시작',()=>{
   const clock=createPlayClock(0,()=>1000);assert.equal(clock(),0);assert.equal(canAccuse(clock()),false);
 });
-const {casePublic,caseSecret}=loadCase('mansion-001');
+const {casePublic,caseSecret}=loadCase('restaurant-006');
 const proofId=caseSecret.proof[0];
 async function request(body) {
   let status,payload;
   const res={setHeader(){},status(n){status=n;return this;},json(p){payload=p;}};
-  await accuse({method:'POST',body:{caseId:'mansion-001',suspectId:caseSecret.culprit,proofClueId:proofId,unlocked:[proofId],hintCount:0,...body}},res);
+  await accuse({method:'POST',body:{caseId:'restaurant-006',suspectId:caseSecret.culprit,proofClueId:proofId,unlocked:[proofId],hintCount:0,...body}},res);
   return {status,...payload};
 }
 test('API는 1분 미만/시간 누락 요청을 거절하고 정답을 노출하지 않음',async()=>{

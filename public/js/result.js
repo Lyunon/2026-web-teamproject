@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // ---------- 랭킹 (서버) ----------
   const tbody = document.getElementById('ranking-tbody');
-  const caseId = (stored && stored.caseId) || 'mansion-001';
+  const caseId = (stored && stored.caseId) || '';
   function messageRow(text) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
@@ -142,7 +142,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       messageRow('랭킹을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.');
     }
   }
-  if (tbody && !isTutorial) loadRanking(); // 공유 준비를 기다리게 하지 않는다
+  if (tbody && !isTutorial) { // 공유 준비를 기다리게 하지 않는다
+    if (caseId) loadRanking(); else messageRow('사건을 해결하면 랭킹이 표시됩니다.');
+  }
 
   // 화면에 표시한 최종 점수를 그대로 공유한다. 정답은 전달하지 않는다.
   if (isTutorial) return;

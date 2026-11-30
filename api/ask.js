@@ -64,6 +64,7 @@ export default route(["POST"], async ({ body, req }) => {
     suspectId,
     unlocked: nextUnlocked,
     shownClueId: shownClue?.id,
+    revealedIds: newIds,
   });
   const message = shownClue ? buildShownClueMessage(shownClue, text) : text;
 
