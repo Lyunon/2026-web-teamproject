@@ -17,7 +17,7 @@
     try {
       const mod = await import(`./scenes/${(q.get('scene') || 'mansion').replace(/[^a-z-]/g, '')}.js?${Date.now()}`);
       const width = Number(q.get('w')) || 960;
-      const height = Math.round(width * 680 / 1280);
+      const height = Math.round(width / (mod.ratio || 1280 / 680)); // 장면이 ratio 를 정하면 그 비율로
       const spp = Number(q.get('spp')) || 64;
       const scene = mod.build();
       const rects = hotspotRects(scene, mod.camera, width / height);
