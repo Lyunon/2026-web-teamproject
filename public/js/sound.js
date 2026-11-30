@@ -391,6 +391,28 @@
       }, () => 11 + Math.random() * 10));
       return parts;
     },
+
+    // K. 야간열차: 덜컹-덜컹 바퀴 소리 + 객차의 낮은 울림 + 먼 기적 + 느린 화음
+    train(bus) {
+      const parts = [];
+      const echo = makeEcho(bus, 0.6, 0.4, 0.4);
+      parts.push(loopNoise(bus, { type: 'lowpass', freq: 380, q: 0.5, gain: 0.09 }));
+      parts.push(scheduler((t) => {
+        [[0, 0.3], [0.17, 0.22], [0.62, 0.26], [0.79, 0.18]].forEach(([dt, p]) => {
+          noise(bus, t + dt, { freq: 900, q: 2.5, d: 0.07, peak: p * 0.6 });
+          tone(bus, t + dt, { freq: 95, d: 0.09, peak: p * 0.55, glideTo: 55 });
+        });
+      }, 1.45));
+      const chords = [[50, 57, 60, 64], [46, 53, 58, 62], [48, 55, 60, 63], [45, 52, 57, 61]];
+      parts.push(scheduler((t, i) => {
+        chords[i % 4].forEach((n, k) => tone(echo, t + k * 0.12, { freq: midi(n + 12), type: 'triangle', a: 0.8, d: 4.6, peak: 0.028 }));
+      }, 5.8));
+      parts.push(scheduler((t, i) => {
+        if (i === 0) return;
+        [311, 370].forEach((f) => tone(echo, t, { freq: f, type: 'sawtooth', a: 0.25, d: 1.7, peak: 0.03, glideTo: f * 0.95 }));
+      }, () => 17 + Math.random() * 12));
+      return parts;
+    },
   };
 
   // ---------- 효과음 후보 ----------

@@ -64,13 +64,7 @@
 }
 .theme-school .episode-body { background: linear-gradient(90deg, transparent 10px, rgba(220, 80, 80, 0.5) 10px 11.5px, transparent 11.5px); }
 
-/* 3. 송림 저택: 자줏빛과 금테, 명조 제목 */
-.theme-mansion {
-  --card-bg: #2b0f17; --card-text: #f3e7d8; --card-muted: #cdb08c; --card-title: #f5d99a; --card-accent: #d4a85a;
-  --card-line: rgba(212, 168, 90, 0.45); --card-hook-bg: rgba(212, 168, 90, 0.14); --card-title-font: 'Nanum Myeongjo', serif;
-}
-.theme-mansion h2 { font-weight: 800; }
-.theme-mansion::after, .theme-restaurant::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--card-accent); border-radius: 7px; opacity: 0.45; pointer-events: none; }
+.theme-restaurant::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--card-accent); border-radius: 7px; opacity: 0.45; pointer-events: none; }
 
 /* 4. 라 루체: 크림색 코스 메뉴판 */
 .theme-restaurant {
@@ -108,6 +102,14 @@
 }
 .theme-circus .episode-cover { border-bottom: 4px dashed var(--card-accent); }
 
+/* 야간열차: 짙은 녹색 객차와 황동 */
+.theme-train {
+  --card-bg: #0e2a24; --card-text: #e6efe6; --card-muted: #a4c2b4; --card-title: #ffe2a0; --card-accent: #e0b45a;
+  --card-line: rgba(224, 180, 90, 0.42); --card-hook-bg: rgba(224, 180, 90, 0.13); --card-title-font: 'Gowun Batang', serif;
+}
+.theme-train h2 { font-weight: 700; }
+.theme-train .episode-cover { border-bottom: 4px double var(--card-accent); }
+
 /* 9. 심해: 깊은 바닷속 청록 */
 .theme-deepsea {
   --card-bg: #04202b; --card-text: #d9f4f8; --card-muted: #8cc3cc; --card-title: #9ff2ff; --card-accent: #3fd8e8;
@@ -136,6 +138,9 @@
 @keyframes fxWave { to { transform: translateX(30px); } }
 .fx-fog { animation: fxWave 7s ease-in-out infinite alternate; }
 
+.fx-train { animation: fxTrain 6s ease-in-out infinite alternate; }
+@keyframes fxTrain { from { transform: translateX(-26px); } to { transform: translateX(16px); } }
+.fx-puff { animation: fxPage 3.6s ease-in-out infinite alternate; }
 .fx-page { animation: fxPage 4.5s ease-in-out infinite alternate; }
 @keyframes fxPage { to { transform: translate(6px, -10px); } }
 .fx-spot { animation: fxBlink 4s ease-in-out infinite; }

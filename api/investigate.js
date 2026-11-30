@@ -1,6 +1,5 @@
-// POST /api/investigate  { caseId, target, unlocked, code?, probe? }
+// POST /api/investigate  { caseId, target, unlocked }
 // 현장 조사. Gemini를 쓰지 않는다.
-// probe: true 면 단서를 주지 않고 조사할 수 있는지만 알려 준다 (확대 조사 화면을 열기 전 확인용).
 
 import { route } from "./_lib/http.js";
 import { loadCase, publicClue, hasClue, cleanUnlocked } from "./_lib/caseStore.js";
@@ -27,7 +26,6 @@ export default route(["POST"], async ({ body, req }) => {
   if (!hasClue(clueMap, res.clueId) || unlocked.includes(res.clueId)) {
     return none("ALREADY", "이미 확인한 곳이다.");
   }
-  if (body.probe === true) return none("READY", "자세히 살펴볼 수 있다.");
   return {
     status: "FOUND",
     message: "새 단서를 발견했다.",

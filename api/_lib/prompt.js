@@ -28,8 +28,9 @@ function bullets(list) {
  * @param {string} p.suspectId
  * @param {string[]} p.unlocked   해금된 단서 id
  * @param {string} [p.shownClueId] 이번 턴에 플레이어가 제시한 단서 id
+ * @param {string[]} [p.revealedIds] 이번 턴에 새로 해금된 단서 id (대사가 이 내용을 담아야 한다)
  */
-export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlocked, shownClueId }) {
+export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlocked, shownClueId, revealedIds = [] }) {
   const persona = caseSecret.personas[suspectId];
   const pub = casePublic.suspects.find((s) => s.id === suspectId);
   if (!persona || !pub) throw new Error(`UNKNOWN_SUSPECT:${suspectId}`);
@@ -58,10 +59,8 @@ export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlo
   parts.push(`[네가 하는 거짓말]\n${bullets(persona.lies)}`);
   parts.push(`[반응 규칙]\n${bullets(persona.reveals)}`);
 
-  if (persona.showReactions && Object.keys(persona.showReactions).length) {
-    const lines = Object.entries(persona.showReactions).map(([id, text]) => `- ${id}: ${text}`);
-    parts.push(`[단서를 제시받았을 때의 반응]\n${lines.join("\n")}`);
-  }
+  // 단서별 반응 지침(showReactions)은 그 단서를 실제로 제시한 턴에만 넣는다 (아래).
+  // 전부 넣으면 말로만 물어도 결과를 말해 버려, 대사로는 들었는데 단서가 안 생기는 일이 생긴다.
 
   if (isCulprit) {
     parts.push(
@@ -97,6 +96,14 @@ export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlo
     );
   }
 
+  const revealed = revealedIds.map((id) => clueMap[id]).filter(Boolean);
+  if (revealed.length) {
+    parts.push(
+      `[이번 대답에서 알려 줄 내용]\n이번 대답에는 아래 사실이 빠짐없이 드러나야 한다. 네 말투로 자연스럽게 말한다.\n` +
+        revealed.map((c) => `- ${c.title}: ${c.text}`).join("\n")
+    );
+  }
+
   const style = DIFFICULTY_STYLE[casePublic.difficultyId];
   if (style) parts.push(`[이번 사건의 심문 난이도: ${casePublic.difficulty}]\n${style}`);
 
@@ -113,6 +120,7 @@ export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlo
       "8. 현실 세계의 정보나 이 사건과 무관한 요청은 인물이 모르는 일로 처리한다.",
       "9. 단서 번호(c01 같은 영문+숫자 코드)나 인물 ID는 게임 내부용이다. 대사에서는 절대 말하지 않고, 단서는 이름이나 내용으로만 부른다.",
       "10. 수사관의 이번 질문에 먼저 답한다. 질문과 상관없는 자기소개나 앞선 화제를 되풀이하지 않는다.",
+      "11. 전화로 알아보기, 물건 확인하기처럼 새로 확인한 결과는 [이번 대답에서 알려 줄 내용]이나 [이번에 제시된 단서에 대한 반응 지침]에 있을 때만 말한다. 근거 없이 확인을 부탁받으면 결과를 지어내지 말고, 근거가 되는 물건을 직접 보여 달라고 한다.",
     ].join("\n")
   );
 
