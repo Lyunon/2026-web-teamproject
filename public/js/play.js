@@ -1321,8 +1321,9 @@ const OBJECT_SVG_LIBRARY = {
 };
 
 // 2-1. 심문실(취조실) 장면: 뒤 배경, 앞 책상·전등, 용의자 인물 (우리가 만든 정적 SVG)
-const INTERRO_ROOM_BACK = "<svg viewBox=\"0 0 1000 300\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"irWall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2c3230\"/><stop offset=\"1\" stop-color=\"#171b1a\"/></linearGradient><linearGradient id=\"irGlass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16201f\"/><stop offset=\"0.5\" stop-color=\"#0a1011\"/><stop offset=\"1\" stop-color=\"#1a2526\"/></linearGradient><linearGradient id=\"irDoor\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#2e3436\"/><stop offset=\"1\" stop-color=\"#1c2022\"/></linearGradient><pattern id=\"irWire\" width=\"8\" height=\"8\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0L8 8M8 0L0 8\" stroke=\"rgba(200,210,210,0.25)\" stroke-width=\"0.6\"/></pattern><pattern id=\"irTile\" width=\"50\" height=\"25\" patternUnits=\"userSpaceOnUse\"><rect width=\"50\" height=\"25\" fill=\"none\" stroke=\"rgba(0,0,0,0.35)\" stroke-width=\"1\"/></pattern><radialGradient id=\"irLampWall\" cx=\"500\" cy=\"70\" r=\"380\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"rgba(255,225,160,0.26)\"/><stop offset=\"1\" stop-color=\"rgba(0,0,0,0)\"/></radialGradient></defs><rect width=\"1000\" height=\"300\" fill=\"url(#irWall)\"/><path d=\"M0 60H1000M0 120H1000\" stroke=\"rgba(0,0,0,0.25)\" stroke-width=\"1.5\"/><rect x=\"0\" y=\"175\" width=\"1000\" height=\"125\" fill=\"#1b201f\"/><rect x=\"0\" y=\"175\" width=\"1000\" height=\"125\" fill=\"url(#irTile)\"/><rect x=\"0\" y=\"171\" width=\"1000\" height=\"5\" fill=\"#3a403e\"/><ellipse cx=\"760\" cy=\"150\" rx=\"60\" ry=\"30\" fill=\"rgba(0,0,0,0.12)\"/><ellipse cx=\"180\" cy=\"230\" rx=\"80\" ry=\"22\" fill=\"rgba(0,0,0,0.15)\"/><rect x=\"34\" y=\"34\" width=\"312\" height=\"148\" rx=\"3\" fill=\"#3b4240\"/><rect x=\"44\" y=\"44\" width=\"292\" height=\"128\" fill=\"url(#irGlass)\"/><polygon points=\"60,44 120,44 70,172 44,172 44,90\" fill=\"rgba(255,255,255,0.05)\"/><polygon points=\"150,44 175,44 115,172 92,172\" fill=\"rgba(255,255,255,0.035)\"/><ellipse cx=\"300\" cy=\"70\" rx=\"40\" ry=\"10\" fill=\"rgba(255,225,160,0.10)\"/><rect x=\"34\" y=\"180\" width=\"312\" height=\"6\" fill=\"#4a5250\"/><circle cx=\"640\" cy=\"66\" r=\"25\" fill=\"#1a1d1c\"/><circle cx=\"640\" cy=\"66\" r=\"21\" fill=\"#d9d4c6\"/><path d=\"M640 66L640 50M640 66L652 72\" stroke=\"#1a1a1a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M640 66L629 54\" stroke=\"#a8161f\" stroke-width=\"1\" stroke-linecap=\"round\"/><circle cx=\"640\" cy=\"66\" r=\"2\" fill=\"#1a1a1a\"/><rect x=\"818\" y=\"28\" width=\"138\" height=\"250\" fill=\"#141817\"/><rect x=\"826\" y=\"34\" width=\"122\" height=\"244\" fill=\"url(#irDoor)\"/><rect x=\"856\" y=\"56\" width=\"62\" height=\"62\" fill=\"#0b1112\" stroke=\"#555d5e\" stroke-width=\"3\"/><rect x=\"856\" y=\"56\" width=\"62\" height=\"62\" fill=\"url(#irWire)\"/><rect x=\"832\" y=\"150\" width=\"12\" height=\"34\" rx=\"3\" fill=\"#6d7476\"/><rect x=\"826\" y=\"250\" width=\"122\" height=\"4\" fill=\"rgba(0,0,0,0.4)\"/><text x=\"887\" y=\"146\" font-family=\"monospace\" font-size=\"11\" fill=\"rgba(220,220,210,0.45)\" text-anchor=\"middle\">ROOM 2</text><rect x=\"760\" y=\"8\" width=\"34\" height=\"14\" rx=\"3\" fill=\"#202423\"/><rect x=\"788\" y=\"11\" width=\"10\" height=\"8\" rx=\"2\" fill=\"#111\"/><rect x=\"770\" y=\"0\" width=\"6\" height=\"10\" fill=\"#202423\"/><circle cx=\"766\" cy=\"15\" r=\"2.2\" fill=\"#ff3b3b\"/><circle cx=\"766\" cy=\"15\" r=\"5\" fill=\"rgba(255,59,59,0.25)\"/><rect width=\"1000\" height=\"300\" fill=\"url(#irLampWall)\"/></svg>";
-const INTERRO_ROOM_FRONT = "<svg viewBox=\"0 0 1000 300\" preserveAspectRatio=\"xMidYMid slice\"><defs><linearGradient id=\"irTable\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5d6466\"/><stop offset=\"1\" stop-color=\"#2a2f31\"/></linearGradient><linearGradient id=\"irCone\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"rgba(255,232,175,0.30)\"/><stop offset=\"1\" stop-color=\"rgba(255,232,175,0)\"/></linearGradient><linearGradient id=\"irShade\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3e4442\"/><stop offset=\"1\" stop-color=\"#1b1f1e\"/></linearGradient><radialGradient id=\"irBulb\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"rgba(255,244,210,1)\"/><stop offset=\"1\" stop-color=\"rgba(255,220,150,0)\"/></radialGradient><linearGradient id=\"irFolder\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d9c48e\"/><stop offset=\"1\" stop-color=\"#a88e52\"/></linearGradient></defs><polygon class=\"ir-cone\" points=\"455,52 545,52 830,300 170,300\" fill=\"url(#irCone)\"/><rect x=\"498.5\" y=\"0\" width=\"3\" height=\"30\" fill=\"#0d0d0d\"/><polygon points=\"474,28 526,28 552,54 448,54\" fill=\"url(#irShade)\" stroke=\"#0d0f0e\" stroke-width=\"1.5\"/><ellipse class=\"ir-bulb\" cx=\"500\" cy=\"56\" rx=\"46\" ry=\"10\" fill=\"url(#irBulb)\"/><polygon points=\"110,236 890,236 950,300 50,300\" fill=\"url(#irTable)\"/><polygon points=\"110,236 890,236 893,240 107,240\" fill=\"rgba(255,255,255,0.28)\"/><ellipse cx=\"500\" cy=\"262\" rx=\"240\" ry=\"16\" fill=\"rgba(255,230,170,0.12)\"/><polygon points=\"200,252 330,246 340,282 206,290\" fill=\"url(#irFolder)\"/><polygon points=\"212,250 300,246 304,254 214,258\" fill=\"#f2ead6\"/><rect x=\"262\" y=\"258\" width=\"40\" height=\"14\" fill=\"none\" stroke=\"#a8161f\" stroke-width=\"2\" transform=\"rotate(-4 282 265)\"/><rect x=\"400\" y=\"254\" width=\"70\" height=\"26\" rx=\"4\" fill=\"#1a1c1d\"/><rect x=\"408\" y=\"260\" width=\"34\" height=\"14\" rx=\"2\" fill=\"#0b0c0c\"/><circle cx=\"458\" cy=\"267\" r=\"3.5\" fill=\"#ff3b3b\"/><circle cx=\"458\" cy=\"267\" r=\"7\" fill=\"rgba(255,59,59,0.25)\"/><rect x=\"414\" y=\"264\" width=\"22\" height=\"2\" fill=\"#3a3d3e\"/><rect x=\"414\" y=\"268\" width=\"16\" height=\"2\" fill=\"#3a3d3e\"/><polygon points=\"690,246 716,246 712,280 694,280\" fill=\"#e6e1d4\"/><ellipse cx=\"703\" cy=\"246\" rx=\"13\" ry=\"3.5\" fill=\"#6a4a2a\"/><polygon points=\"692,256 714,256 713,264 693,264\" fill=\"#a8161f\" opacity=\"0.8\"/></svg>";
+// 취조실: 3D 로 그린 그림 (tools/scene-render/scenes/interro.js). 모든 사건이 함께 쓴다.
+// edge 는 탁자 뒤쪽 모서리의 높이(그림 위에서부터의 비율). 그 아래를 용의자 위에 한 번 더 겹친다.
+const INTERRO_ROOM = { image: './images/scenes/interro-001.jpg', ratio: 3, edge: 0.697 };
 const SUSPECT_FIGURES = {
   butler: "<svg viewBox=\"0 0 300 260\" preserveAspectRatio=\"xMidYMax meet\"><defs><linearGradient id=\"fsbt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c49a80\"/><stop offset=\"1\" stop-color=\"#3a2a22\"/></linearGradient><linearGradient id=\"fShadow\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0.25\" stop-color=\"rgba(0,0,0,0)\"/><stop offset=\"1\" stop-color=\"rgba(0,0,0,0.7)\"/></linearGradient></defs><g class=\"fig-body\"><rect x=\"136\" y=\"116\" width=\"28\" height=\"36\" fill=\"#5a4034\"/><path d=\"M30 260C34 190 88 158 150 155C212 158 266 190 270 260Z\" fill=\"#121316\"/><path d=\"M150 156L128 166L150 230L172 166Z\" fill=\"#e9e6dc\"/><path d=\"M150 158L120 168L138 260M150 158L180 168L162 260\" stroke=\"rgba(0,0,0,0.35)\" stroke-width=\"3\" fill=\"none\"/><path d=\"M138 160l12 6l12 -6v12l-12 -6l-12 6z\" fill=\"#0a0a0b\"/><path d=\"M60 205C75 185 100 172 120 168\" stroke=\"rgba(255,255,255,0.08)\" stroke-width=\"5\" fill=\"none\"/><g class=\"fig-head\"><ellipse cx=\"150\" cy=\"90\" rx=\"31\" ry=\"37\" fill=\"url(#fsbt)\"/><ellipse cx=\"119\" cy=\"94\" rx=\"5\" ry=\"9\" fill=\"#7a5848\"/><ellipse cx=\"181\" cy=\"94\" rx=\"5\" ry=\"9\" fill=\"#5a4034\"/><g class=\"fig-face\"><g class=\"brow brow-calm\"><path d=\"M131 82h12M157 82h12\" stroke=\"#2a1d17\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g class=\"brow brow-angry\"><path d=\"M130 79l14 5M170 79l-14 5\" stroke=\"#1d130f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g class=\"brow brow-sad\"><path d=\"M131 85l12-4M169 85l-12-4\" stroke=\"#2a1d17\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><ellipse cx=\"137\" cy=\"91\" rx=\"4\" ry=\"2.6\" fill=\"#1a110d\"/><ellipse cx=\"163\" cy=\"91\" rx=\"4\" ry=\"2.6\" fill=\"#1a110d\"/><path d=\"M150 94q-3 10 -1 13\" stroke=\"rgba(60,35,25,0.6)\" stroke-width=\"1.6\" fill=\"none\"/><path class=\"mouth mouth-calm\" d=\"M141 113h18\" stroke=\"#3a2018\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path class=\"mouth mouth-angry\" d=\"M140 115q10 -5 20 0\" stroke=\"#2a1410\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"mouth mouth-sad\" d=\"M141 116q9 -6 18 0\" stroke=\"#3a2018\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"mouth mouth-nervous\" d=\"M140 113q5 3 10 0t10 0\" stroke=\"#3a2018\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></g><ellipse cx=\"150\" cy=\"90\" rx=\"31\" ry=\"37\" fill=\"url(#fShadow)\"/><path d=\"M119 82C118 52 136 46 152 46C170 46 183 56 181 84C176 66 166 60 150 60C134 60 124 68 119 82Z\" fill=\"#9a9a96\"/><path d=\"M128 58C140 52 160 52 172 60\" stroke=\"rgba(255,255,255,0.35)\" stroke-width=\"2\" fill=\"none\"/><path class=\"fig-sweat\" d=\"M178 72q4 7 0 10q-4 -3 0 -10z\" fill=\"rgba(200,230,255,0.85)\"/></g></g></svg>",
   secretary: "<svg viewBox=\"0 0 300 260\" preserveAspectRatio=\"xMidYMax meet\"><defs><linearGradient id=\"fssc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#d4ab92\"/><stop offset=\"1\" stop-color=\"#3a2a22\"/></linearGradient><linearGradient id=\"fShadow\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0.25\" stop-color=\"rgba(0,0,0,0)\"/><stop offset=\"1\" stop-color=\"rgba(0,0,0,0.7)\"/></linearGradient></defs><g class=\"fig-body\"><circle cx=\"150\" cy=\"54\" r=\"16\" fill=\"#1a1210\"/><rect x=\"136\" y=\"116\" width=\"28\" height=\"36\" fill=\"#5a4034\"/><path d=\"M30 260C34 190 88 158 150 155C212 158 266 190 270 260Z\" fill=\"#2b2e34\"/><path d=\"M150 156L130 166L150 214L170 166Z\" fill=\"#e8dfcc\"/><path d=\"M150 158L120 168L138 260M150 158L180 168L162 260\" stroke=\"rgba(0,0,0,0.35)\" stroke-width=\"3\" fill=\"none\"/><path d=\"M122 170L132 230\" stroke=\"#3b6aa8\" stroke-width=\"2\"/><rect x=\"124\" y=\"222\" width=\"18\" height=\"24\" rx=\"2\" fill=\"#e9eef3\"/><path d=\"M60 205C75 185 100 172 120 168\" stroke=\"rgba(255,255,255,0.08)\" stroke-width=\"5\" fill=\"none\"/><g class=\"fig-head\"><ellipse cx=\"150\" cy=\"90\" rx=\"31\" ry=\"37\" fill=\"url(#fssc)\"/><ellipse cx=\"119\" cy=\"94\" rx=\"5\" ry=\"9\" fill=\"#7a5848\"/><ellipse cx=\"181\" cy=\"94\" rx=\"5\" ry=\"9\" fill=\"#5a4034\"/><g class=\"fig-face\"><g class=\"brow brow-calm\"><path d=\"M131 82h12M157 82h12\" stroke=\"#2a1d17\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><g class=\"brow brow-angry\"><path d=\"M130 79l14 5M170 79l-14 5\" stroke=\"#1d130f\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><g class=\"brow brow-sad\"><path d=\"M131 85l12-4M169 85l-12-4\" stroke=\"#2a1d17\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></g><ellipse cx=\"137\" cy=\"91\" rx=\"4\" ry=\"2.6\" fill=\"#1a110d\"/><ellipse cx=\"163\" cy=\"91\" rx=\"4\" ry=\"2.6\" fill=\"#1a110d\"/><path d=\"M150 94q-3 10 -1 13\" stroke=\"rgba(60,35,25,0.6)\" stroke-width=\"1.6\" fill=\"none\"/><path class=\"mouth mouth-calm\" d=\"M141 113h18\" stroke=\"#3a2018\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path class=\"mouth mouth-angry\" d=\"M140 115q10 -5 20 0\" stroke=\"#2a1410\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"mouth mouth-sad\" d=\"M141 116q9 -6 18 0\" stroke=\"#3a2018\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/><path class=\"mouth mouth-nervous\" d=\"M140 113q5 3 10 0t10 0\" stroke=\"#3a2018\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"/></g><ellipse cx=\"150\" cy=\"90\" rx=\"31\" ry=\"37\" fill=\"url(#fShadow)\"/><path d=\"M118 96C112 56 134 50 150 50C168 50 190 58 182 96C180 74 170 64 150 64C134 64 122 72 118 96Z\" fill=\"#20160f\"/><path d=\"M130 58C142 52 160 52 172 60\" stroke=\"rgba(255,255,255,0.2)\" stroke-width=\"2\" fill=\"none\"/><path class=\"fig-sweat\" d=\"M178 72q4 7 0 10q-4 -3 0 -10z\" fill=\"rgba(200,230,255,0.85)\"/></g></g></svg>",
@@ -1742,6 +1743,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       unlocked: Array.from(unlockedClueIds),
       investigated: Array.from(investigatedTargets),
       chatLogs, apiHistory, hintCount, hintsShown, elapsedSeconds,
+      notes: $('detective-notes')?.value || '',
     };
   }
   function save() {
@@ -1765,6 +1767,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
       hintCount = validCount(s.hintCount) ? s.hintCount : 0;
       hintsShown = Array.isArray(s.hintsShown) ? s.hintsShown : [];
+      if (typeof s.notes === 'string') $('detective-notes').value = s.notes;
       elapsedSeconds = validCount(s.elapsedSeconds) ? s.elapsedSeconds : 0;
     } catch { /* 저장본이 깨졌으면 무시 */ }
   }
@@ -1828,6 +1831,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     currentScreen = key;
     Object.keys(screens).forEach((k) => screens[k].el.classList.toggle('active', k === key));
     $('current-screen-badge').textContent = `현재 화면: ${screens[key].label}`;
+    if (key === 'notebook') renderNotebookDetail(); // 그 사이 나눈 대화를 반영한다
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-goto]').forEach((btn) => {
@@ -1835,13 +1839,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // ---------- 목록 항목 ----------
-  function selectableItem({ icon, strong, sub, selected, onClick, onInfo, id }) {
+  function selectableItem({ icon, avatar, strong, sub, selected, onClick, onInfo, id }) {
     const li = document.createElement('li');
     if (id) li.dataset.id = id; // 수사 매뉴얼이 가리킬 항목을 찾을 때 쓴다
     const btn = mk('button', `selectable-item${selected ? ' selected' : ''}`);
     btn.type = 'button';
     const left = document.createElement('span');
-    left.append(`${icon} `, mk('strong', null, strong));
+    if (avatar) { left.className = 'with-avatar'; left.append(avatar, mk('strong', null, strong)); }
+    else left.append(`${icon} `, mk('strong', null, strong));
     btn.append(left, mk('span', 'item-sub', sub));
     btn.addEventListener('click', onClick);
     li.appendChild(btn);
@@ -2255,47 +2260,143 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // ---------- 사건 수첩 ----------
-  function showDetailInNotebook(badge, title, meta, body) {
-    $('detail-badge').textContent = badge;
-    $('detail-title').textContent = title;
-    $('detail-meta').textContent = meta;
-    $('detail-body').textContent = body;
+  // ---------- 사건 수첩 ----------
+  let notebookPick = null; // { type: 'suspect' | 'clue', id }
+  let portraitSeq = 0;
+
+  // 심문실 인물 그림에서 얼굴 부분만 잘라 증명사진처럼 쓴다.
+  // 같은 그림을 여러 번 넣으면 그라데이션 id 가 겹치므로 사본마다 새 이름을 붙인다.
+  function portraitFor(sp) {
+    portraitSeq += 1;
+    const box = mk('span', 'portrait');
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = figureFor(sp) // 우리가 만든 정적 SVG
+      .replace('viewBox="0 0 300 260"', 'viewBox="75 25 150 170"')
+      .replace(/id="([\w-]+)"/g, `id="$1-p${portraitSeq}"`)
+      .replace(/url\(#([\w-]+)\)/g, `url(#$1-p${portraitSeq})`);
+    return box;
   }
-  function clearNotebookSelection() {
-    document.querySelectorAll('#screen-notebook .selectable-item').forEach((el) => el.classList.remove('selected'));
+  // 용의자와 나눈 대화를 질문·답변 묶음으로 정리한다. 대화에서 얻은 단서는 그 답변에 붙인다.
+  function recordsOf(suspectId) {
+    const records = [];
+    let question = null;
+    for (const m of chatLogs[suspectId] || []) {
+      if (m.role === 'user') question = m.text;
+      else if (m.role === 'model') { records.push({ q: question, a: m.text, clues: [] }); question = null; }
+      else if (m.role === 'system') records[records.length - 1]?.clues.push(m);
+      else question = null; // 전송 실패한 질문은 남기지 않는다
+    }
+    return records;
+  }
+  function pickNotebook(type, id) {
+    notebookPick = { type, id };
+    renderNotebookSuspects();
+    renderNotebookClues();
+    renderNotebookDetail();
   }
 
   function renderNotebookSuspects() {
     const list = $('notebook-suspect-list');
     list.innerHTML = '';
-    suspects.forEach((s, idx) => {
-      list.appendChild(selectableItem({
-        icon: '👤', strong: s.name, sub: s.role, selected: idx === 0,
-        onClick: (e) => {
-          clearNotebookSelection();
-          e.currentTarget.classList.add('selected');
-          showDetailInNotebook('용의자 프로필', `${s.name} (${s.role})`, `신분: ${s.role}`, s.publicBio || '');
-        },
-      }));
+    suspects.forEach((s) => {
+      const li = document.createElement('li');
+      const on = notebookPick?.type === 'suspect' && notebookPick.id === s.id;
+      const card = mk('button', `nb-card${on ? ' selected' : ''}`);
+      card.type = 'button';
+      const count = recordsOf(s.id).length;
+      card.append(portraitFor(s), mk('strong', null, s.name), mk('span', null, s.role),
+        mk('em', count ? 'has-talk' : null, count ? `진술 ${count}건` : '미심문'));
+      card.addEventListener('click', () => pickNotebook('suspect', s.id));
+      li.appendChild(card);
+      list.appendChild(li);
     });
   }
 
   function renderNotebookClues() {
     const list = $('notebook-clue-list');
     list.innerHTML = '';
-    Array.from(unlockedClueIds).sort().forEach((cid) => {
+    Array.from(unlockedClueIds).sort().forEach((cid, index) => {
       const c = allCluesMap[cid];
       if (!c) return;
-      list.appendChild(selectableItem({
-        icon: '📌', strong: c.title, sub: c.location,
-        onClick: (e) => {
-          clearNotebookSelection();
-          e.currentTarget.classList.add('selected');
-          showDetailInNotebook(`확보 단서 · ${c.role || '일반'}`, c.title, `발견 위치: ${c.location}`, c.text);
-        },
-      }));
+      const li = document.createElement('li');
+      const on = notebookPick?.type === 'clue' && notebookPick.id === cid;
+      const tag = mk('button', `nb-tag${on ? ' selected' : ''}`);
+      tag.type = 'button';
+      tag.append(mk('em', null, `No.${index + 1}`), mk('strong', null, c.title), mk('span', null, c.location));
+      tag.addEventListener('click', () => pickNotebook('clue', cid));
+      li.appendChild(tag);
+      list.appendChild(li);
     });
     $('notebook-clue-count').textContent = `${unlockedClueIds.size}건`;
+  }
+
+  function renderNotebookDetail() {
+    if (!notebookPick && suspects[0]) notebookPick = { type: 'suspect', id: suspects[0].id };
+    if (!notebookPick) return;
+    const photo = $('detail-photo');
+    const records = $('detail-records');
+    const actions = $('detail-actions');
+    photo.innerHTML = '';
+    records.innerHTML = '';
+    actions.innerHTML = '';
+    const go = (label, onClick) => {
+      const b = mk('button', 'btn btn-primary', label);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      actions.appendChild(b);
+    };
+
+    if (notebookPick.type === 'clue') {
+      const c = allCluesMap[notebookPick.id];
+      if (!c) return;
+      $('detail-badge').textContent = `증거 기록 · ${c.role || '확보 단서'}`;
+      $('detail-title').textContent = c.title;
+      $('detail-meta').textContent = `📍 발견 위치: ${c.location}`;
+      $('detail-body').textContent = c.text;
+      const shot = view.image && view.hotspots.find((h) => h.clueId === c.id && h.area);
+      if (shot) photo.appendChild(photoCrop(shot.area));
+      else { const icon = mk('div', 'nb-icon'); icon.innerHTML = OBJECT_SVG_LIBRARY[iconForClue(c.id)] || OBJECT_SVG_LIBRARY.document; photo.appendChild(icon); }
+      go('💬 이 증거 들고 심문하러 가기', () => { selectClueForChat(c.id); switchScreen('interrogate'); });
+      return;
+    }
+
+    const s = suspects.find((x) => x.id === notebookPick.id);
+    if (!s) return;
+    $('detail-badge').textContent = '용의자 조서';
+    $('detail-title').textContent = s.name;
+    $('detail-meta').textContent = `신분: ${s.role}`;
+    $('detail-body').textContent = s.publicBio || '';
+    photo.appendChild(portraitFor(s));
+    const list = recordsOf(s.id);
+    records.appendChild(mk('h5', null, `🗒️ 심문 기록 ${list.length ? `(${list.length}건)` : ''}`));
+    const told = list.flatMap((r) => r.clues);
+    if (told.length) {
+      const box = mk('div', 'nb-keys');
+      box.appendChild(mk('strong', null, '🔑 이 용의자에게서 얻은 단서'));
+      for (const c of told) {
+        const chip = mk('button', 'nb-key', c.title);
+        chip.type = 'button';
+        chip.addEventListener('click', () => pickNotebook('clue', c.id));
+        box.appendChild(chip);
+      }
+      records.appendChild(box);
+    }
+    if (!list.length) records.appendChild(mk('p', 'nb-empty', '아직 심문하지 않았습니다. 심문한 내용은 이곳에 자동으로 기록됩니다.'));
+    const ol = mk('ol', 'nb-log');
+    list.forEach((r) => {
+      const li = mk('li', r.clues.length ? 'is-key' : null);
+      if (r.q) li.appendChild(mk('p', 'nb-q', r.q));
+      li.appendChild(mk('p', 'nb-a', r.a));
+      ol.appendChild(li);
+    });
+    if (list.length) records.appendChild(ol);
+    go(`💬 ${s.name} 심문하러 가기`, () => {
+      currentSuspectId = s.id;
+      renderInterrogateSuspects();
+      $('chat-target-name').textContent = `${s.name} (${s.role})`;
+      renderChatLog(s.id);
+      switchScreen('interrogate');
+    });
   }
 
   // ---------- 심문실 ----------
@@ -2304,7 +2405,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     list.innerHTML = '';
     suspects.forEach((s) => {
       list.appendChild(selectableItem({
-        icon: '👤', strong: s.name, sub: s.role, selected: s.id === currentSuspectId, id: s.id,
+        avatar: portraitFor(s), strong: s.name, sub: s.role, selected: s.id === currentSuspectId, id: s.id,
         onClick: () => {
           currentSuspectId = s.id;
           renderInterrogateSuspects();
@@ -2387,6 +2488,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (/아들|장남|차남/.test(role)) return SUSPECT_FIGURES.son;
     return SUSPECT_FIGURES.default;
   }
+  // 취조실 그림 두 겹: 뒤에는 방 전체, 앞에는 탁자부터 아래만 잘라 용의자 위에 겹친다.
+  function renderInterroRoom() {
+    const stage = $('interro-stage');
+    const layers = ['.interro-back', '.interro-front'].map((cls) => {
+      const img = document.createElement('img');
+      img.src = INTERRO_ROOM.image;
+      img.alt = '';
+      stage.querySelector(cls).replaceChildren(img);
+      return img;
+    });
+    stage.querySelector('.interro-front').appendChild(mk('i', 'interro-light'));
+    // 그림은 아래에 맞춰 꽉 채우므로(object-fit: cover), 탁자 모서리의 실제 높이를 계산해 자른다.
+    const fit = () => {
+      const { clientWidth: w, clientHeight: h } = stage;
+      if (!w || !h) return;
+      const shown = Math.max(h, w / INTERRO_ROOM.ratio);
+      const edge = Math.max(0, h - (1 - INTERRO_ROOM.edge) * shown);
+      layers[1].style.clipPath = `inset(${edge.toFixed(1)}px 0 0 0)`;
+      stage.style.setProperty('--table-edge', `${(h - edge).toFixed(1)}px`);
+    };
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+    fit();
+  }
+
   function updateInterroStage(suspectId) {
     const stage = $('interro-stage');
     if (!stage) return;
@@ -2484,6 +2609,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (submitBtn) submitBtn.disabled = false;
       save();
       if (currentSuspectId === suspectId) renderChatLog(suspectId);
+      renderNotebookSuspects(); // 수첩의 대화 횟수와 조서에 바로 반영한다
+      renderNotebookDetail();
     }
   });
 
@@ -2665,8 +2792,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('notebook-suspect-count').textContent = `${suspects.length}명`;
   if (view.image) renderPhotoScene();
   else $('dynamic-scene-bg').innerHTML = SCENE_THEME_BACKGROUNDS[view.sceneTheme] || SCENE_THEME_BACKGROUNDS.mansion_study;
-  $('interro-stage').querySelector('.interro-back').innerHTML = INTERRO_ROOM_BACK;
-  $('interro-stage').querySelector('.interro-front').innerHTML = INTERRO_ROOM_FRONT;
+  renderInterroRoom();
   // 물건 그림은 배경(가로 1280 기준)과 같은 비율로 커지고 작아져야 그림 속 가구와 위치가 맞는다.
   const stage = $('crime-scene-stage');
   const fitScene = () => stage.style.setProperty('--scene-scale', (stage.clientWidth / 1280).toFixed(3));
@@ -2681,8 +2807,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderChatLog(currentSuspectId);
   renderAccuseSuspects();
   renderSelectedClueBanner();
+  renderNotebookDetail();
+  let noteTimer = null;
+  $('detective-notes').addEventListener('input', () => {
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(save, 600); // 입력이 잠시 멈추면 저장
+  });
   if (suspects[0]) {
-    showDetailInNotebook('용의자 프로필', `${suspects[0].name} (${suspects[0].role})`, `신분: ${suspects[0].role}`, suspects[0].publicBio || '');
     $('chat-target-name').textContent = `${suspects[0].name} (${suspects[0].role})`;
   }
   toast(`✨ [${startData.title}] 현장이 로드되었습니다! 화면 속 물건을 클릭해 단서를 수집하세요.`);

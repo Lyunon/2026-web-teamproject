@@ -206,7 +206,7 @@ void main(){
       float f=0.04+0.96*pow(1.0-abs(dot(n,rd)),5.0);
       if(rnd()<f){ rd=reflect(rd,n); ro=wp+n*0.001; } else { thr*=mix(vec3(1.0),h.color,h.mat==15?0.85:0.25); ro=wp+rd*0.003;
         // 안쪽 면은 건너뛴다
-        float t2; vec3 n2,l2; ro=wp+rd*(2.0*min(min(h.half_.x,h.half_.z),0.03)+0.004); }
+        float t2; vec3 n2,l2; ro=wp+rd*(2.0*min(min(h.half_.x,h.half_.y),min(h.half_.z,0.03))+0.004); }
       specPath=true; continue;
     }
     material(h,wp,n,alb,em,spec,gloss);

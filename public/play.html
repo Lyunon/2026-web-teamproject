@@ -67,38 +67,32 @@
         </div>
       </div>
 
-      <div class="notebook-3col-layout">
-        <div class="notebook-left-col">
-          <div class="section-panel">
-            <h3>
-              <span>👤 용의자 목록</span>
-              <span id="notebook-suspect-count" style="font-size: 0.8rem; color: var(--text-muted);">5명</span>
-            </h3>
-            <ul id="notebook-suspect-list" class="item-list"></ul>
-          </div>
-
-          <div class="section-panel" style="flex: 1;">
-            <h3>
-              <span>📌 확보한 단서</span>
-              <span id="notebook-clue-count" style="font-size: 0.8rem; color: var(--text-muted);">3건</span>
-            </h3>
-            <ul id="notebook-clue-list" class="item-list"></ul>
-          </div>
+      <!-- 수사관의 책상: 왼쪽 파일 · 가운데 조서 · 오른쪽 메모 -->
+      <div class="notebook-desk">
+        <div class="nb-files">
+          <h3><span>👤 용의자 파일</span><span id="notebook-suspect-count">5명</span></h3>
+          <ul id="notebook-suspect-list" class="nb-cards"></ul>
+          <h3><span>📌 증거 봉투</span><span id="notebook-clue-count">3건</span></h3>
+          <ul id="notebook-clue-list" class="nb-evidence"></ul>
         </div>
 
-        <div class="section-panel">
-          <h3>🔎 선택 항목 상세 설명</h3>
-          <div class="detail-view-box">
-            <span id="detail-badge" class="detail-badge">용의자 프로필</span>
-            <h4 id="detail-title"></h4>
-            <div id="detail-meta" class="detail-meta"></div>
-            <div id="detail-body" class="detail-body"></div>
+        <article class="detail-view-box nb-dossier" aria-live="polite">
+          <span id="detail-badge" class="detail-badge">용의자 조서</span>
+          <div class="nb-head">
+            <div id="detail-photo" class="nb-photo"></div>
+            <div>
+              <h4 id="detail-title"></h4>
+              <div id="detail-meta" class="detail-meta"></div>
+            </div>
           </div>
-        </div>
+          <div id="detail-body" class="detail-body"></div>
+          <div id="detail-records" class="nb-records"></div>
+          <div id="detail-actions" class="nb-actions"></div>
+        </article>
 
-        <div class="section-panel">
-          <h3>📝 수사 노트 (생각 정리)</h3>
-          <textarea id="detective-notes" class="notes-textarea" placeholder="용의자들의 시간대별 동선과 단서 조합을 자유롭게 기록하세요..."></textarea>
+        <div class="nb-notes">
+          <h3>📝 수사 메모</h3>
+          <textarea id="detective-notes" class="notes-textarea" maxlength="3000" placeholder="용의자들의 시간대별 동선과 단서 조합을 자유롭게 기록하세요..."></textarea>
           <div class="notes-status">작성 내용은 자동 저장됩니다.</div>
         </div>
       </div>
