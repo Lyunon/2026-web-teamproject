@@ -1451,29 +1451,26 @@ const EPISODES_DB = {
       title: '송림 저택의 마지막 밤',
       roomTitle: '송림 저택 2층 서재 & 보안 모니터실',
       sceneTheme: 'mansion_study',
-      intro: '폭우로 길이 끊긴 송림 저택에서 강태산 회장이 숨진 채 발견되었다. 주치의는 심장마비라고 하지만, 회장은 어제까지 건강했고 이번 주에 유언장을 고치려 했다는 소문이 있다. 날이 밝아 도로가 열리기 전까지, 저택 안의 다섯 명 중 누군가의 거짓말을 찾아내야 한다.',
-      suspects: [
-        { id: 'butler', name: '박영찬', role: '집사', publicBio: '31년째 이 집을 지킨 집사. 말수가 적고 회장의 일과를 모두 알고 있다.' },
-        { id: 'secretary', name: '한소영', role: '비서', publicBio: '5년째 회장을 보좌한 비서. 시신의 첫 발견자.' },
-        { id: 'son', name: '강지훈', role: '장남', publicBio: '그룹 부사장. 아버지와 사이가 좋지 않았다는 소문이 있다.' },
-        { id: 'wife', name: '윤세라', role: '회장의 부인', publicBio: '6년 전 재혼한 부인. 결혼 전에는 간호사였다.' },
-        { id: 'doctor', name: '오진석', role: '주치의', publicBio: '20년 지기 주치의이자 재단병원 원장. 사망 직후 가장 먼저 달려왔다.' }
-      ],
-      clues: [
-        { id: 'c01', title: '서재의 현장', location: '서재', role: '현장 기본', text: '회장이 안락의자에 기대어 숨져 있다. 외상은 없고 책상 위는 정돈되어 있다. 창문은 안에서 잠겨 있다.' },
-        { id: 'c02', title: '취침 전 쟁반', location: '서재 책상', role: '현장 기본', text: '쟁반 위에 브랜디 잔과 약 포장지 한 장이 있다. 잔은 비어 있고 약은 이미 복용한 흔적이 있다.' },
-        { id: 'c03', title: '고립된 저택', location: '저택 전체', role: '현장 기본', text: '18시에 폭우로 진입로가 통제되어 외부인은 들어올 수 없다. 저택 안에는 용의자 5명과 회장뿐이다.' }
+      // 3D 로 그린 현장 (tools/scene-render/scenes/mansion.js). area 는 그림에 대한 % [x, y, w, h]
+      image: './images/scenes/mansion-001.jpg',
+      fx: [
+        { type: 'rain', area: [23.9, 9, 15.2, 39.5] },
+        { type: 'lightning' },
+        { type: 'fire' },
+        { type: 'lamp', area: [56, 40, 24, 34] },
+        { type: 'screen', area: [87.6, 34.2, 9.8, 14.2] },
+        { type: 'dust', area: [45, 30, 35, 40] }
       ],
       hotspots: [
-        { mode: 'investigate', target: 'inner_door', clueId: 'c14', iconType: 'door', label: '🚪 서재의 안쪽 문 (c14)', x: 4.5, y: 24 },
-        { mode: 'clue', clueId: 'c03', iconType: 'window', label: '🌧️ 폭우로 고립된 창밖 (c03)', x: 18, y: 9 },
-        { mode: 'investigate', target: 'medicine_cabinet', clueId: 'c04', iconType: 'medicine_cabinet', label: '💊 서재 약장 (c04)', x: 35.5, y: 11 },
-        { mode: 'clue', clueId: 'c01', iconType: 'armchair', label: '🪑 안락의자 현장 (c01)', x: 16, y: 47 },
-        { mode: 'clue', clueId: 'c02', iconType: 'tray', label: '🍷 취침 전 쟁반 (c02)', x: 38.5, y: 43 },
-        { mode: 'investigate', target: 'study_desk', clueId: 'c07', iconType: 'document', label: '📄 서재 책상 위 유언장 (c07)', x: 53.5, y: 42 },
-        { mode: 'investigate', target: 'desk_drawer', clueId: 'c10', iconType: 'drawer', label: '🗄️ 서재 책상 서랍 (c10)', x: 55.5, y: 64, lock: true },
-        { mode: 'investigate', target: 'cctv', clueId: 'c06', iconType: 'cctv', label: '📹 보안실 복도 CCTV (c06)', x: 75.5, y: 10, lock: true },
-        { mode: 'investigate', target: 'doctor_bag', clueId: 'c13', iconType: 'bag', label: '🧰 오진석의 의료 가방 (c13)', x: 77, y: 56 }
+        { mode: 'investigate', target: 'inner_door', clueId: 'c14', iconType: 'door', label: '🚪 서재의 안쪽 문', area: [4, 16.3, 15.4, 56.8], inspect: 'flashlight' },
+        { mode: 'clue', clueId: 'c03', iconType: 'window', label: '🌧️ 폭우로 고립된 창밖', area: [23.3, 8.2, 16.5, 41.3] },
+        { mode: 'investigate', target: 'medicine_cabinet', clueId: 'c04', iconType: 'medicine_cabinet', label: '💊 서재 약장', area: [44.4, 15.7, 12.4, 27.4], inspect: 'bottles' },
+        { mode: 'clue', clueId: 'c01', iconType: 'armchair', label: '🪑 안락의자 현장', area: [7, 43.4, 20.5, 42] },
+        { mode: 'clue', clueId: 'c02', iconType: 'tray', label: '🍷 취침 전 쟁반', area: [26, 59.4, 11.9, 13.4] },
+        { mode: 'investigate', target: 'study_desk', clueId: 'c07', iconType: 'document', label: '📄 서재 책상 위 서류', area: [47, 58, 16.5, 10], inspect: 'papers' },
+        { mode: 'investigate', target: 'desk_drawer', clueId: 'c10', iconType: 'drawer', label: '🗄️ 서재 책상 서랍', area: [66.4, 70.7, 8.7, 10.5], lock: true },
+        { mode: 'investigate', target: 'cctv', clueId: 'c06', iconType: 'cctv', label: '📹 보안실 복도 CCTV', area: [85.8, 32.2, 13.7, 18.7], lock: true },
+        { mode: 'investigate', target: 'doctor_bag', clueId: 'c13', iconType: 'bag', label: '🧰 오진석의 의료 가방', area: [80.2, 72.5, 15, 21.5], inspect: 'bag' }
       ]
     },
   },
@@ -1860,6 +1857,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     return li;
   }
 
+  // ---------- 3D 현장 그림 ----------
+  // 그림(view.image) 위에 비·번개·불빛 같은 움직임(view.fx)을 겹친다. 클릭은 통과시킨다.
+  function renderPhotoScene() {
+    const bg = $('dynamic-scene-bg');
+    bg.innerHTML = '';
+    $('crime-scene-stage').classList.add('has-photo');
+    const img = document.createElement('img');
+    img.className = 'scene-photo';
+    img.src = view.image;
+    img.alt = view.roomTitle || '사건 현장';
+    img.draggable = false;
+    bg.appendChild(img);
+    for (const fx of view.fx || []) {
+      const layer = mk('div', `scene-fx fx-${fx.type}`);
+      if (fx.area) {
+        const [x, y, w, h] = fx.area;
+        Object.assign(layer.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+      }
+      if (fx.type === 'dust') {
+        for (let i = 0; i < 16; i += 1) {
+          const mote = mk('i', null);
+          Object.assign(mote.style, { left: `${(i * 37) % 100}%`, top: `${(i * 61) % 100}%`, animationDelay: `${-i * 0.9}s`, animationDuration: `${7 + (i % 5)}s` });
+          layer.appendChild(mote);
+        }
+      }
+      bg.appendChild(layer);
+    }
+  }
+
   // ---------- 현장 오브젝트 ----------
   function renderHotspots() {
     const container = $('dynamic-scene-hotspots');
@@ -1872,6 +1898,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       btn.style.top = `${hs.y}%`;
       const done = hs.mode === 'clue' || investigatedTargets.has(hs.target);
       btn.classList.add(done ? 'state-done' : 'state-ready');
+
+      // 3D 현장 그림: 물건은 그림 속에 있으므로 클릭할 수 있는 영역만 올린다.
+      if (view.image && hs.area) {
+        const [x, y, w, h] = hs.area;
+        btn.classList.add('is-area');
+        if (!done && hs.lock) btn.classList.add('state-code');
+        Object.assign(btn.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+        btn.append(mk('span', 'hotspot-pulse', done ? '✔' : (hs.lock ? '🔐' : '')), mk('span', 'hotspot-label', cleanLabel(hs.label)));
+        btn.setAttribute('aria-label', cleanLabel(hs.label));
+        btn.addEventListener('click', () => onHotspot(hs));
+        container.appendChild(btn);
+        return;
+      }
 
       const visual = mk('div', 'hotspot-visual');
       if (!done && hs.lock) btn.classList.add('state-code'); // 비밀번호·퍼즐이 걸린 물건
@@ -1887,7 +1926,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   // code: 잠금 장치에 입력한 값. 없으면 잠금 장치가 있는지 서버에 묻는다.
-  async function onHotspot(hs, code) {
+  // inspected: 확대 조사에서 직접 찾아낸 뒤의 호출. 이때만 단서를 받는다.
+  async function onHotspot(hs, code, inspected = false) {
     if (hs.mode === 'clue') {
       const clue = allCluesMap[hs.clueId];
       if (clue) openClueCloseupModal(clue, false, hs.iconType);
@@ -1896,13 +1936,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (investigating) return;
     investigating = true;
     try {
+      const probe = Boolean(hs.inspect) && !inspected && code == null && !investigatedTargets.has(hs.target);
       const r = await api('investigate', {
         caseId: CASE_ID,
         target: hs.target,
         unlocked: Array.from(unlockedClueIds),
         ...(code != null ? { code } : {}),
+        ...(probe ? { probe: true } : {}),
       });
-      if (r.status === 'CODE') {
+      if (r.status === 'READY') {
+        const { openInspector } = await import('./inspect.js');
+        openInspector(hs.inspect, { title: cleanLabel(hs.label), onDone: () => onHotspot(hs, undefined, true) });
+      } else if (r.status === 'CODE') {
         play('locked');
         openLockModal(hs, r.lock);
       } else if (r.status === 'WRONG') {
@@ -1972,11 +2017,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ---------- 모달 ----------
   const closeupModal = $('evidence-closeup-modal');
 
+  // 현장 그림에서 해당 물건 부분만 잘라 낸 사진. area 는 그림에 대한 % [x, y, w, h]
+  function photoCrop([x, y, w, h]) {
+    const box = mk('div', 'photo-crop');
+    const side = Math.max(w * 12.8, h * 6.8) * 1.15; // 정사각형 한 변 (1280×680 기준 픽셀)
+    const cx = (x + w / 2) * 12.8;
+    const cy = (y + h / 2) * 6.8;
+    const img = document.createElement('img');
+    img.src = view.image;
+    img.alt = '';
+    Object.assign(img.style, {
+      width: `${(1280 / side) * 100}%`,
+      left: `${(0.5 - cx / side) * 100}%`,
+      top: `${(0.5 - cy / side) * 100}%`,
+    });
+    box.appendChild(img);
+    return box;
+  }
+
   // 단서를 처음 발견한 현장 물건의 그림 (없으면 서류)
   const iconForClue = (id) => view.hotspots.find((h) => h.clueId === id)?.iconType || 'document';
 
   function openClueCloseupModal(clue, isNewlyFound, iconType = 'document', context = 'scene') {
-    $('closeup-svg-holder').innerHTML = OBJECT_SVG_LIBRARY[iconType] || OBJECT_SVG_LIBRARY.document;
+    const holder = $('closeup-svg-holder');
+    holder.innerHTML = OBJECT_SVG_LIBRARY[iconType] || OBJECT_SVG_LIBRARY.document;
+    const shot = view.image && view.hotspots.find((h) => h.clueId === clue.id && h.area);
+    if (shot) holder.replaceChildren(photoCrop(shot.area));
     const pill = $('closeup-status-pill');
     pill.textContent = isNewlyFound ? '🎉 신규 단서 획득!' : '✔ 확보된 단서 감식';
     pill.style.color = 'var(--success)';
@@ -2597,7 +2663,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('case-intro-text').textContent = startData.intro;
   $('scene-room-heading').textContent = `🔍 사건 현장 — ${view.roomTitle}`;
   $('notebook-suspect-count').textContent = `${suspects.length}명`;
-  $('dynamic-scene-bg').innerHTML = SCENE_THEME_BACKGROUNDS[view.sceneTheme] || SCENE_THEME_BACKGROUNDS.mansion_study;
+  if (view.image) renderPhotoScene();
+  else $('dynamic-scene-bg').innerHTML = SCENE_THEME_BACKGROUNDS[view.sceneTheme] || SCENE_THEME_BACKGROUNDS.mansion_study;
   $('interro-stage').querySelector('.interro-back').innerHTML = INTERRO_ROOM_BACK;
   $('interro-stage').querySelector('.interro-front').innerHTML = INTERRO_ROOM_FRONT;
   // 물건 그림은 배경(가로 1280 기준)과 같은 비율로 커지고 작아져야 그림 속 가구와 위치가 맞는다.
