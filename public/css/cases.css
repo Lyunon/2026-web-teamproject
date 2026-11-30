@@ -1,0 +1,162 @@
+/* 사건 목록 카드: 에피소드마다 표지 그림·색·제목 글꼴이 다르다. 본문은 읽기 좋게 공통 규칙을 쓴다. */
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Gowun+Batang:wght@700&family=Jua&family=Nanum+Myeongjo:wght@700;800&family=Song+Myung&display=swap');
+
+.episode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; }
+.difficulty-heading { margin-bottom: -8px; }
+
+.episode-card {
+  /* 테마가 바꾸는 값 */
+  --card-bg: #1d1d1f;
+  --card-text: #eceae4;
+  --card-muted: #b9b6ac;
+  --card-title: #fff;
+  --card-accent: var(--accent);
+  --card-line: rgba(255, 255, 255, 0.14);
+  --card-hook-bg: rgba(255, 255, 255, 0.07);
+  --card-btn: var(--card-accent);
+  --card-btn-text: #17130d;
+  --card-title-font: var(--font-display);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--card-bg);
+  color: var(--card-text);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.episode-card:hover { transform: translateY(-5px); box-shadow: 0 26px 46px rgba(0, 0, 0, 0.7), 0 0 0 2px var(--card-accent); }
+
+.episode-cover { aspect-ratio: 520 / 180; border-bottom: 3px solid var(--card-accent); }
+.episode-cover svg { display: block; width: 100%; height: 100%; }
+
+.episode-body { flex: 1; display: flex; flex-direction: column; padding: 18px 22px 22px; }
+.episode-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; font-size: 0.8rem; }
+.episode-tag { padding: 4px 10px; border-radius: 3px; font-weight: 700; letter-spacing: 0.04em; color: var(--card-accent); border: 1px solid var(--card-accent); }
+.episode-difficulty { font-weight: 700; color: var(--card-muted); }
+.episode-card h2 { font-family: var(--card-title-font); font-weight: 400; font-size: 1.45rem; line-height: 1.3; margin-bottom: 12px; color: var(--card-title); word-break: keep-all; }
+
+/* 본문: 단어 중간에서 끊지 않고, 넉넉한 줄 간격과 또렷한 대비 */
+.episode-desc, .episode-hook { font-family: var(--font-body); word-break: keep-all; overflow-wrap: anywhere; }
+.episode-desc { font-size: 1.02rem; line-height: 1.85; letter-spacing: -0.005em; color: var(--card-text); margin-bottom: 14px; }
+.episode-hook {
+  margin-bottom: 18px; padding: 11px 14px; font-size: 1rem; font-weight: 700; line-height: 1.6;
+  color: var(--card-title); background: var(--card-hook-bg); border-left: 4px solid var(--card-accent); border-radius: 0 6px 6px 0;
+}
+
+.episode-Start-wrap { margin-top: auto; }
+.episode-Start-wrap .btn { width: 100%; padding: 13px; font-size: 1rem; }
+.episode-Start-wrap .btn-primary { background: var(--card-btn); border-color: var(--card-btn); color: var(--card-btn-text); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35); }
+.episode-Start-wrap .btn-primary:hover { background: var(--card-btn); border-color: var(--card-btn); color: var(--card-btn-text); filter: brightness(1.12); }
+.episode-Start-wrap .btn-primary::after { content: "→"; }
+
+/* 1. 라디오 생방송: 보랏빛 밤과 네온 */
+.theme-studio { --card-bg: #1a1030; --card-text: #ece6ff; --card-muted: #b7a9dc; --card-accent: #ff5c97; --card-line: rgba(255, 92, 151, 0.3); --card-hook-bg: rgba(255, 92, 151, 0.13); --card-btn-text: #230513; }
+.theme-studio h2 { text-shadow: 0 0 12px rgba(255, 92, 151, 0.65); }
+
+/* 2. 축제 전야: 칠판 표지와 줄 노트 */
+.theme-school {
+  --card-bg: #fbfaf3; --card-text: #22303f; --card-muted: #566474; --card-title: #17293c; --card-accent: #1f7a56;
+  --card-line: rgba(31, 122, 86, 0.35); --card-hook-bg: #ffec9c; --card-btn-text: #fff; --card-title-font: 'Jua', var(--font-body);
+}
+.theme-school .episode-body { background: linear-gradient(90deg, transparent 10px, rgba(220, 80, 80, 0.5) 10px 11.5px, transparent 11.5px); }
+
+/* 3. 송림 저택: 자줏빛과 금테, 명조 제목 */
+.theme-mansion {
+  --card-bg: #2b0f17; --card-text: #f3e7d8; --card-muted: #cdb08c; --card-title: #f5d99a; --card-accent: #d4a85a;
+  --card-line: rgba(212, 168, 90, 0.45); --card-hook-bg: rgba(212, 168, 90, 0.14); --card-title-font: 'Nanum Myeongjo', serif;
+}
+.theme-mansion h2 { font-weight: 800; }
+.theme-mansion::after, .theme-restaurant::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--card-accent); border-radius: 7px; opacity: 0.45; pointer-events: none; }
+
+/* 4. 라 루체: 크림색 코스 메뉴판 */
+.theme-restaurant {
+  --card-bg: #f6efe0; --card-text: #33241f; --card-muted: #75564c; --card-title: #6d1126; --card-accent: #8e1b32;
+  --card-line: rgba(142, 27, 50, 0.35); --card-hook-bg: rgba(142, 27, 50, 0.09); --card-btn-text: #fff5e6; --card-title-font: 'Nanum Myeongjo', serif;
+}
+.theme-restaurant h2 { font-weight: 800; text-align: center; }
+.theme-restaurant h2::after { content: "✦"; display: block; margin-top: 2px; font-size: 0.8rem; color: #b08a45; }
+
+/* 5. 천문대: 한겨울 밤하늘 */
+.theme-observatory {
+  --card-bg: #0d1734; --card-text: #e4ecff; --card-muted: #9fb4e4; --card-accent: #8fc2ff;
+  --card-line: rgba(143, 194, 255, 0.35); --card-hook-bg: rgba(143, 194, 255, 0.13); --card-btn-text: #07122b; --card-title-font: 'Do Hyeon', var(--font-body);
+}
+
+/* 6. 등대섬: 청록 해무와 호박색 등불 */
+.theme-lighthouse {
+  --card-bg: #11292e; --card-text: #e2efec; --card-muted: #a2c2bd; --card-title: #ffe3a1; --card-accent: #ffc95c;
+  --card-line: rgba(255, 201, 92, 0.32); --card-hook-bg: rgba(255, 201, 92, 0.12); --card-title-font: 'Song Myung', serif;
+}
+
+.theme-lighthouse h2 { font-size: 1.58rem; }
+
+/* 7. 도서관: 짙은 갈색 서가와 낡은 종이 */
+.theme-library {
+  --card-bg: #efe4cc; --card-text: #34271a; --card-muted: #74604a; --card-title: #3c2412; --card-accent: #7a4a1e;
+  --card-line: rgba(122, 74, 30, 0.4); --card-hook-bg: rgba(122, 74, 30, 0.12); --card-btn-text: #fff3df; --card-title-font: 'Gowun Batang', serif;
+}
+.theme-library h2 { font-weight: 700; }
+
+/* 8. 서커스: 붉은 천막과 금색 */
+.theme-circus {
+  --card-bg: #3a0d14; --card-text: #fff1dc; --card-muted: #e8bd90; --card-title: #ffd45c; --card-accent: #ffc83a;
+  --card-line: rgba(255, 200, 58, 0.5); --card-hook-bg: rgba(255, 200, 58, 0.14); --card-title-font: 'Jua', var(--font-body);
+}
+.theme-circus .episode-cover { border-bottom: 4px dashed var(--card-accent); }
+
+/* 9. 심해: 깊은 바닷속 청록 */
+.theme-deepsea {
+  --card-bg: #04202b; --card-text: #d9f4f8; --card-muted: #8cc3cc; --card-title: #9ff2ff; --card-accent: #3fd8e8;
+  --card-line: rgba(63, 216, 232, 0.36); --card-hook-bg: rgba(63, 216, 232, 0.12); --card-btn-text: #012029; --card-title-font: 'Do Hyeon', var(--font-body);
+}
+
+/* ---------- 표지의 작은 움직임 (움직임 줄이기 설정은 base.css 가 끈다) ---------- */
+.fx-eq { transform-box: fill-box; transform-origin: bottom; animation: fxEq 1.2s ease-in-out infinite alternate; }
+@keyframes fxEq { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+.fx-blink { animation: fxBlink 2.6s ease-in-out infinite; }
+@keyframes fxBlink { 50% { opacity: 0.72; } }
+.fx-rain { animation: fxRain 0.7s linear infinite; }
+@keyframes fxRain { from { transform: translate(5px, -14px); } to { transform: translate(-5px, 14px); } }
+.fx-flash { opacity: 0; animation: fxFlash 6s linear infinite; }
+@keyframes fxFlash { 0%, 78%, 84%, 100% { opacity: 0; } 80%, 87% { opacity: 0.9; } }
+.fx-flame { transform-box: fill-box; transform-origin: bottom; animation: fxFlame 0.9s ease-in-out infinite alternate; }
+@keyframes fxFlame { to { transform: scale(0.86, 1.14); } }
+.fx-twinkle { animation: fxBlink 3.4s ease-in-out infinite; }
+.fx-meteor { animation: fxMeteor 3.8s ease-in infinite; }
+@keyframes fxMeteor { 0% { opacity: 0; transform: translate(-30px, -16px); } 30% { opacity: 1; } 60%, 100% { opacity: 0; transform: translate(40px, 22px); } }
+.fx-snow { animation: fxSnow 5s ease-in-out infinite alternate; }
+@keyframes fxSnow { from { transform: translate(-4px, -6px); } to { transform: translate(5px, 5px); } }
+.fx-beam { transform-origin: 352px 46px; animation: fxBeam 5s ease-in-out infinite alternate; }
+@keyframes fxBeam { from { transform: rotate(-5deg); opacity: 0.65; } to { transform: rotate(6deg); opacity: 1; } }
+.fx-wave { animation: fxWave 4s ease-in-out infinite alternate; }
+@keyframes fxWave { to { transform: translateX(30px); } }
+.fx-fog { animation: fxWave 7s ease-in-out infinite alternate; }
+
+.fx-page { animation: fxPage 4.5s ease-in-out infinite alternate; }
+@keyframes fxPage { to { transform: translate(6px, -10px); } }
+.fx-spot { animation: fxBlink 4s ease-in-out infinite; }
+.fx-swing { transform-origin: 266px 18px; animation: fxSwing 3.2s ease-in-out infinite alternate; }
+@keyframes fxSwing { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.fx-ray { animation: fxBlink 5s ease-in-out infinite; }
+.fx-fish { animation: fxFish 6s ease-in-out infinite alternate; }
+@keyframes fxFish { to { transform: translateX(36px); } }
+.fx-bubble { animation: fxBubble 4s ease-in-out infinite alternate; }
+@keyframes fxBubble { from { transform: translateY(8px); } to { transform: translateY(-14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-flash { opacity: 0.8; }
+  .fx-meteor { opacity: 0.9; }
+}
+@media (max-width: 1040px) {
+  .episode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .episode-grid { grid-template-columns: minmax(0, 1fr); }
+  .episode-body { padding: 16px 18px 20px; }
+  .episode-card h2 { font-size: 1.5rem; }
+  .theme-lighthouse h2 { font-size: 1.6rem; }
+}
