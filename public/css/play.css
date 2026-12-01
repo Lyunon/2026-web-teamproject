@@ -1649,18 +1649,42 @@
   body.has-coach #accuse-modal .accuse-card { max-height: calc(100dvh - 312px); }
 }
 
-/* 사건 수첩: 용의자 조서의 심문 기록 */
-.nb-records { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+/* 사건 수첩: 용의자 조서의 심문 핵심 */
+.nb-records { display: flex; flex-direction: column; gap: 10px; max-height: 440px; overflow-y: auto; }
 .nb-records:empty { display: none; }
 .nb-records h5 { padding-top: 12px; border-top: 1px dashed rgba(90, 70, 40, 0.45); font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--ink); }
-.nb-empty { font-size: 0.9rem; color: var(--ink-muted); }
+.nb-empty { font-size: 0.9rem; line-height: 1.7; color: var(--ink-muted); word-break: keep-all; }
 .nb-log { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.nb-log li { padding: 8px 12px; border-left: 3px solid rgba(90, 70, 40, 0.35); font-size: 0.9rem; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
-.nb-log li.is-key { border-left-color: #a8161f; background: rgba(255, 226, 122, 0.35); }
-.nb-q { color: #24408a; font-weight: 700; }
-.nb-q::before { content: "Q. "; }
-.nb-a { color: var(--ink); }
-.nb-a::before { content: "A. "; font-weight: 900; color: #8a5a22; }
-.nb-got { margin-top: 4px; font-size: 0.82rem; font-weight: 700; color: #8a1c20; }
+.nb-log li { --tag: #6a5a44; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; border-left: 4px solid var(--tag); background: rgba(255, 252, 240, 0.45); word-break: keep-all; overflow-wrap: anywhere; }
+.nb-log li.tag-new { --tag: #1f6a48; }
+.nb-log li.tag-conflict { --tag: #a8161f; background: rgba(255, 214, 190, 0.45); }
+.nb-log li.tag-shaken { --tag: #b45a10; }
+.nb-log li.tag-confirm { --tag: #24408a; }
+.nb-note-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.76rem; color: var(--ink-muted); }
+.nb-note-head em { padding: 1px 8px; border-radius: 3px; font-style: normal; font-weight: 900; color: #fff; background: var(--tag); }
+.nb-summary { font-size: 0.95rem; font-weight: 700; line-height: 1.65; color: var(--ink); }
+.nb-next { font-size: 0.85rem; line-height: 1.6; color: #4a3a24; }
+.nb-key { padding: 3px 10px; font: inherit; font-size: 0.8rem; font-weight: 700; color: #2a1c0e; background: #ffe27a; border: 0; border-radius: 3px; cursor: pointer; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); }
+.msg.system-note { align-self: center; padding: 6px 14px; font-size: 0.82rem; color: var(--accent); background: rgba(232, 185, 35, 0.1); border: 1px dashed rgba(232, 185, 35, 0.5); border-radius: 99px; }
 
+/* 증거 확대 창의 닫기(✕) */
+.closeup-x {
+  position: absolute; top: 10px; right: 10px; z-index: 5; width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 1.05rem; cursor: pointer;
+  color: var(--text-main); background: rgba(0, 0, 0, 0.6); border: 1px solid var(--border-strong);
+}
+.closeup-x:hover { color: #111; background: var(--accent); border-color: var(--accent); }
+.evidence-closeup-header { padding-right: 44px; }
 .detail-view-box .detail-body { flex: none; }
+
+/* 증거 수집 안내: 잠금 장치 푸는 방법 · 먼저 할 일 목록 */
+.lock-guide { margin: 10px 0 14px; padding: 10px 14px; text-align: left; font-size: 0.86rem; line-height: 1.6; background: rgba(232, 185, 35, 0.1); border: 1px solid rgba(232, 185, 35, 0.45); border-radius: 8px; word-break: keep-all; }
+.lock-guide[hidden] { display: none; }
+.lock-guide strong { display: block; margin-bottom: 2px; color: var(--accent); }
+.todo-intro { margin: 0 0 8px; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: left; }
+.todo-list li { display: flex; gap: 8px; align-items: flex-start; line-height: 1.55; word-break: keep-all; }
+.todo-list li.done .todo-text { opacity: 0.6; }
+.todo-mark { flex: none; }
+.msg.system-guide { align-self: stretch; padding: 10px 14px; font-size: 0.86rem; background: rgba(232, 185, 35, 0.1); border: 1px dashed rgba(232, 185, 35, 0.55); border-radius: 10px; }
+.msg.system-guide > strong { display: block; margin-bottom: 6px; color: var(--accent); }

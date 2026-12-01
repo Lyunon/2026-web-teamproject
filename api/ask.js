@@ -14,7 +14,7 @@ import {
 } from "./_lib/caseStore.js";
 import { generateSuspectReply } from "./_lib/gemini.js";
 import { buildSystemInstruction, buildShownClueMessage } from "./_lib/prompt.js";
-import { unlockByAsk, unlockByShow, looksLikeConfession } from "./_lib/rules.js";
+import { unlockByAsk, unlockByShow, looksLikeConfession, buildKeyNotes, blockedAskGuide } from "./_lib/rules.js";
 import { requireUser } from "./_lib/firebase.js";   
 
 const CONFESSION_FALLBACK = {
@@ -90,6 +90,13 @@ export default route(["POST"], async ({ body, req }) => {
     guarded,
     newClues: newIds.map((id) => publicClue(clueMap[id])),
     unlocked: nextUnlocked,
+    // 사건 수첩에 남길 심문 핵심 (의미 있는 심문일 때만 값이 있다)
+    keyNotes: buildKeyNotes(caseSecret, { suspectId, shownClueId: shownClue?.id, newIds }),
+    // 질문은 맞았지만 선행 단서가 모자라면, 먼저 할 일을 알려 준다.
+    guide:
+      !shownClue && !newIds.length
+        ? blockedAskGuide(caseSecret.unlockRules, { suspectId, message: text, unlocked })
+        : null,
     // 브라우저가 history에 저장해 다음 요청에 되돌려 보낸다.
     historyUser: message,
     historyModel: reply,

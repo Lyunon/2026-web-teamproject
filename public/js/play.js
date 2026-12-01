@@ -355,7 +355,7 @@ const SCENE_THEME_BACKGROUNDS = {
       <line x1="584" y1="286" x2="698" y2="286" stroke="rgba(0,0,0,0.5)" stroke-width="2"/>
       <line x1="584" y1="312" x2="698" y2="312" stroke="rgba(0,0,0,0.5)" stroke-width="2"/>
       <line x1="640" y1="-40" x2="640" y2="330" stroke="rgba(0,0,0,0.6)" stroke-width="3"/>
-      <text x="640" y="318" font-family="monospace" font-size="11" fill="rgba(255,120,120,0.55)" text-anchor="middle">SLIT CLOSED</text>
+      <text x="640" y="318" font-family="monospace" font-size="11" fill="rgba(255,120,120,0.55)" text-anchor="middle">ROOF CLOSED</text>
       <circle cx="150" cy="150" r="40" fill="url(#obRed)"/><circle cx="150" cy="150" r="5" fill="#ff5050"/>
       <circle cx="1130" cy="150" r="40" fill="url(#obRed)"/><circle cx="1130" cy="150" r="5" fill="#ff5050"/>
       <circle cx="360" cy="60" r="40" fill="url(#obRed)"/><circle cx="360" cy="60" r="5" fill="#ff5050"/>
@@ -1008,9 +1008,9 @@ const EPISODES_DB = {
       hotspots: [
         { mode: 'investigate', target: 'stair_door', clueId: 'r12', iconType: 'door', label: '🚪 비상구 문', x: 2.5, y: 25 },
         { mode: 'investigate', target: 'key_box', clueId: 'r04', iconType: 'key_box', label: '🔑 공용 열쇠함', x: 13.5, y: 21 },
-        { mode: 'clue', clueId: 'r03', iconType: 'monitor', label: '🖥️ 유출 게시물', x: 33, y: 37.5 },
-        { mode: 'investigate', target: 'writer_note', clueId: 'r11', iconType: 'document', label: '📓 작가의 노트', x: 22.5, y: 52 },
-        { mode: 'investigate', target: 'studio_console', clueId: 'r05', iconType: 'studio_console', label: '🎛️ 믹싱 콘솔', x: 47, y: 50, lock: true },
+        { mode: 'clue', clueId: 'r03', iconType: 'monitor', label: '🖥️ 신곡 유출 게시글', x: 33, y: 37.5 },
+        { mode: 'investigate', target: 'writer_note', clueId: 'r11', iconType: 'document', label: '📓 작가의 블로그 메모', x: 22.5, y: 52 },
+        { mode: 'investigate', target: 'studio_console', clueId: 'r05', iconType: 'studio_console', label: '🎛️ 음향 조작대', x: 47, y: 50, lock: true },
         { mode: 'clue', clueId: 'r02', iconType: 'clipboard', label: '📋 생방송 진행표', x: 66.5, y: 45.5 },
         { mode: 'clue', clueId: 'r01', iconType: 'drawer', label: '🗄️ 텅 빈 USB가 있던 서랍', x: 32.5, y: 70 },
         { mode: 'investigate', target: 'trash_bin', clueId: 'r06', iconType: 'trash_bin', label: '🗑️ 부스 휴지통', x: 64, y: 75 },
@@ -1026,15 +1026,15 @@ const EPISODES_DB = {
       sceneTheme: 'observatory_dome',
       hotspots: [
         { mode: 'investigate', target: 'server_rack', clueId: 'o06', iconType: 'server_rack', label: '💽 관측 컴퓨터', x: 1, y: 2, lock: true },
-        { mode: 'investigate', target: 'slit_panel', clueId: 'o07', iconType: 'slit_panel', label: '🎚️ 돔 슬릿 제어판', x: 13, y: 20 },
+        { mode: 'investigate', target: 'slit_panel', clueId: 'o07', iconType: 'slit_panel', label: '🎚️ 돔 지붕 창 제어판', x: 13, y: 20 },
         { mode: 'clue', clueId: 'o03', iconType: 'snow_window', label: '❄️ 폭설에 갇힌 창밖', x: 25, y: 2.5 },
         { mode: 'clue', clueId: 'o02', iconType: 'telescope', label: '🔭 주 망원경', x: 35, y: 3 },
         { mode: 'investigate', target: 'dome_ladder', clueId: 'o08', iconType: 'dome_ladder', label: '🪜 얼어붙은 사다리', x: 60, y: 12 },
         { mode: 'clue', clueId: 'o01', iconType: 'body_outline', label: '⚠️ 대장이 쓰러져 있던 자리', x: 47, y: 71 },
-        { mode: 'investigate', target: 'dome_console', clueId: 'o04', iconType: 'dome_console', label: '🖥️ 관측 제어 콘솔', x: 12, y: 51.5 },
+        { mode: 'investigate', target: 'dome_console', clueId: 'o04', iconType: 'dome_console', label: '🖥️ 관측 조작대', x: 12, y: 51.5 },
         { mode: 'investigate', target: 'chief_laptop', clueId: 'o12', iconType: 'chief_laptop', label: '💻 대장의 노트북', x: 28, y: 54 },
         { mode: 'investigate', target: 'corridor_cctv', clueId: 'o10', iconType: 'cctv', label: '📹 돔 앞 복도 CCTV', x: 75, y: 11 },
-        { mode: 'investigate', target: 'patrol_board', clueId: 'o15', iconType: 'patrol_board', label: '📋 순찰판', x: 87, y: 34 },
+        { mode: 'investigate', target: 'patrol_board', clueId: 'o15', iconType: 'patrol_board', label: '📋 순찰 일지', x: 87, y: 34 },
         { mode: 'investigate', target: 'student_backpack', clueId: 'o16', iconType: 'student_backpack', label: '🎒 민하늘의 배낭', x: 72, y: 63, lock: true }
       ]
     },
@@ -1046,10 +1046,10 @@ const EPISODES_DB = {
       roomTitle: '한빛고 2층 학생회실',
       sceneTheme: 'school_council',
       hotspots: [
-        { mode: 'clue', clueId: 's03', iconType: 'window', label: '🌧️ 비 오는 밤의 학교', x: 1.5, y: 8 },
+        { mode: 'clue', clueId: 's03', iconType: 'window', label: '🌧️ 비 내리는 창밖', x: 1.5, y: 8 },
         { mode: 'clue', clueId: 's02', iconType: 'schedule_sheet', label: '📅 축제 준비 일정표', x: 26, y: 13 },
         { mode: 'investigate', target: 'band_poster', clueId: 's07', iconType: 'band_poster', label: '🎸 밴드부 공연 포스터', x: 70, y: 9 },
-        { mode: 'investigate', target: 'key_ledger', clueId: 's04', iconType: 'key_ledger', label: '🔑 수위실 열쇠 대장', x: 56, y: 26 },
+        { mode: 'investigate', target: 'key_ledger', clueId: 's04', iconType: 'key_ledger', label: '🔑 열쇠 대여 기록', x: 56, y: 26 },
         { mode: 'clue', clueId: 's01', iconType: 'safe', label: '🗄️ 텅 빈 금고', x: 13, y: 49 },
         { mode: 'investigate', target: 'president_desk', clueId: 's11', iconType: 'student_desk', label: '📝 학생회장 책상', x: 27, y: 55 },
         { mode: 'investigate', target: 'drum_case', clueId: 's05', iconType: 'drum_case', label: '🥁 밴드부 악기 케이스', x: 52, y: 63, lock: true },
@@ -1061,13 +1061,13 @@ const EPISODES_DB = {
   'lighthouse-007': {
     id: 'lighthouse-007',
     public: {
-      title: '해무 속 등대, 새벽 네 시의 신호',
+      title: '안개 속 등대, 새벽 네 시의 신호',
       roomTitle: '소리섬 등대 1층 — 나선 계단 아래',
       sceneTheme: 'lighthouse_base',
       hotspots: [
-        { mode: 'clue', clueId: 'l03', iconType: 'fog_porthole', label: '🌫️ 해무 낀 둥근 창', x: 2.5, y: 9 },
+        { mode: 'clue', clueId: 'l03', iconType: 'fog_porthole', label: '🌫️ 안개 낀 둥근 창', x: 2.5, y: 9 },
         { mode: 'investigate', target: 'morse_chart', clueId: 'l04', iconType: 'morse_chart', label: '📃 모스 부호표', x: 18.5, y: 9 },
-        { mode: 'clue', clueId: 'l02', iconType: 'signal_key', label: '📡 등대 점멸 기록', x: 26, y: 53 },
+        { mode: 'clue', clueId: 'l02', iconType: 'signal_key', label: '📡 등불 신호 기록', x: 26, y: 53 },
         { mode: 'investigate', target: 'keeper_safe', clueId: 'l10', iconType: 'keeper_safe', label: '🔐 등대지기의 금고', x: 12, y: 60, lock: true },
         { mode: 'investigate', target: 'research_desk', clueId: 'l15', iconType: 'research_laptop', label: '💻 연구 책상의 노트북', x: 41, y: 53 },
         { mode: 'clue', clueId: 'l01', iconType: 'body_outline', label: '⚠️ 계단 아래 쓰러져 있던 자리', x: 55, y: 74 },
@@ -1084,14 +1084,14 @@ const EPISODES_DB = {
       sceneTheme: 'restaurant_kitchen',
       hotspots: [
         { mode: 'clue', clueId: 'n03', iconType: 'closing_sign', label: '🕯️ 마지막 영업 안내판', x: 2, y: 14 },
-        { mode: 'investigate', target: 'michelin_plaque', clueId: 'n05', iconType: 'michelin_plaque', label: '⭐ 첫 별 인증 액자', x: 17, y: 7 },
+        { mode: 'investigate', target: 'michelin_plaque', clueId: 'n05', iconType: 'michelin_plaque', label: '⭐ 미쉐린 별 인증 액자', x: 17, y: 7 },
         { mode: 'investigate', target: 'wine_rack', clueId: 'n09', iconType: 'wine_rack', label: '🍷 와인 진열장', x: 18, y: 33, lock: true },
-        { mode: 'investigate', target: 'cellar_door', clueId: 'n07', iconType: 'cellar_door', label: '🚪 와인 셀러 문', x: 36, y: 14, lock: true },
+        { mode: 'investigate', target: 'cellar_door', clueId: 'n07', iconType: 'cellar_door', label: '🚪 와인 창고 문', x: 36, y: 14, lock: true },
         { mode: 'clue', clueId: 'n02', iconType: 'course_menu', label: '📜 마지막 만찬 코스표', x: 54, y: 8 },
         { mode: 'investigate', target: 'recipe_notebook', clueId: 'n14', iconType: 'recipe_notebook', label: '📒 수셰프의 레시피 노트', x: 48.5, y: 43 },
         { mode: 'investigate', target: 'sommelier_locker', clueId: 'n11', iconType: 'sommelier_locker', label: '🧥 소믈리에 사물함', x: 64, y: 47 },
         { mode: 'clue', clueId: 'n01', iconType: 'freezer_door', label: '❄️ 냉동 창고 문', x: 71.5, y: 12 },
-        { mode: 'investigate', target: 'freezer_panel', clueId: 'n04', iconType: 'freezer_panel', label: '📟 냉동 창고 기록기', x: 82.5, y: 59 }
+        { mode: 'investigate', target: 'freezer_panel', clueId: 'n04', iconType: 'freezer_panel', label: '📟 냉동 창고 문 기록', x: 82.5, y: 59 }
       ]
     },
   },
@@ -1103,13 +1103,13 @@ const EPISODES_DB = {
       sceneTheme: 'library_hall',
       hotspots: [
         { mode: 'clue', clueId: 'b02', iconType: 'lib_schedule', label: '📅 전시 준비 일정표', x: 4, y: 9 },
-        { mode: 'clue', clueId: 'b03', iconType: 'lib_sign', label: '🔖 청구기호 안내판', x: 23, y: 9 },
+        { mode: 'clue', clueId: 'b03', iconType: 'lib_sign', label: '🔖 서가 정리 안내판', x: 23, y: 9 },
         { mode: 'clue', clueId: 'b01', iconType: 'lib_case', label: '🏛️ 빈 유리 진열장', x: 42, y: 52 },
-        { mode: 'investigate', target: 'security_gate', clueId: 'b04', iconType: 'lib_gate', label: '🚪 보안 게이트', x: 81, y: 47 },
-        { mode: 'investigate', target: 'card_catalog', clueId: 'b05', iconType: 'lib_catalog', label: '🗃️ 옛 목록 카드함', x: 22, y: 53, lock: true },
+        { mode: 'investigate', target: 'security_gate', clueId: 'b04', iconType: 'lib_gate', label: '🚪 도난 방지 게이트', x: 81, y: 47 },
+        { mode: 'investigate', target: 'card_catalog', clueId: 'b05', iconType: 'lib_catalog', label: '🗃️ 옛 도서 카드함', x: 22, y: 53, lock: true },
         { mode: 'investigate', target: 'librarian_desk', clueId: 'b06', iconType: 'lib_desk', label: '🖋️ 사서 책상', x: 61, y: 57 },
         { mode: 'investigate', target: 'volunteer_bag', clueId: 'b07', iconType: 'lib_bag', label: '🎒 봉사자의 가방', x: 3, y: 60 },
-        { mode: 'investigate', target: 'club_locker', clueId: 'b11', iconType: 'lib_locker', label: '🔐 독서모임 사물함', x: 74, y: 9, lock: true }
+        { mode: 'investigate', target: 'club_locker', clueId: 'b11', iconType: 'lib_locker', label: '🔐 독서모임 회장의 사물함', x: 74, y: 9, lock: true }
       ]
     },
   },
@@ -1121,12 +1121,12 @@ const EPISODES_DB = {
       sceneTheme: 'circus_tent',
       hotspots: [
         { mode: 'clue', clueId: 'p02', iconType: 'cc_board', label: '📋 공연 순서 칠판', x: 3, y: 10 },
-        { mode: 'clue', clueId: 'p01', iconType: 'cc_trapeze', label: '🎪 한쪽 빠진 공중그네', x: 42, y: 7 },
+        { mode: 'clue', clueId: 'p01', iconType: 'cc_trapeze', label: '🎪 핀이 빠진 공중그네', x: 42, y: 7 },
         { mode: 'clue', clueId: 'p03', iconType: 'cc_wax', label: '🟤 바닥의 갈색 조각', x: 43, y: 71 },
-        { mode: 'investigate', target: 'news_clipping', clueId: 'p09', iconType: 'cc_news', label: '📰 5년 전 신문 기사', x: 21, y: 13 },
-        { mode: 'investigate', target: 'light_console', clueId: 'p05', iconType: 'cc_console', label: '💡 조명 콘솔', x: 63, y: 13, lock: true },
-        { mode: 'investigate', target: 'ticket_booth', clueId: 'p13', iconType: 'cc_booth', label: '🎟️ 매표소 영상', x: 82, y: 8 },
-        { mode: 'investigate', target: 'rig_board', clueId: 'p04', iconType: 'cc_rig', label: '🛠️ 장비 점검판', x: 3, y: 52 },
+        { mode: 'investigate', target: 'news_clipping', clueId: 'p09', iconType: 'cc_news', label: '📰 5년 전 사고 기사', x: 21, y: 13 },
+        { mode: 'investigate', target: 'light_console', clueId: 'p05', iconType: 'cc_console', label: '💡 조명 조작대', x: 63, y: 13, lock: true },
+        { mode: 'investigate', target: 'ticket_booth', clueId: 'p13', iconType: 'cc_booth', label: '🎟️ 매표소 CCTV', x: 82, y: 8 },
+        { mode: 'investigate', target: 'rig_board', clueId: 'p04', iconType: 'cc_rig', label: '🛠️ 장비 점검 기록판', x: 3, y: 52 },
         { mode: 'investigate', target: 'victim_bag', clueId: 'p12', iconType: 'cc_bag', label: '🎒 아람의 연습 가방', x: 21, y: 63 },
         { mode: 'investigate', target: 'makeup_case', clueId: 'p11', iconType: 'cc_makeup', label: '🤡 광대의 분장 상자', x: 63, y: 58, lock: true },
         { mode: 'investigate', target: 'catcher_locker', clueId: 'p14', iconType: 'cc_locker', label: '🗄️ 곡예사의 사물함', x: 83, y: 50 }
@@ -1140,17 +1140,17 @@ const EPISODES_DB = {
       roomTitle: '해저 기지 해연 3호 — 습식 실험실 구역',
       sceneTheme: 'deepsea_lab',
       hotspots: [
-        { mode: 'clue', clueId: 'd03', iconType: 'ds_clock', label: '🕒 시간 표기 안내', x: 3, y: 9 },
+        { mode: 'clue', clueId: 'd03', iconType: 'ds_clock', label: '🕒 시간 환산 안내판', x: 3, y: 9 },
         { mode: 'clue', clueId: 'd02', iconType: 'ds_screen', label: '🖥️ 산소 감시 화면', x: 22, y: 9 },
         { mode: 'investigate', target: 'o2_sensor', clueId: 'd04', iconType: 'ds_sensor', label: '📟 산소 센서', x: 42, y: 8 },
-        { mode: 'investigate', target: 'depth_plate', clueId: 'd09', iconType: 'ds_plate', label: '🪧 기지 설치 명판', x: 61, y: 14 },
-        { mode: 'investigate', target: 'deco_poster', clueId: 'd10', iconType: 'ds_poster', label: '📄 감압 안전 포스터', x: 81, y: 8 },
+        { mode: 'investigate', target: 'depth_plate', clueId: 'd09', iconType: 'ds_plate', label: '🪧 기지 수심 표시판', x: 61, y: 14 },
+        { mode: 'investigate', target: 'deco_poster', clueId: 'd10', iconType: 'ds_poster', label: '📄 압력 계산 포스터', x: 81, y: 8 },
         { mode: 'investigate', target: 'gas_manifold', clueId: 'd05', iconType: 'ds_manifold', label: '🧰 가스 배관 기록함', x: 3, y: 50, lock: true },
-        { mode: 'investigate', target: 'med_locker', clueId: 'd12', iconType: 'ds_medlocker', label: '🔐 의무 보관함', x: 23, y: 50, lock: true },
+        { mode: 'investigate', target: 'med_locker', clueId: 'd12', iconType: 'ds_medlocker', label: '🔐 의무관 보관함', x: 23, y: 50, lock: true },
         { mode: 'clue', clueId: 'd01', iconType: 'ds_spot', label: '⚠️ 쓰러져 있던 자리', x: 40, y: 76 },
         { mode: 'investigate', target: 'victim_tablet', clueId: 'd13', iconType: 'ds_tablet', label: '📱 윤 박사의 태블릿', x: 61, y: 52 },
         { mode: 'investigate', target: 'sample_crate', clueId: 'd14', iconType: 'ds_crate', label: '📦 시료 보관 상자', x: 79, y: 72 },
-        { mode: 'investigate', target: 'analyst_terminal', clueId: 'd15', iconType: 'ds_terminal', label: '💾 분석 단말기', x: 81, y: 41 }
+        { mode: 'investigate', target: 'analyst_terminal', clueId: 'd15', iconType: 'ds_terminal', label: '💾 분석 컴퓨터', x: 81, y: 41 }
       ]
     },
   },
@@ -1164,14 +1164,14 @@ const EPISODES_DB = {
         { mode: 'clue', clueId: 't02', iconType: 'tr_ticket', label: '🎫 새벽빛호 승차권', x: 3, y: 10 },
         { mode: 'investigate', target: 'route_map', clueId: 't04', iconType: 'tr_map', label: '🗺️ 노선 안내도', x: 22, y: 9 },
         { mode: 'investigate', target: 'speed_panel', clueId: 't05', iconType: 'tr_speed', label: '🚄 속도 표시판', x: 42, y: 9 },
-        { mode: 'clue', clueId: 't03', iconType: 'tr_hammer', label: '🧯 빈 비상 망치 거치대', x: 62, y: 9 },
-        { mode: 'investigate', target: 'train_log', clueId: 't06', iconType: 'tr_log', label: '💻 운행 기록 단말', x: 81, y: 9, lock: true },
-        { mode: 'investigate', target: 'patrol_log', clueId: 't15', iconType: 'tr_patrol', label: '📋 승무원 순찰표', x: 3, y: 52 },
+        { mode: 'clue', clueId: 't03', iconType: 'tr_hammer', label: '🧯 빈 비상 망치 걸이', x: 62, y: 9 },
+        { mode: 'investigate', target: 'train_log', clueId: 't06', iconType: 'tr_log', label: '💻 운행 기록 컴퓨터', x: 81, y: 9, lock: true },
+        { mode: 'investigate', target: 'patrol_log', clueId: 't15', iconType: 'tr_patrol', label: '📋 야간 순찰표', x: 3, y: 52 },
         { mode: 'investigate', target: 'victim_notebook', clueId: 't12', iconType: 'tr_note', label: '📓 침대 밑의 수첩', x: 21, y: 66 },
         { mode: 'clue', clueId: 't01', iconType: 'body_outline', label: '⚠️ 쓰러져 있던 자리', x: 41, y: 75 },
         { mode: 'investigate', target: 'actor_letter', clueId: 't14', iconType: 'tr_letter', label: '💌 문틈의 쪽지', x: 43, y: 50 },
         { mode: 'investigate', target: 'publisher_bag', clueId: 't13', iconType: 'tr_pubbag', label: '👜 대표의 가방', x: 62, y: 64 },
-        { mode: 'investigate', target: 'linen_cart', clueId: 't11', iconType: 'tr_linen', label: '🔐 린넨 수레', x: 80, y: 52, lock: true }
+        { mode: 'investigate', target: 'linen_cart', clueId: 't11', iconType: 'tr_linen', label: '🔐 세탁물 수레', x: 80, y: 52, lock: true }
       ]
     },
   },
@@ -1216,6 +1216,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let selectedClueIdForChat = '';
   let chatLogs = {};     // 화면 표시용 { suspectId: [{role:'user'|'model'|'system'|'error', ...}] }
   let apiHistory = {};   // 서버에 되돌려 보내는 대화 기록 { suspectId: [{role, text}] }
+  let keyNotes = {};     // 사건 수첩의 심문 핵심 { suspectId: [{key, tag, via, summary, next, clueId}] }
   let hintCount = 0;
   let hintsShown = [];
   let elapsedSeconds = 0;
@@ -1288,7 +1289,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       clues: Array.from(unlockedClueIds).map((id) => allCluesMap[id]).filter(Boolean),
       unlocked: Array.from(unlockedClueIds),
       investigated: Array.from(investigatedTargets),
-      chatLogs, apiHistory, hintCount, hintsShown, elapsedSeconds,
+      chatLogs, apiHistory, keyNotes, hintCount, hintsShown, elapsedSeconds,
       notes: $('detective-notes')?.value || '',
     };
   }
@@ -1310,6 +1311,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       for (const sp of suspects) {
         if (Array.isArray(s.chatLogs?.[sp.id])) chatLogs[sp.id] = s.chatLogs[sp.id];
         if (Array.isArray(s.apiHistory?.[sp.id])) apiHistory[sp.id] = s.apiHistory[sp.id];
+        if (Array.isArray(s.keyNotes?.[sp.id])) keyNotes[sp.id] = s.keyNotes[sp.id];
       }
       hintCount = validCount(s.hintCount) ? s.hintCount : 0;
       hintsShown = Array.isArray(s.hintsShown) ? s.hintsShown : [];
@@ -1476,7 +1478,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         else toast(r.message);
       } else if (r.status === 'LOCKED') {
         play('locked');
-        openLockedSpotModal(hs, r.message);
+        openLockedSpotModal(hs, r.message, r.todo);
       } else {
         toast(r.message || '조사할 만한 것이 없다.');
       }
@@ -1498,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateSceneHudCounters() {
     const spots = view.hotspots.filter((hs) => hs.mode === 'investigate');
     const doneCount = spots.filter((hs) => investigatedTargets.has(hs.target)).length;
-    $('scene-progress-text').textContent = `${doneCount} / ${spots.length} 핵심 구역 조사 완료`;
+    $('scene-progress-text').textContent = `${doneCount} / ${spots.length} 곳 조사 완료`;
     $('scene-total-clue-badge').textContent = `${unlockedClueIds.size}건`;
   }
 
@@ -1525,7 +1527,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function openClueCloseupModal(clue, isNewlyFound, iconType = 'document', context = 'scene') {
     $('closeup-svg-holder').innerHTML = OBJECT_SVG_LIBRARY[iconType] || OBJECT_SVG_LIBRARY.document;
     const pill = $('closeup-status-pill');
-    pill.textContent = isNewlyFound ? '🎉 신규 단서 획득!' : '✔ 확보된 단서 감식';
+    pill.textContent = isNewlyFound ? '🎉 새 단서 획득!' : '✔ 이미 확보한 단서';
     pill.style.color = 'var(--success)';
     $('closeup-role-badge').textContent = `${clue.role || '핵심'} 단서`;
     const evidenceNo = Array.from(unlockedClueIds).sort().indexOf(clue.id) + 1;
@@ -1540,9 +1542,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (context === 'interrogate') {
       // 심문 중에 내용을 확인하는 경우: 화면을 옮기지 않고 바로 제시하거나 닫는다.
       $('closeup-tip').textContent = '💡 [이 단서 제시하기]를 누른 뒤 질문을 함께 보내면, 용의자에게 이 단서를 들이밀 수 있어요.';
-      const closeBtn = mk('button', 'btn', '닫기');
-      closeBtn.type = 'button';
-      closeBtn.addEventListener('click', () => closeupModal.classList.remove('open'));
       const pickBtn = mk('button', 'btn btn-primary', selectedClueIdForChat === clue.id ? '✔ 제시할 단서로 선택됨' : '📌 이 단서 제시하기');
       pickBtn.type = 'button';
       pickBtn.addEventListener('click', () => {
@@ -1550,23 +1549,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         selectClueForChat(clue.id);
         $('chat-input').focus();
       });
-      actions.append(closeBtn, pickBtn);
+      actions.append(pickBtn);
       closeupModal.classList.add('open');
       return;
     }
-    const goBtn = mk('button', 'btn', '💬 이 단서 들고 심문하러 가기');
-    goBtn.type = 'button';
-    const okBtn = mk('button', 'btn btn-primary', '📥 사건 수첩에 보관 확인');
+    const okBtn = mk('button', 'btn btn-primary', '📥 사건 수첩에 보관');
     okBtn.type = 'button';
     okBtn.addEventListener('click', () => closeupModal.classList.remove('open'));
-    goBtn.addEventListener('click', () => {
-      closeupModal.classList.remove('open');
-      selectClueForChat(clue.id);
-      switchScreen('interrogate');
-    });
-    actions.append(goBtn, okBtn);
+    actions.append(okBtn);
     closeupModal.classList.add('open');
   }
+
+  $('btn-closeup-close')?.addEventListener('click', () => closeupModal.classList.remove('open'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeupModal.classList.remove('open'); });
 
   // ---------- 잠금 장치 (번호 자물쇠 · 다이얼 자물쇠 · 순서 퍼즐) ----------
   // 정답은 서버에만 있다. 여기서는 입력 화면만 만들고, 입력값을 investigate 로 보내 맞는지 확인한다.
@@ -1582,6 +1577,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     $('lock-kind').textContent = kindLabel;
     $('lock-title').textContent = lock.title || cleanLabel(hs.label);
     $('lock-prompt').textContent = lock.prompt || '';
+    $('lock-guide').hidden = !lock.guide;
+    $('lock-guide-text').textContent = lock.guide || '';
     $('lock-msg').textContent = '';
     const body = $('lock-body');
     body.innerHTML = '';
@@ -1710,8 +1707,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('lock-submit')?.addEventListener('click', submitLock);
   $('lock-cancel')?.addEventListener('click', () => closeLockModal(false));
 
-  // 서버가 LOCKED 를 돌려준 경우. 어떤 단서가 필요한지는 알려주지 않는다.
-  function openLockedSpotModal(hs, message) {
+  // 먼저 할 일 목록. 마친 일은 ✅, 남은 일은 ⬜ 로 보여 준다.
+  function buildTodoList(todo) {
+    const list = mk('ul', 'todo-list');
+    (todo || []).forEach((t) => {
+      const li = mk('li', t.done ? 'done' : '');
+      li.append(mk('span', 'todo-mark', t.done ? '✅' : '⬜'), mk('span', 'todo-text', t.done ? `${t.text} (완료)` : t.text));
+      list.appendChild(li);
+    });
+    return list;
+  }
+
+  // 서버가 LOCKED 를 돌려준 경우. 무엇을 하면 열리는지 할 일 목록으로 알려 준다.
+  function openLockedSpotModal(hs, message, todo) {
     $('closeup-svg-holder').innerHTML = `
       <svg viewBox="0 0 160 160">
         <rect x="38" y="68" width="84" height="68" rx="10" fill="#3b1d1d" stroke="#e05a5a" stroke-width="3.5"/>
@@ -1720,18 +1728,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const pill = $('closeup-status-pill');
     pill.textContent = '🔒 아직 조사할 수 없음';
     pill.style.color = 'var(--danger)';
-    $('closeup-role-badge').textContent = '조건부 잠금 오브젝트';
+    $('closeup-role-badge').textContent = '아직 조사할 수 없음';
     $('closeup-id-label').textContent = 'LOCKED';
     $('closeup-title').textContent = `🔒 ${cleanLabel(hs.label)}`;
     $('closeup-location').textContent = '';
-    $('closeup-desc').textContent = message || '아직 열 이유가 없다.';
-    $('closeup-tip').textContent = '💡 용의자 심문이나 다른 현장 조사로 새 단서를 얻은 뒤 다시 시도해 보세요.';
-    const actions = $('closeup-actions');
-    actions.innerHTML = '';
-    const closeBtn = mk('button', 'btn', '닫기');
-    closeBtn.type = 'button';
-    closeBtn.addEventListener('click', () => closeupModal.classList.remove('open'));
-    actions.appendChild(closeBtn);
+    $('closeup-desc').replaceChildren(mk('p', 'todo-intro', message || '이곳을 조사하려면 필요한 단서를 먼저 확보해야 해요.'), buildTodoList(todo));
+    $('closeup-tip').textContent = '💡 남은 일(⬜)을 모두 마친 뒤 이 물건을 다시 눌러 보세요.';
+    $('closeup-actions').innerHTML = ''; // 닫기는 오른쪽 위 ✕
     closeupModal.classList.add('open');
   }
 
@@ -1751,34 +1754,44 @@ document.addEventListener('DOMContentLoaded', async () => {
   // 조서에 펼쳐 둔 용의자. 단서를 보고 있으면 ''.
   let notebookSuspectId = null;
 
-  // 용의자와 나눈 대화를 질문·답변 묶음으로 정리한다. 대화에서 얻은 단서는 그 답변에 붙인다.
-  function recordsOf(suspectId) {
-    const records = [];
-    let question = null;
-    for (const m of chatLogs[suspectId] || []) {
-      if (m.role === 'user') question = m.text;
-      else if (m.role === 'model') { records.push({ q: question, a: m.text, clues: [] }); question = null; }
-      else if (m.role === 'system') records[records.length - 1]?.clues.push(m);
-      else question = null; // 전송 실패한 질문은 남기지 않는다
+  // 서버가 돌려준 심문 핵심을 수첩에 더한다. 같은 내용은 한 번만 남긴다.
+  function addKeyNotes(suspectId, notes, via) {
+    const list = (keyNotes[suspectId] ||= []);
+    let added = false;
+    for (const n of notes || []) {
+      if (list.some((x) => x.key === n.key)) continue;
+      list.push({ ...n, via });
+      added = true;
     }
-    return records;
+    return added;
   }
+  const TAG_STYLE = { '새 단서': 'new', '모순': 'conflict', '동요': 'shaken', '확인': 'confirm', '해명': 'explain' };
   function renderNotebookRecords() {
     const box = $('detail-records');
     box.innerHTML = '';
     if (!notebookSuspectId) return;
-    const list = recordsOf(notebookSuspectId);
-    box.appendChild(mk('h5', null, `🗒️ 심문 기록${list.length ? ` (${list.length}건)` : ''}`));
+    const list = keyNotes[notebookSuspectId] || [];
+    box.appendChild(mk('h5', null, `🔑 심문 핵심${list.length ? ` (${list.length}건)` : ''}`));
     if (!list.length) {
-      box.appendChild(mk('p', 'nb-empty', '아직 심문하지 않았습니다. 심문한 내용은 이곳에 자동으로 기록됩니다.'));
+      box.appendChild(mk('p', 'nb-empty', '아직 기록할 핵심이 없습니다. 이 용의자와 관련 있는 증거를 제시하거나, 단서가 될 만한 것을 물어보세요.'));
       return;
     }
     const ol = mk('ol', 'nb-log');
-    list.forEach((r) => {
-      const li = mk('li', r.clues.length ? 'is-key' : null);
-      if (r.q) li.appendChild(mk('p', 'nb-q', r.q));
-      li.appendChild(mk('p', 'nb-a', r.a));
-      if (r.clues.length) li.appendChild(mk('p', 'nb-got', `🔑 얻은 단서: ${r.clues.map((c) => c.title).join(', ')}`));
+    list.forEach((n) => {
+      const li = mk('li', `tag-${TAG_STYLE[n.tag] || 'explain'}`);
+      const head = mk('div', 'nb-note-head');
+      head.append(mk('em', null, n.tag), mk('span', null, n.via));
+      li.append(head, mk('p', 'nb-summary', n.summary));
+      if (n.key.startsWith('u:') && allCluesMap[n.clueId]) { // 이 심문으로 얻은 단서
+        const chip = mk('button', 'nb-key', `📌 ${allCluesMap[n.clueId].title}`);
+        chip.type = 'button';
+        chip.addEventListener('click', () => {
+          const c = allCluesMap[n.clueId];
+          openClueCloseupModal(c, false, iconForClue(c.id));
+        });
+        li.appendChild(chip);
+      }
+      if (n.next) li.appendChild(mk('p', 'nb-next', `👉 ${n.next}`));
       ol.appendChild(li);
     });
     box.appendChild(ol);
@@ -1793,9 +1806,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const list = $('notebook-suspect-list');
     list.innerHTML = '';
     suspects.forEach((s) => {
-      const count = recordsOf(s.id).length;
+      const count = (keyNotes[s.id] || []).length;
       list.appendChild(selectableItem({
-        icon: '👤', strong: s.name, sub: count ? `${s.role} · 진술 ${count}건` : s.role, selected: s.id === notebookSuspectId,
+        icon: '👤', strong: s.name, sub: count ? `${s.role} · 핵심 ${count}건` : s.role, selected: s.id === notebookSuspectId,
         onClick: (e) => {
           clearNotebookSelection();
           e.currentTarget.classList.add('selected');
@@ -1938,7 +1951,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         node = mk('div', 'msg detective', item.text);
       } else if (item.role === 'system') {
         node = mk('div', 'msg system-unlock');
-        node.append('🎉 신규 단서 해금: ', mk('strong', null, item.title), ` — "${item.text}"`);
+        node.append('🎉 새 단서 발견: ', mk('strong', null, item.title), ` — "${item.text}"`);
+      } else if (item.role === 'memo') {
+        node = mk('div', 'msg system-note', '📝 사건 수첩에 심문 핵심을 기록했습니다.');
+      } else if (item.role === 'guide') {
+        node = mk('div', 'msg system-guide');
+        node.append(mk('strong', null, '💡 이 이야기를 더 들으려면'), buildTodoList(item.todo));
       } else if (item.role === 'error') {
         node = mk('div', 'msg system-unlock', `⚠️ ${item.text}`);
       } else {
@@ -1991,6 +2009,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       for (const c of addClues(r.newClues)) {
         chatLogs[suspectId].push({ role: 'system', id: c.id, title: c.title, text: c.text });
       }
+      if (addKeyNotes(suspectId, r.keyNotes, clue ? `「${clue.title}」 제시` : '질문으로 확인')) {
+        chatLogs[suspectId].push({ role: 'memo' });
+      }
+      if (r.guide?.length) chatLogs[suspectId].push({ role: 'guide', todo: r.guide });
       input.value = '';
       selectedClueIdForChat = ''; // 다음 질문까지 같은 단서를 계속 들이밀지 않게 선택을 푼다
       syncAllViews();
@@ -2003,7 +2025,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (submitBtn) submitBtn.disabled = false;
       save();
       if (currentSuspectId === suspectId) renderChatLog(suspectId);
-      renderNotebookSuspects(); // 수첩의 진술 수와 심문 기록에 바로 반영한다
+      renderNotebookSuspects(); // 수첩의 핵심 수와 심문 기록에 바로 반영한다
       renderNotebookRecords();
     }
   });

@@ -142,7 +142,7 @@ while (true) {
       const res = unlockByInvestigate(caseSecret.unlockRules, { target, unlocked });
       if (res.status === "NOTHING") console.log("  조사할 만한 것이 없다.");
       else if (res.status === "ALREADY") console.log("  이미 확인한 곳이다.");
-      else if (res.status === "LOCKED") console.log("  아직 열 이유가 없다.");
+      else if (res.status === "LOCKED") console.log("  먼저 할 일:\n" + res.todo.map((t) => `   ${t.done ? "✅" : "⬜"} ${t.text}`).join("\n"));
       else addUnlocked([res.clueId]);
       continue;
     }
