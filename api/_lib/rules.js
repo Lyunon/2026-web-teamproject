@@ -18,6 +18,34 @@ function hasAll(have, ids) {
   return (ids || []).every((id) => have.has(id));
 }
 
+/**
+ * 먼저 해야 할 일 목록 [{ text, done }]. 안내 글(rule.need)은 사건 JSON 에 있다.
+ * 단서 이름이나 id 대신 "무엇을 하면 되는지"만 돌려준다.
+ */
+export function todoList(rule, have) {
+  return (rule.requires || []).map((id) => ({
+    text: rule.need?.[id] || "다른 현장 조사나 용의자 심문으로 필요한 단서를 먼저 확보하세요.",
+    done: have.has(id),
+  }));
+}
+
+/**
+ * 질문은 맞았지만 선행 단서가 모자라 열리지 않은 경우의 할 일 목록. 해당 없으면 null.
+ */
+export function blockedAskGuide(rules, { suspectId, message, unlocked }) {
+  const have = new Set(unlocked);
+  const text = String(message || "");
+  const rule = rules.find(
+    (r) =>
+      r.type === "ask" &&
+      r.suspect === suspectId &&
+      !have.has(r.clueId) &&
+      !hasAll(have, r.requires) &&
+      r.keywords.some((k) => text.includes(k))
+  );
+  return rule ? todoList(rule, have) : null;
+}
+
 /** 질문 메시지의 키워드로 해금될 단서 id 배열 */
 export function unlockByAsk(rules, { suspectId, message, unlocked }) {
   const have = new Set(unlocked);
@@ -78,7 +106,7 @@ export function unlockByInvestigate(rules, { target, unlocked, code }) {
   const rule = rules.find((r) => r.type === "investigate" && r.target === target);
   if (!rule) return { status: "NOTHING" };
   if (have.has(rule.clueId)) return { status: "ALREADY", clueId: rule.clueId };
-  if (!hasAll(have, rule.requires)) return { status: "LOCKED" };
+  if (!hasAll(have, rule.requires)) return { status: "LOCKED", todo: todoList(rule, have) };
   if (rule.lock) {
     if (code == null || code === "") return { status: "CODE", lock: publicLock(rule.lock) };
     if (normalizeAnswer(code) !== normalizeAnswer(rule.lock.answer)) return { status: "WRONG", lock: publicLock(rule.lock) };
@@ -87,6 +115,27 @@ export function unlockByInvestigate(rules, { target, unlocked, code }) {
 }
 
 /** 조사 가능한 대상 목록 */
+/**
+ * 심문 핵심 기록. 의미 있는 심문일 때만 사건 수첩에 남길 요약을 돌려준다.
+ *  1) 이번 질문·제시로 새 단서가 열렸다 → 그 단서의 요약
+ *  2) 열린 단서는 없지만, 제시한 증거에 이 용의자만의 반응이 있다 → 그 반응의 요약
+ * 잡담이나 상관없는 증거 제시는 아무것도 남기지 않는다.
+ */
+export function buildKeyNotes(secret, { suspectId, shownClueId, newIds }) {
+  const notes = secret.keyNotes || {};
+  const out = [];
+  for (const id of newIds || []) {
+    const n = notes.unlock?.[id];
+    if (n) out.push({ key: `u:${id}`, tag: n.tag || "새 단서", clueId: id, summary: n.summary, next: n.next });
+  }
+  if (!out.length && shownClueId) {
+    const pair = `${suspectId}:${shownClueId}`;
+    const n = notes.react?.[pair];
+    if (n) out.push({ key: `r:${pair}`, tag: n.tag, clueId: shownClueId, summary: n.summary, next: n.next });
+  }
+  return out;
+}
+
 export function investigateTargets(rules) {
   return rules.filter((r) => r.type === "investigate").map((r) => r.target);
 }

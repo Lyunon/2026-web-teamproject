@@ -54,7 +54,7 @@ function buildSteps(G) {
       target: closeupCard,
       title: '✨ 첫 단서 발견!',
       html: `찾은 단서는 <b>사건 수첩</b>에 자동으로 저장돼요.<br>
-        <b>[📥 사건 수첩에 보관 확인]</b>을 눌러 닫아 보세요.`,
+        <b>[📥 사건 수첩에 보관]</b>을 눌러 닫아 보세요.`,
       done: () => !isOpen('evidence-closeup-modal'),
     },
     {
@@ -69,7 +69,7 @@ function buildSteps(G) {
       target: () => $('#screen-notebook'),
       title: '📓 사건 수첩 보는 법',
       html: `위에는 <b>사건 개요</b>, 아래에는 <b>용의자 프로필</b>과 <b>확보한 단서</b>가 있어요.<br>
-        항목을 누르면 자세한 내용을 볼 수 있어요. 용의자를 누르면 <b>심문 기록</b>도 자동으로 정리돼 있어요.`,
+        항목을 누르면 자세한 내용을 볼 수 있어요. 용의자를 누르면 <b>심문 핵심</b>이 정리돼 있어요. 의미 있는 진술을 끌어냈을 때만 기록돼요.`,
       next: '다음',
     },
     {
@@ -101,7 +101,7 @@ function buildSteps(G) {
       name: 'got-testimony',
       target: () => $('#chat-messages'),
       title: '🎉 진술 단서 획득!',
-      html: `청소 반장의 목격담이 단서로 기록됐어요. 진술 속에 <b>사물함 번호</b>가 있었죠?<br>
+      html: `청소 반장의 증언이 단서로 기록됐어요. 진술 속에 <b>사물함 번호</b>가 있었죠?<br>
         <small>대화 기록은 이 칸 안에서 스크롤해 다시 볼 수 있어요.</small>`,
       next: '다음',
     },
@@ -132,7 +132,7 @@ function buildSteps(G) {
       name: 'clue2',
       target: closeupCard,
       title: '🔥 결정적 증거!',
-      html: '이번에는 <b>[💬 이 단서 들고 심문하러 가기]</b>를 눌러, 증거를 바로 용의자에게 들이밀어 봅시다.',
+      html: '<b>[📥 사건 수첩에 보관]</b>이나 오른쪽 위 <b>✕</b>로 창을 닫으세요. 이제 이 증거를 용의자에게 들이밀어 봅시다.',
       done: () => !isOpen('evidence-closeup-modal'),
     },
     {
