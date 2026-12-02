@@ -165,6 +165,14 @@ const CONFESSION_PATTERNS = [
   /(내가|제가)\s*(나\s*기자|기자|그\s*사람)(을|를)?\s*(때렸|내리쳤|쳤|죽였)/,
   /(내가|제가)\s*(망치)(로|를)[^.?!]{0,14}(때렸|내리쳤|휘둘렀|숨겼)/,
 ];
+/**
+ * 이 단서가 범행을 입증하는 결정적 증거(secret.proof)인지.
+ * 범인이 이 증거를 직접 제시받으면 더는 버티지 못하고 자백한다(ask.js, prompt.js).
+ */
+export function isDecisiveProof(secret, clueId) {
+  return Array.isArray(secret?.proof) && secret.proof.includes(clueId);
+}
+
 export function looksLikeConfession(text) {
   return CONFESSION_PATTERNS.some((re) => re.test(String(text || "")));
 }
