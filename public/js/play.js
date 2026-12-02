@@ -994,13 +994,14 @@ const FALLBACK_CLUE_ART = {
 };
 // 단서 제목·위치로 그림 종류를 고른다. 해당하지 않으면 서류.
 function fallbackClueArt(clue) {
-  const text = `${clue.title || ''} ${clue.location || ''}`;
-  if (/문자|메시지|메세지/.test(text)) return FALLBACK_CLUE_ART.sms();
-  if (/영상|카메라|촬영/.test(text)) return FALLBACK_CLUE_ART.video();
-  if (/진술|증언|설명|고백|말을 바꾼|알리바이/.test(text)) {
+  const title = clue.title || '';
+  const category = clueCategory(clue);
+  if (category === 'testimony') {
     const name = String(clue.location || '').replace(/\s*진술$/, '').trim() || '증인';
     return FALLBACK_CLUE_ART.testimony(name);
   }
+  if (/문자|메시지|메세지/.test(title)) return FALLBACK_CLUE_ART.sms();
+  if (/영상|카메라|촬영/.test(title)) return FALLBACK_CLUE_ART.video();
   return OBJECT_SVG_LIBRARY.document;
 }
 
@@ -1011,9 +1012,11 @@ const CLUE_GROUPS = [
   { key: 'physical', label: '🔎 현장 물증' },
 ];
 function clueCategory(clue) {
-  const text = `${clue.title || ''} ${clue.location || ''}`;
-  if (/진술|증언|설명|고백|말을 바꾼|알리바이/.test(text)) return 'testimony';
-  if (/문서|서류|기록|일지|일기|명단|합의서|제안서|영수증|견적서|감정서|문자|메시지|메세지|메일|영상|사진|보고서|장부|계약|편지|쪽지|메모|수첩|기사|로그|게시글|승차권|자료|개요|안내도|표$/.test(clue.title || '')) return 'record';
+  const title = clue.title || '';
+  // 제목이 증언 형식이면 증언. 문서·기록 이름이면 증언으로 얻었더라도 기록으로 둔다.
+  if (/진술|증언|설명|고백|말을 바꾼|알리바이/.test(title)) return 'testimony';
+  if (/문서|서류|기록|일지|일기|명단|합의서|제안서|영수증|견적서|감정서|문자|메시지|메세지|메일|영상|카메라|사진|보고서|장부|계약|편지|쪽지|메모|수첩|기사|로그|게시글|승차권|자료|개요|안내도|표$/.test(title)) return 'record';
+  if (/진술|증언/.test(clue.location || '')) return 'testimony';
   return 'physical';
 }
 
@@ -1472,6 +1475,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         clueFilter = f.key;
         renderNotebookClues();
         renderInterrogateClues();
+        renderSceneInventoryDock();
       });
       bar.appendChild(b);
     });
@@ -1612,10 +1616,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const slots = $('scene-inventory-slots');
     slots.innerHTML = '';
     $('scene-inventory-count').textContent = `${unlockedClueIds.size}건`;
-    groupedClues().forEach((g) => {
-      const row = mk('div', 'inv-row');
-      row.appendChild(mk('div', 'inv-row-label', `${g.label} ${g.items.length}`));
-      const tiles = mk('div', 'inv-tiles');
+    // 위쪽 종류 탭(전체/증언/문서/물증)은 사건 수첩·심문실과 같이 움직인다.
+    renderClueFilter(slots).forEach((g) => {
       g.items.forEach((c) => {
         const tile = mk('button', `inv-tile${freshClueIds.has(c.id) ? ' is-new' : ''}`);
         tile.type = 'button';
@@ -1626,10 +1628,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         tile.append(art, mk('span', 'inv-tile-name', c.title));
         if (freshClueIds.has(c.id)) tile.appendChild(mk('span', 'inv-tile-new', 'NEW'));
         tile.addEventListener('click', () => openClueCloseupModal(c, false, iconForClue(c.id)));
-        tiles.appendChild(tile);
+        slots.appendChild(tile);
       });
-      row.appendChild(tiles);
-      slots.appendChild(row);
     });
   }
 
