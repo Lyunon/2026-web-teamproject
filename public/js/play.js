@@ -2336,6 +2336,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     clearTimeout(noteTimer);
     noteTimer = setTimeout(save, 600); // 입력이 잠시 멈추면 저장
   });
+  // 수사 노트 팝업: 위쪽 HUD 버튼으로 어느 화면에서든 열고 고친다. 내용은 사건 수첩의 수사 노트와 같다.
+  const notesMain = $('detective-notes');
+  const notesPopup = $('detective-notes-popup');
+  const notesModal = $('notes-modal');
+  const openNotes = () => {
+    notesPopup.value = notesMain.value; // 수첩에서 고친 내용을 반영
+    notesModal.classList.add('open');
+    notesPopup.focus();
+    notesPopup.setSelectionRange(notesPopup.value.length, notesPopup.value.length);
+  };
+  const closeNotes = () => {
+    notesModal.classList.remove('open');
+    $('btn-open-notes')?.focus();
+  };
+  $('btn-open-notes')?.addEventListener('click', openNotes);
+  $('btn-notes-close')?.addEventListener('click', closeNotes);
+  notesModal.addEventListener('click', (e) => { if (e.target === notesModal) closeNotes(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && notesModal.classList.contains('open')) closeNotes(); });
+  notesPopup.addEventListener('input', () => {
+    notesMain.value = notesPopup.value;
+    notesMain.dispatchEvent(new Event('input')); // 위의 저장 처리를 그대로 탄다
+  });
   if (suspects[0]) {
     showSuspectInNotebook(suspects[0]);
     renderNotebookSuspects();

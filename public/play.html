@@ -40,6 +40,10 @@
         <span class="hud-label">🎵 소리</span>
         <strong>🔊 켜짐</strong>
       </button>
+      <button id="btn-open-notes" class="hud-item hud-btn" type="button" aria-haspopup="dialog" title="어느 화면에서든 수사 노트를 열고 고칠 수 있어요">
+        <span class="hud-label">📝 수사 노트</span>
+        <strong>열기</strong>
+      </button>
       <button id="btn-open-accuse" class="hud-item hud-btn hud-accuse" type="button" disabled>
         🔒 범인 지목까지 01:00
       </button>
@@ -230,6 +234,16 @@
     </section>
 
   </main>
+
+  <!-- 수사 노트 팝업: 어느 화면에서든 HUD 버튼으로 열고 고친다 (사건 수첩의 수사 노트와 같은 내용) -->
+  <div id="notes-modal" class="evidence-Popup-backdrop" role="dialog" aria-modal="true" aria-labelledby="notes-modal-title">
+    <div class="notes-popup-card">
+      <button id="btn-notes-close" type="button" class="closeup-x" aria-label="닫기">✕</button>
+      <h3 id="notes-modal-title">📝 수사 노트 (생각 정리)</h3>
+      <textarea id="detective-notes-popup" class="notes-textarea" placeholder="용의자들의 시간대별 동선과 단서 조합을 자유롭게 기록하세요..."></textarea>
+      <div class="notes-status">작성 내용은 자동 저장되며, 사건 수첩의 수사 노트와 같은 내용입니다. (Esc로 닫기)</div>
+    </div>
+  </div>
 
   <!-- 증거물 온클릭 클로즈업 감식 모달 -->
   <div id="evidence-closeup-modal" class="evidence-Popup-backdrop">
