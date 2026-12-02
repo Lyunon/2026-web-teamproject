@@ -1826,6 +1826,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!c) return;
       list.appendChild(selectableItem({
         icon: '📌', strong: c.title, sub: c.location,
+        onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id)),
         onClick: (e) => {
           clearNotebookSelection();
           e.currentTarget.classList.add('selected');
