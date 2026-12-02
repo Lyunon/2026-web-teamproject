@@ -1872,10 +1872,6 @@
   transform: translateY(-2px);
 }
 
-.inv-tile.is-new {
-  border-color: rgba(120, 200, 140, 0.7);
-  border-top-color: var(--success);
-}
 
 .inv-tile-art {
   display: flex;
@@ -1905,15 +1901,4 @@
   overflow: hidden;
 }
 
-.inv-tile-new {
-  position: absolute;
-  top: -7px;
-  right: -4px;
-  padding: 1px 5px;
-  border-radius: 8px;
-  background: var(--success);
-  color: #06140a;
-  font-size: 0.6rem;
-  font-weight: 900;
-}
 
