@@ -984,6 +984,26 @@ const EPISODE_SOUND = {
 const DEFAULT_SOUND = { bgm: 'clock', sfx: {} };
 
 // 3. 에피소드별 현장 배치 (사건 JSON 에 scene 이 없을 때 쓰는 기본 배치)
+// 현장 물건이 없는 단서(증언, 문자, 영상 등)의 그림. 현장 물건 그림과 같은 느낌(그림자 + 살짝 기울인 종이)으로 만든다.
+const escapeXml = (s) => String(s).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const SHADOW = '<ellipse cx="60" cy="78" rx="46" ry="5" fill="rgba(0,0,0,0.5)"/>';
+const FALLBACK_CLUE_ART = {
+  testimony: (name) => `<svg width="115" height="84" viewBox="0 0 120 86">${SHADOW}<g transform="rotate(-4 60 42)"><rect x="14" y="6" width="92" height="66" rx="3" fill="#efe6d2" stroke="#c9b9a2"/><rect x="14" y="6" width="92" height="12" rx="3" fill="#a8161f"/><text x="60" y="15" font-family="sans-serif" font-size="7" font-weight="900" fill="#fff" text-anchor="middle">증언 기록</text><path d="M24 24h72a6 6 0 0 1 6 6v16a6 6 0 0 1-6 6H52l-10 9v-9H24a6 6 0 0 1-6-6V30a6 6 0 0 1 6-6z" fill="#fffdf6" stroke="#8a7a64" stroke-width="1"/><text x="26" y="42" font-family="serif" font-size="20" font-weight="900" fill="#c9b9a2">“</text><rect x="42" y="30" width="48" height="2" fill="#8a7a64"/><rect x="42" y="36" width="54" height="2" fill="#8a7a64"/><rect x="42" y="42" width="38" height="2" fill="#8a7a64"/><text x="100" y="67" font-family="sans-serif" font-size="8" font-weight="900" fill="#2a2420" text-anchor="end">${escapeXml(name)}</text></g></svg>`,
+  sms: () => `<svg width="115" height="84" viewBox="0 0 120 86">${SHADOW}<g transform="rotate(-8 60 42)"><rect x="38" y="4" width="44" height="72" rx="6" fill="#1b1f27" stroke="#4a5160" stroke-width="1.5"/><rect x="42" y="12" width="36" height="56" rx="2" fill="#dfe6ee"/><rect x="45" y="17" width="24" height="9" rx="3" fill="#ffffff"/><rect x="51" y="30" width="24" height="9" rx="3" fill="#ffe55c"/><rect x="45" y="43" width="28" height="9" rx="3" fill="#ffffff"/><rect x="51" y="56" width="22" height="7" rx="3" fill="#ffe55c"/><rect x="54" y="7" width="12" height="2" rx="1" fill="#4a5160"/></g></svg>`,
+  video: () => `<svg width="115" height="84" viewBox="0 0 120 86">${SHADOW}<g transform="rotate(-5 60 42)"><rect x="16" y="22" width="62" height="40" rx="5" fill="#2b3038" stroke="#555d6b" stroke-width="1.5"/><rect x="22" y="28" width="34" height="28" rx="2" fill="#0b0e12"/><circle cx="39" cy="42" r="9" fill="#1c2a3a" stroke="#6c7a8c" stroke-width="1.5"/><circle cx="39" cy="42" r="3.5" fill="#7fb4e8"/><polygon points="78,36 104,26 104,58 78,48" fill="#3a414d" stroke="#555d6b" stroke-width="1.5"/><circle cx="64" cy="30" r="2.5" fill="#e04b4b"/></g></svg>`,
+};
+// 단서 제목·위치로 그림 종류를 고른다. 해당하지 않으면 서류.
+function fallbackClueArt(clue) {
+  const text = `${clue.title || ''} ${clue.location || ''}`;
+  if (/문자|메시지|메세지/.test(text)) return FALLBACK_CLUE_ART.sms();
+  if (/영상|카메라|촬영/.test(text)) return FALLBACK_CLUE_ART.video();
+  if (/진술|증언|설명|고백|말을 바꾼|알리바이/.test(text)) {
+    const name = String(clue.location || '').replace(/\s*진술$/, '').trim() || '증인';
+    return FALLBACK_CLUE_ART.testimony(name);
+  }
+  return OBJECT_SVG_LIBRARY.document;
+}
+
 const EPISODES_DB = {
   'tutorial-000': {
     id: 'tutorial-000',
@@ -1417,7 +1437,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const btn = mk('button', `selectable-item evidence-card${selected ? ' selected' : ''}`);
     btn.type = 'button';
     const art = mk('span', 'evidence-art');
-    art.innerHTML = OBJECT_SVG_LIBRARY[iconForClue(clue.id)] || OBJECT_SVG_LIBRARY.document;
+    art.innerHTML = clueArt(clue, iconForClue(clue.id));
     art.setAttribute('aria-hidden', 'true');
     btn.append(art, mk('strong', 'evidence-title', clue.title), mk('span', 'evidence-loc', `📍 ${clue.location}`));
     btn.addEventListener('click', onClick);
@@ -1535,7 +1555,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const chip = mk('button', 'inv-chip');
       chip.type = 'button';
       chip.appendChild(mk('span', null, `📌 ${c.title}`));
-      chip.addEventListener('click', () => openClueCloseupModal(c, false, 'document'));
+      chip.addEventListener('click', () => openClueCloseupModal(c, false, iconForClue(c.id)));
       slots.appendChild(chip);
     });
   }
@@ -1544,10 +1564,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   const closeupModal = $('evidence-closeup-modal');
 
   // 단서를 처음 발견한 현장 물건의 그림 (없으면 서류)
-  const iconForClue = (id) => view.hotspots.find((h) => h.clueId === id)?.iconType || 'document';
+  const iconForClue = (id) => view.hotspots.find((h) => h.clueId === id)?.iconType; // 현장 물건이 없으면 undefined
+  // 현장 물건 그림이 있으면 그것을, 없으면 단서 종류에 맞는 그림을 쓴다.
+  const clueArt = (clue, iconType) => OBJECT_SVG_LIBRARY[iconType] || fallbackClueArt(clue);
 
-  function openClueCloseupModal(clue, isNewlyFound, iconType = 'document', context = 'scene') {
-    $('closeup-svg-holder').innerHTML = OBJECT_SVG_LIBRARY[iconType] || OBJECT_SVG_LIBRARY.document;
+  function openClueCloseupModal(clue, isNewlyFound, iconType, context = 'scene') {
+    $('closeup-svg-holder').innerHTML = clueArt(clue, iconType);
     const pill = $('closeup-status-pill');
     pill.textContent = isNewlyFound ? '🎉 새 단서 획득!' : '✔ 이미 확보한 단서';
     pill.style.color = 'var(--success)';
