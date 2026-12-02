@@ -1004,6 +1004,19 @@ function fallbackClueArt(clue) {
   return OBJECT_SVG_LIBRARY.document;
 }
 
+// 단서 분류: 목록이 길어져도 찾기 쉽게 종류별로 묶는다.
+const CLUE_GROUPS = [
+  { key: 'testimony', label: '🗣 증언·진술' },
+  { key: 'record', label: '📄 문서·기록' },
+  { key: 'physical', label: '🔎 현장 물증' },
+];
+function clueCategory(clue) {
+  const text = `${clue.title || ''} ${clue.location || ''}`;
+  if (/진술|증언|설명|고백|말을 바꾼|알리바이/.test(text)) return 'testimony';
+  if (/문서|서류|기록|일지|일기|명단|합의서|제안서|영수증|견적서|감정서|문자|메시지|메세지|메일|영상|사진|보고서|장부|계약|편지|쪽지|메모|수첩|기사|로그|게시글|승차권|자료|개요|안내도|표$/.test(clue.title || '')) return 'record';
+  return 'physical';
+}
+
 const EPISODES_DB = {
   'tutorial-000': {
     id: 'tutorial-000',
@@ -1427,6 +1440,52 @@ document.addEventListener('DOMContentLoaded', async () => {
       li.appendChild(info);
     }
     return li;
+  }
+
+  // 단서 목록 분류: 전체 보기에서는 종류별 제목으로 묶고, 위쪽 버튼으로 한 종류만 볼 수 있다.
+  let clueFilter = 'all';
+  function groupedClues() {
+    const clues = Array.from(unlockedClueIds).map((id) => allCluesMap[id]).filter(Boolean); // 찾은 순서
+    return CLUE_GROUPS
+      .map((g) => ({ ...g, items: clues.filter((c) => clueCategory(c) === g.key) }))
+      .filter((g) => g.items.length);
+  }
+  function renderClueFilter(list) {
+    const groups = groupedClues();
+    const total = groups.reduce((n, g) => n + g.items.length, 0);
+    if (clueFilter !== 'all' && !groups.some((g) => g.key === clueFilter)) clueFilter = 'all';
+    let bar = document.getElementById(`${list.id}-filter`);
+    if (!bar) {
+      bar = mk('div', 'clue-filter');
+      bar.id = `${list.id}-filter`;
+      list.before(bar);
+    }
+    bar.innerHTML = '';
+    bar.hidden = groups.length < 2; // 한 종류뿐이면 나눌 필요가 없다
+    [{ key: 'all', label: '전체', n: total }, ...groups.map((g) => ({ key: g.key, label: g.label, n: g.items.length }))].forEach((f) => {
+      const b = mk('button', `clue-filter-btn${clueFilter === f.key ? ' active' : ''}`, `${f.label} ${f.n}`);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        clueFilter = f.key;
+        renderNotebookClues();
+        renderInterrogateClues();
+      });
+      bar.appendChild(b);
+    });
+    return groups.filter((g) => clueFilter === 'all' || g.key === clueFilter);
+  }
+  // 목록에 카드를 종류별로 채운다 (전체 보기에서는 종류 제목을 끼워 넣는다).
+  function fillClueList(list, makeCard) {
+    const groups = renderClueFilter(list);
+    groups.forEach((g) => {
+      if (clueFilter === 'all' && groups.length > 1) {
+        const h = document.createElement('li');
+        h.className = 'evidence-heading';
+        h.textContent = `${g.label} · ${g.items.length}건`;
+        list.appendChild(h);
+      }
+      g.items.forEach((c) => list.appendChild(makeCard(c)));
+    });
   }
 
   // 증거 카드: 현장에서 본 물건 그림 + 이름 + 발견 위치. 사건 수첩·심문실의 단서 목록에 쓴다.
@@ -1865,19 +1924,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   function renderNotebookClues() {
     const list = $('notebook-clue-list');
     list.innerHTML = '';
-    Array.from(unlockedClueIds).sort().forEach((cid) => {
-      const c = allCluesMap[cid];
-      if (!c) return;
-      list.appendChild(evidenceCard({
-        clue: c,
-        onClick: (e) => {
-          clearNotebookSelection();
-          e.currentTarget.classList.add('selected');
-          showDetailInNotebook(`확보 단서 · ${c.role || '일반'}`, c.title, `발견 위치: ${c.location}`, c.text);
-        },
-        onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id)),
-      }));
-    });
+    fillClueList(list, (c) => evidenceCard({
+      clue: c,
+      onClick: (e) => {
+        clearNotebookSelection();
+        e.currentTarget.classList.add('selected');
+        showDetailInNotebook(`확보 단서 · ${c.role || '일반'}`, c.title, `발견 위치: ${c.location}`, c.text);
+      },
+      onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id)),
+    }));
     $('notebook-clue-count').textContent = `${unlockedClueIds.size}건`;
   }
 
@@ -1942,16 +1997,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     none.appendChild(noneBtn);
     list.appendChild(none);
 
-    Array.from(unlockedClueIds).sort().forEach((cid) => {
-      const c = allCluesMap[cid];
-      if (!c) return;
-      list.appendChild(evidenceCard({
-        clue: c,
-        selected: selectedClueIdForChat === cid,
-        onClick: () => selectClueForChat(cid),
-        onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id), 'interrogate'),
-      }));
-    });
+    fillClueList(list, (c) => evidenceCard({
+      clue: c,
+      selected: selectedClueIdForChat === c.id,
+      onClick: () => selectClueForChat(c.id),
+      onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id), 'interrogate'),
+    }));
   }
 
   function suspectLabel(id) {

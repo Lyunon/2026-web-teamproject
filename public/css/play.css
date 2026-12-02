@@ -1771,3 +1771,46 @@
   border-color: var(--accent);
   background: rgba(232, 185, 35, 0.2);
 }
+
+/* 단서 분류 버튼과 종류 제목 */
+.clue-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.clue-filter[hidden] {
+  display: none;
+}
+
+.clue-filter-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(6, 7, 7, 0.55);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.clue-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.clue-filter-btn.active {
+  border-color: var(--accent);
+  background: rgba(232, 185, 35, 0.16);
+  color: var(--accent);
+}
+
+.evidence-grid .evidence-heading {
+  grid-column: 1 / -1;
+  padding: 4px 2px 2px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
