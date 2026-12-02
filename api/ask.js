@@ -14,7 +14,7 @@ import {
 } from "./_lib/caseStore.js";
 import { generateSuspectReply } from "./_lib/gemini.js";
 import { buildSystemInstruction, buildShownClueMessage } from "./_lib/prompt.js";
-import { unlockByAsk, unlockByShow, looksLikeConfession, buildKeyNotes, blockedAskGuide } from "./_lib/rules.js";
+import { unlockByAsk, unlockByShow, looksLikeConfession, isDecisiveProof, buildKeyNotes, blockedAskGuide } from "./_lib/rules.js";
 import { requireUser } from "./_lib/firebase.js";   
 
 const CONFESSION_FALLBACK = {
@@ -58,6 +58,9 @@ export default route(["POST"], async ({ body, req }) => {
   const newIds = [...new Set(newly)].filter((id) => hasClue(clueMap, id) && !unlocked.includes(id));
   const nextUnlocked = [...unlocked, ...newIds];
 
+  // 범인에게 결정적 증거를 직접 제시하면 더는 부인하지 못하고 자백한다.
+  const allowConfession = suspectId === caseSecret.culprit && Boolean(shownClue) && isDecisiveProof(caseSecret, shownClue.id);
+
   const systemInstruction = buildSystemInstruction({
     casePublic,
     caseSecret,
@@ -65,6 +68,7 @@ export default route(["POST"], async ({ body, req }) => {
     unlocked: nextUnlocked,
     shownClueId: shownClue?.id,
     revealedIds: newIds,
+    allowConfession,
   });
   const message = shownClue ? buildShownClueMessage(shownClue, text) : text;
 
@@ -78,7 +82,7 @@ export default route(["POST"], async ({ body, req }) => {
 
   // 범인이 자백한 것처럼 보이면 그 대사는 플레이어에게 보내지 않는다.
   let { reply, emotion } = r;
-  const guarded = suspectId === caseSecret.culprit && looksLikeConfession(reply);
+  const guarded = suspectId === caseSecret.culprit && !allowConfession && looksLikeConfession(reply);
   if (guarded) {
     console.warn("[ask] 자백성 응답을 차단했습니다:", reply);
     ({ reply, emotion } = CONFESSION_FALLBACK);
