@@ -1302,6 +1302,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       text: c.text ?? c.publicText ?? c.body ?? '',
     };
   }
+  const freshClueIds = new Set(); // 아직 열어 보지 않은 새 단서
+  let trackFresh = false;       // 시작·복원이 끝난 뒤에 찾은 단서만 센다
   function addClues(list) {
     const added = [];
     for (const raw of list || []) {
@@ -1310,6 +1312,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       allCluesMap[c.id] = c;
       unlockedClueIds.add(c.id);
       if (isNew) added.push(c);
+      if (isNew && trackFresh) freshClueIds.add(c.id); // 보관함에서 NEW 표시를 위해
     }
     return added;
   }
@@ -1608,14 +1611,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   function renderSceneInventoryDock() {
     const slots = $('scene-inventory-slots');
     slots.innerHTML = '';
-    Array.from(unlockedClueIds).sort().forEach((cid) => {
-      const c = allCluesMap[cid];
-      if (!c) return;
-      const chip = mk('button', 'inv-chip');
-      chip.type = 'button';
-      chip.appendChild(mk('span', null, `📌 ${c.title}`));
-      chip.addEventListener('click', () => openClueCloseupModal(c, false, iconForClue(c.id)));
-      slots.appendChild(chip);
+    $('scene-inventory-count').textContent = `${unlockedClueIds.size}건`;
+    groupedClues().forEach((g) => {
+      const row = mk('div', 'inv-row');
+      row.appendChild(mk('div', 'inv-row-label', `${g.label} ${g.items.length}`));
+      const tiles = mk('div', 'inv-tiles');
+      g.items.forEach((c) => {
+        const tile = mk('button', `inv-tile${freshClueIds.has(c.id) ? ' is-new' : ''}`);
+        tile.type = 'button';
+        tile.title = `${c.title} — ${c.location}`;
+        const art = mk('span', 'inv-tile-art');
+        art.innerHTML = clueArt(c, iconForClue(c.id));
+        art.setAttribute('aria-hidden', 'true');
+        tile.append(art, mk('span', 'inv-tile-name', c.title));
+        if (freshClueIds.has(c.id)) tile.appendChild(mk('span', 'inv-tile-new', 'NEW'));
+        tile.addEventListener('click', () => openClueCloseupModal(c, false, iconForClue(c.id)));
+        tiles.appendChild(tile);
+      });
+      row.appendChild(tiles);
+      slots.appendChild(row);
     });
   }
 
@@ -1628,6 +1642,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const clueArt = (clue, iconType) => OBJECT_SVG_LIBRARY[iconType] || fallbackClueArt(clue);
 
   function openClueCloseupModal(clue, isNewlyFound, iconType, context = 'scene') {
+    if (freshClueIds.delete(clue.id)) renderSceneInventoryDock();
     $('closeup-svg-holder').innerHTML = clueArt(clue, iconType);
     const pill = $('closeup-status-pill');
     pill.textContent = isNewlyFound ? '🎉 새 단서 획득!' : '✔ 이미 확보한 단서';
@@ -2287,6 +2302,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   suspects.forEach((s) => { chatLogs[s.id] = []; apiHistory[s.id] = []; });
   if (IS_TUTORIAL) ready = true; // 매뉴얼은 매번 처음부터 (이어하기를 묻지 않는다)
   else await restoreLatest();
+  trackFresh = true;
   clock = createPlayClock(elapsedSeconds);
   updateTimer();
   let lastSavedSecond = elapsedSeconds;
