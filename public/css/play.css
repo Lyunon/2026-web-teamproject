@@ -1688,3 +1688,232 @@
 .todo-mark { flex: none; }
 .msg.system-guide { align-self: stretch; padding: 10px 14px; font-size: 0.86rem; background: rgba(232, 185, 35, 0.1); border: 1px dashed rgba(232, 185, 35, 0.55); border-radius: 10px; }
 .msg.system-guide > strong { display: block; margin-bottom: 6px; color: var(--accent); }
+
+/* 증거 카드 목록: 현장에서 본 물건 그림으로 단서를 보여 준다 */
+.item-list.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+  align-content: start;
+  max-height: 400px; /* 카드가 커서 기본 목록(250px)보다 넉넉히 보여 준다 */
+}
+
+.evidence-grid .evidence-none {
+  grid-column: 1 / -1;
+}
+
+.evidence-item {
+  position: relative;
+}
+
+.selectable-item.evidence-card {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
+  padding: 8px 8px 10px;
+  border-left-width: 1px;
+  border-top: 3px solid var(--border-strong);
+  text-align: center;
+}
+
+.selectable-item.evidence-card:hover,
+.selectable-item.evidence-card.selected {
+  border-top-color: var(--accent);
+}
+
+.evidence-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 2px;
+}
+
+.evidence-art svg {
+  max-width: 100%;
+  max-height: 54px;
+  width: auto;
+  height: auto;
+}
+
+.evidence-title {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.evidence-loc {
+  font-size: 0.7rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.evidence-zoom {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(6, 7, 7, 0.8);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.evidence-zoom:hover {
+  border-color: var(--accent);
+  background: rgba(232, 185, 35, 0.2);
+}
+
+/* 단서 분류 버튼과 종류 제목 */
+.clue-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.clue-filter[hidden] {
+  display: none;
+}
+
+.clue-filter-btn {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(6, 7, 7, 0.55);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.clue-filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.clue-filter-btn.active {
+  border-color: var(--accent);
+  background: rgba(232, 185, 35, 0.16);
+  color: var(--accent);
+}
+
+.evidence-grid .evidence-heading {
+  grid-column: 1 / -1;
+  padding: 4px 2px 2px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* 증거품 보관함: 종류별 줄 + 그림 타일 */
+.inventory-bar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: visible;
+}
+
+.inventory-bar .inventory-title {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.inventory-count {
+  margin-left: 6px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.inventory-slots {
+  flex-direction: row;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 250px; /* 타일 두 줄 남짓. 넘치면 안에서 스크롤 */
+  overflow-y: auto;
+  padding: 6px 4px 2px 0;
+}
+
+.inventory-bar .clue-filter {
+  margin-bottom: 0;
+}
+
+.inv-tile {
+  position: relative;
+  flex: 0 0 124px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px 8px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: 3px;
+  background: rgba(6, 7, 7, 0.55);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.12s ease;
+}
+
+.inv-tile:hover {
+  border-top-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.inv-tile.is-new {
+  border-color: rgba(120, 200, 140, 0.7);
+  border-top-color: var(--success);
+}
+
+.inv-tile-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 2px;
+}
+
+.inv-tile-art svg {
+  max-width: 100%;
+  max-height: 40px;
+  width: auto;
+  height: auto;
+}
+
+.inv-tile-name {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  text-align: center;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.inv-tile-new {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--success);
+  color: #06140a;
+  font-size: 0.6rem;
+  font-weight: 900;
+}
+
