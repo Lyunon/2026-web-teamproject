@@ -17,14 +17,6 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       // 이번 기능은 최초 등록만 지원한다. 점수·권한 등의 필드는 쓰지 못한다.
       allow update, delete: if false;
-
-      // 진행 상황 자동 저장: users/{uid}/saves/{caseId}. 본인만 읽고 쓰고 지울 수 있다.
-      match /saves/{caseId} {
-        allow read, delete: if request.auth != null && request.auth.uid == uid;
-        allow create, update: if request.auth != null && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['version', 'savedAt', 'state'])
-          && request.resource.data.state is map;
-      }
     }
   }
 }
