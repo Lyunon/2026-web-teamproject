@@ -75,6 +75,8 @@ export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlo
 
   parts.push(
     `[플레이어가 지금까지 확보한 단서]\n${knownClues || "- 없음"}\n` +
+      `이 목록은 수사관이 알고 있는 정보일 뿐, 네가 아는 것이 아니다. 목록에 있어도 [네가 아는 것]에 없는 내용(다른 사람의 사정, 물건의 사연, 동기)은 모른다. ` +
+      `그런 내용을 네 입으로 꺼내거나, 목록의 단서들을 이어 붙여 해석하거나, 다른 사람을 위한 변명으로 지어내지 않는다. ` +
       `플레이어가 단서를 언급하거나 제시해도, 네 입장에서 모르는 일이면 모른다고 답한다.`
   );
 
@@ -83,16 +85,22 @@ export function buildSystemInstruction({ casePublic, caseSecret, suspectId, unlo
     `수사관이 질문을 함께 했다면 단서에 대한 반응만 하지 말고 그 질문에도 직접 답한다. ` +
     `질문이 단서와 다른 이야기라도 질문의 요지에 먼저 답하고, 모르는 일이면 모른다고 한다.`;
   const shownTitle = shownClueId ? clueMap[shownClueId]?.title || "" : "";
+  const shownBody = shownClueId && clueMap[shownClueId]
+    ? `단서 내용: ${clueMap[shownClueId].text} (발견 위치: ${clueMap[shownClueId].location})\n`
+    : "";
   if (shownClueId && persona.showReactions?.[shownClueId]) {
     parts.push(
       `[이번에 제시된 단서에 대한 반응 지침]\n` +
-        `플레이어가 방금 ${shownClueId}「${shownTitle}」 단서를 제시했다. 다음 지침에 따라 반응한다: ${persona.showReactions[shownClueId]}\n` +
+        `플레이어가 방금 ${shownClueId}「${shownTitle}」 단서를 제시했다. ${shownBody}다음 지침에 따라 반응한다: ${persona.showReactions[shownClueId]}\n` +
         answerBoth
     );
   } else if (shownClueId) {
     parts.push(
-      `[이번에 제시된 단서]\n플레이어가 방금 ${shownClueId}「${shownTitle}」 단서를 제시했다. ` +
-        `네 성격과 아는 것에 맞게 자연스럽게 반응한다.\n` + answerBoth
+      `[이번에 제시된 단서]\n플레이어가 방금 ${shownClueId}「${shownTitle}」 단서를 제시했다. ${shownBody}` +
+        `단서에 적힌 내용은 사실로 받아들이고, 네 성격과 [네가 아는 것]에 맞게 반응한다. ` +
+        `[네가 아는 것]에 없는 이유·사연·동기는 모른다고 하며 놀라거나 당황한다. ` +
+        `이 단서가 누구의 것이든 그 사람을 위한 변명이나 해명을 네가 지어내지 않는다. ` +
+        `단서에 적히지 않은 물건이나 사건(다른 단서의 내용)을 끌어와 설명하지 않는다.\n` + answerBoth
     );
   }
 
