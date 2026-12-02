@@ -16,8 +16,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const isMotiveCorrect = params.get('motive') !== null ? params.get('motive') === '1' : Boolean(stored && stored.isMotiveCorrect);
   const elapsedSeconds = Number(params.get('time') ?? (stored ? stored.elapsedSeconds : 0));
   const hintCount = Number(params.get('hints') ?? (stored ? stored.hintCount : 0));
-  // 결정적 증거를 틀렸을 때만 '0'. 값이 없으면 감점하지 않는다.
-  const proofCorrect = params.get('proof') !== null ? params.get('proof') !== '0' : stored?.proofCorrect !== false;
   const nickname = window.playerProfile.nickname;
   const solutionExplain = (stored && stored.solutionExplain) || '';
 
@@ -35,11 +33,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const { calculateScore, formatScore, decayPerSecond } = await import('./scoring.js');
   const difficulty = stored?.difficulty;
-  const { base: baseScore, timePenalty, hintPenalty, proofPenalty, score: finalScore } =
-    calculateScore({ isCorrect, elapsedSeconds, hintCount, difficulty, proofCorrect });
-  const lacksProof = isCorrect && !proofCorrect;
-  const proofNote = lacksProof
-    ? ['제출한 증거로는 범행을 입증하기에 부족했어요 (−200점).', br(), br()] : [];
+  const { base: baseScore, timePenalty, hintPenalty, score: finalScore } =
+    calculateScore({ isCorrect, elapsedSeconds, hintCount, difficulty });
 
   const isTutorial = stored?.tutorial === true;
   const retryCaseId = (stored && stored.caseId) || '';
@@ -55,7 +50,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     verdictSubEl.replaceChildren(
       ...(isCorrect
         ? ['지목한 용의자 ', strong(`[${accusedSuspect}]`), '가 범인이 맞습니다! 이제 실전 사건에 도전할 준비가 됐어요.', br(), br(),
-          ...proofNote, strong('[사건 진상 해설]'), br(), solutionExplain]
+          strong('[사건 진상 해설]'), br(), solutionExplain]
         : ['지목한 용의자 ', strong(`[${accusedSuspect}]`), '는 범인이 아니었어요.', br(),
           '사물함에서 나온 증거와, 그 증거를 보여 줬을 때 말을 바꾼 사람을 떠올려 보세요. 매뉴얼은 몇 번이든 다시 할 수 있어요.']),
     );
@@ -69,10 +64,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   } else if (isCorrect) {
     bannerEl.className = 'result-banner success';
     document.getElementById('verdict-badge').textContent = 'CASE CLOSED';
-    verdictTitleEl.textContent = lacksProof ? '범인 검거 · 증거 불충분' : '사건 해결 · 범인 검거';
+    verdictTitleEl.textContent = '사건 해결 · 범인 검거';
     verdictSubEl.replaceChildren(
       '지목한 용의자 ', strong(`[${accusedSuspect}]`), '는 진범이 맞습니다!', br(), br(),
-      ...proofNote, strong('[사건 진상 해설]'), br(), solutionExplain,
+      strong('[사건 진상 해설]'), br(), solutionExplain,
     );
     scoreStatusBadge.textContent =
       stored?.ranked === true ? '수사 성공 · 랭킹 등록' :
@@ -94,10 +89,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   const rateLabel = document.getElementById('time-rate-label');
   if (rateLabel) rateLabel.textContent = `${difficulty ? difficulty + ' · ' : ''}초당 -${rate.toFixed(2)}점`;
   document.getElementById('time-penalty-val').textContent = `-${formatScore(timePenalty)}점`;
-  const proofTitle = stored?.proofTitle ? `「${stored.proofTitle}」 · ` : '';
-  document.getElementById('proof-label').textContent = !isCorrect
-    ? '범인이 틀려 채점하지 않음' : `${proofTitle}${proofCorrect ? '입증 성공' : '증거 불충분'}`;
-  document.getElementById('proof-penalty-val').textContent = `-${formatScore(proofPenalty)}점`;
   document.getElementById('hint-used-label').textContent = `${hintCount}회`;
   document.getElementById('hint-penalty-val').textContent = `-${formatScore(hintPenalty)}점`;
   document.getElementById('final-score-val').textContent = `${formatScore(finalScore)}점`;
@@ -150,7 +141,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (isTutorial) return;
   try {
     const { canShareResult } = await import('./kakao-share-data.js');
-    const displayed = { isCorrect, isMethodCorrect, isMotiveCorrect, elapsedSeconds, hintCount, proofCorrect };
+    const displayed = { isCorrect, isMethodCorrect, isMotiveCorrect, elapsedSeconds, hintCount };
     if (canShareResult(stored, player.uid, displayed)) {
       const { mountKakaoShare } = await import('./kakao-share.js');
       mountKakaoShare({ nickname, caseTitle: stored.caseTitle, isCorrect, finalScore, elapsedSeconds, hintCount });

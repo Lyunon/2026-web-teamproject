@@ -1,4 +1,13 @@
-# 점수 규칙 v4 (현재)
+# 점수 규칙 v5 (현재)
+
+- v4에서 더했던 **결정적 증거 제출과 감점을 없앴다.** 범인 지목은 범인만 고른다.
+- 점수 계산은 v3와 같다: 정답 기본 1000점, 시간 초당 감점(쉬움 0.50 / 보통 0.35 / 어려움 0.25), 힌트 회당 100점, 정답 최저 100점, 오답 0점.
+- API 요청은 caseId, suspectId, hintCount, elapsedSeconds 만 필요하다. proofClueId, unlocked 는 더 이상 받지 않고(보내도 무시) 응답에도 proofCorrect, proofPenalty 가 없다. scoringVersion 5.
+- 랭킹 저장 위치: rankings/{caseId}/entriesV5/{uid}. 이전 기록(entries, entriesV3, entriesV4)은 남기고 목록에는 나오지 않는다.
+- 첫 지목만 랭킹에 반영하는 규칙(sessions)은 그대로라, 이전 버전에서 이미 정답을 지목한 계정은 v5 랭킹에 다시 등록되지 않는다.
+- 사건 JSON 의 secret.proof 는 더 쓰지 않는다(지워도 되지만 남겨 두어도 동작에 영향 없음).
+
+# 점수 규칙 v4 (이전)
 
 - v3 규칙(아래)에 결정적 증거 제출을 더했다.
 - 지목할 때 범인과 결정적 증거 1개를 함께 낸다. 정답 증거는 사건 JSON 의 secret.proof (서버 전용).

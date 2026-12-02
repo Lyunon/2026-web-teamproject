@@ -23,8 +23,7 @@ export function canShareResult(stored, uid, displayed) {
     && stored.elapsedSeconds === displayed.elapsedSeconds
     && stored.hintCount === displayed.hintCount
     && stored.isMethodCorrect === displayed.isMethodCorrect
-    && stored.isMotiveCorrect === displayed.isMotiveCorrect
-    && (stored.proofCorrect !== false) === (displayed.proofCorrect !== false));
+    && stored.isMotiveCorrect === displayed.isMotiveCorrect);
 }
 export function createSharePayload({ nickname, caseTitle, isCorrect, finalScore, elapsedSeconds, hintCount }) {
   if (typeof isCorrect !== 'boolean' || !scoreValue(finalScore) || ![elapsedSeconds, hintCount].every(integer)) {

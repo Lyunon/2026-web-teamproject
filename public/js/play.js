@@ -2183,33 +2183,9 @@ document.addEventListener('DOMContentLoaded', async () => {
       box.appendChild(label);
     });
   }
-  // 지금까지 확보한 단서 중 하나를 결정적 증거로 낸다. 창을 열 때마다 새로 그리고, 고른 것은 유지한다.
-  function renderAccuseProofs() {
-    const box = $('accuse-proof-choices');
-    const chosen = box.querySelector('input:checked')?.value;
-    box.innerHTML = '';
-    Array.from(unlockedClueIds).sort().forEach((cid) => {
-      const c = allCluesMap[cid];
-      if (!c) return;
-      const label = mk('label', 'suspect-choice-item proof-choice-item');
-      label.dataset.id = cid;
-      const radio = document.createElement('input');
-      radio.type = 'radio';
-      radio.name = 'accused_proof';
-      radio.value = cid;
-      radio.required = true;
-      radio.checked = cid === chosen;
-      const info = mk('div', 'proof-info');
-      info.append(mk('strong', null, `📌 ${c.title}`), mk('span', 'proof-where', c.location), mk('span', 'proof-text', c.text));
-      radio.addEventListener('change', () => label.scrollIntoView({ block: 'nearest' })); // 펼쳐진 내용이 보이게
-      label.append(radio, info);
-      box.appendChild(label);
-    });
-  }
   accuseButton?.addEventListener('click', () => {
     updateTimer();
     if (ready && accuseOk(elapsedSeconds) && !finished) {
-      renderAccuseProofs();
       play('accuse');
       accuseModal.classList.add('open');
     }
@@ -2222,14 +2198,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateTimer();
     if (accusing || !ready || !accuseOk(elapsedSeconds) || finished) return;
     const checked = document.querySelector('input[name="accused_suspect"]:checked');
-    const proof = document.querySelector('input[name="accused_proof"]:checked');
-    if (!checked || !proof) return;
+    if (!checked) return;
     accusing = true;
     try {
       const submittedSeconds = elapsedSeconds;
       const submittedHints = hintCount;
       const r = await api('accuse', {
-        caseId: CASE_ID, suspectId: checked.value, proofClueId: proof.value, unlocked: Array.from(unlockedClueIds),
+        caseId: CASE_ID, suspectId: checked.value,
         hintCount: submittedHints, elapsedSeconds: submittedSeconds,
       });
       elapsedSeconds = r.elapsedSeconds;
@@ -2244,9 +2219,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         difficulty: startData.difficulty ?? r.difficulty ?? null,
         accusedSuspect: suspectLabel(checked.value),
         isCorrect: r.correct,
-        proofCorrect: r.proofCorrect,
-        proofTitle: allCluesMap[proof.value]?.title || '',
-        proofPenalty: r.proofPenalty,
         base: r.base,
         penalty: r.penalty,
         score: r.score,
@@ -2270,7 +2242,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         hints: String(hintCount),
         method: r.correct ? '1' : '0',
         motive: r.correct ? '1' : '0',
-        proof: r.proofCorrect === false ? '0' : '1',
       });
       window.GameSound?.stopBgm();
       play(r.correct ? 'success' : 'fail');

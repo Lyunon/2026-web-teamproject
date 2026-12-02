@@ -205,9 +205,9 @@ function buildSteps(G) {
       name: 'accuse-pick',
       target: () => $('#accuse-modal .accuse-card'),
       title: '⑤ 최종 지목',
-      html: `<b>① 범인</b>과 <b>② 결정적 증거</b>를 하나씩 고르고 <b>[⚖️ 이 사람을 지목한다]</b>를 누르세요.<br>
-        증거가 틀리면 −200점이에요.
-        <small>범행을 직접 보여 주는 단서를 고르세요. 사라진 물건이 어디서 나왔죠?</small>`,
+      html: `<b>범인이라고 생각하는 용의자</b>를 고르고 <b>[⚖️ 이 사람을 지목한다]</b>를 누르세요.<br>
+        범인을 맞히면 사건 해결! 틀리면 0점이에요.
+        <small>사라진 물건이 어디서 나왔는지, 그 사물함의 주인이 누구인지 떠올려 보세요.</small>`,
       done: () => false,
       back: () => (!isOpen('accuse-modal') ? 'accuse' : null),
     },

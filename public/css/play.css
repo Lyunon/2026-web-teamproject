@@ -1620,20 +1620,14 @@
 .coach-card.is-review { border-top-color: var(--info); }
 .coach-card.is-review .coach-step { color: var(--info); }
 
-/* ---------- 범인 지목: 범인 + 결정적 증거 ---------- */
-.modal-card.accuse-card { max-width: 880px; max-height: calc(100dvh - 40px); overflow-y: auto; }
-.accuse-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; margin-bottom: 18px; }
+/* ---------- 범인 지목 ---------- */
+.modal-card.accuse-card { max-width: 560px; max-height: calc(100dvh - 40px); overflow-y: auto; }
+.accuse-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 18px; }
 .accuse-column { min-width: 0; border: 0; padding: 0; }
 .accuse-column legend { margin-bottom: 8px; font-family: var(--font-display); font-size: 1.1rem; color: #f3e9e9; }
 .accuse-column .suspect-choice-list { max-height: 49vh; margin-bottom: 0; padding-right: 2px; }
 .accuse-column .suspect-choice-item { flex-shrink: 0; padding-top: 9px; padding-bottom: 9px; }
 .modal-card p.accuse-help { margin-bottom: 8px; font-size: 0.82rem; line-height: 1.5; }
-.proof-choice-item { align-items: flex-start; padding: 10px 12px; }
-.proof-choice-item input { margin-top: 5px; }
-.proof-info { display: grid; gap: 2px; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
-.proof-where { font-size: 0.76rem; color: var(--text-muted); }
-.proof-text { display: none; margin-top: 4px; font-size: 0.84rem; line-height: 1.6; color: var(--text-main); }
-.proof-choice-item:has(input:checked) .proof-text { display: block; }
 @media (max-width: 720px) {
   .modal-card.accuse-card { padding: 22px 16px 18px; }
   .modal-card.accuse-card h3 { font-size: 1.55rem; }
