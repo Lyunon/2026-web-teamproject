@@ -14,7 +14,8 @@ function prefill(text) {
   if (input && !input.value.trim()) input.value = text;
 }
 
-// 각 단계: target(비출 곳) · done(다음으로 넘어갈 조건) · next(버튼으로 넘기는 설명 단계) · back(되돌아갈 단계 이름)
+
+// screen: 이 단계를 보여 줄 게임 화면(scene·notebook·interrogate). 이전/다음으로 단계를 오갈 때 화면도 함께 옮긴다.
 function buildSteps(G) {
   return [
     {
@@ -36,6 +37,7 @@ function buildSteps(G) {
     },
     {
       name: 'scene',
+      screen: 'scene',
       target: () => $('#crime-scene-stage'),
       title: '🔍 사건 현장',
       html: `현장 속 물건을 클릭해 조사합니다.<br>
@@ -44,6 +46,7 @@ function buildSteps(G) {
     },
     {
       name: 'fridge',
+      screen: 'scene',
       target: () => spot('office_fridge'),
       title: '① 현장 조사',
       html: '케이크가 있던 <b>사무실 냉장고</b>를 클릭해 조사해 보세요.',
@@ -51,6 +54,7 @@ function buildSteps(G) {
     },
     {
       name: 'clue1',
+      screen: 'scene',
       target: closeupCard,
       title: '✨ 첫 단서 발견!',
       html: `찾은 단서는 <b>사건 수첩</b>에 자동으로 저장돼요.<br>
@@ -59,6 +63,7 @@ function buildSteps(G) {
     },
     {
       name: 'to-notebook',
+      screen: 'scene',
       target: () => gotoBtn('notebook'),
       title: '📓 사건 수첩',
       html: '모은 단서와 용의자 정보는 사건 수첩에 정리돼요. <b>[📓 사건 수첩으로]</b>를 눌러 볼까요?',
@@ -66,6 +71,7 @@ function buildSteps(G) {
     },
     {
       name: 'notebook',
+      screen: 'notebook',
       target: () => $('#screen-notebook'),
       title: '📓 사건 수첩 보는 법',
       html: `위에는 <b>사건 개요</b>, 아래에는 <b>용의자 프로필</b>과 <b>확보한 단서</b>가 있어요.<br>
@@ -74,6 +80,7 @@ function buildSteps(G) {
     },
     {
       name: 'to-interro',
+      screen: 'notebook',
       target: () => gotoBtn('interrogate'),
       title: '② 용의자 심문',
       html: '이제 용의자를 만나 볼 차례예요. <b>[💬 용의자 심문하러 가기]</b>를 누르세요.',
@@ -81,6 +88,7 @@ function buildSteps(G) {
     },
     {
       name: 'pick-janitor',
+      screen: 'interrogate',
       target: () => $('#interrogate-suspect-list li[data-id="janitor"]'),
       title: '② 용의자 고르기',
       html: '밤마다 사무실을 도는 <b>청소 반장 박미화</b>를 선택하세요. 무언가 봤을지도 몰라요.',
@@ -88,6 +96,7 @@ function buildSteps(G) {
     },
     {
       name: 'ask',
+      screen: 'interrogate',
       target: () => $('.chat-panel'),
       enter: () => prefill('혹시 오늘 밤 냉장고 근처에서 수상한 사람 보셨어요?'),
       title: '② 질문하기',
@@ -99,6 +108,7 @@ function buildSteps(G) {
     },
     {
       name: 'got-testimony',
+      screen: 'interrogate',
       target: () => $('#chat-messages'),
       title: '🎉 진술 단서 획득!',
       html: `청소 반장의 증언이 단서로 기록됐어요. 진술 속에 <b>사물함 번호</b>가 있었죠?<br>
@@ -107,6 +117,7 @@ function buildSteps(G) {
     },
     {
       name: 'back-scene',
+      screen: 'interrogate',
       target: () => gotoBtn('scene'),
       title: '③ 잠금 장치 풀기',
       html: '들은 번호로 신입 형사의 사물함을 열어 봅시다. <b>[🔍 사건 현장으로 가기]</b>를 누르세요.',
@@ -114,6 +125,7 @@ function buildSteps(G) {
     },
     {
       name: 'locker',
+      screen: 'scene',
       target: () => spot('rookie_locker'),
       title: '③ 잠긴 물건',
       html: '<b>🔐 표시</b>가 붙은 물건은 비밀번호나 퍼즐을 풀어야 열려요. <b>신입 형사의 사물함</b>을 클릭하세요.',
@@ -121,6 +133,7 @@ function buildSteps(G) {
     },
     {
       name: 'lock',
+      screen: 'scene',
       target: () => $('#lock-modal .lock-card'),
       title: '③ 비밀번호 입력',
       html: `청소 반장이 말한 <b>네 자리 번호</b>를 누르고 <b>[🔓 열어 보기]</b>를 누르세요. 틀려도 다시 할 수 있어요.<br>
@@ -130,6 +143,7 @@ function buildSteps(G) {
     },
     {
       name: 'clue2',
+      screen: 'scene',
       target: closeupCard,
       title: '🔥 결정적 증거!',
       html: '<b>[📥 사건 수첩에 보관]</b>이나 오른쪽 위 <b>✕</b>로 창을 닫으세요. 이제 이 증거를 용의자에게 들이밀어 봅시다.',
@@ -137,6 +151,7 @@ function buildSteps(G) {
     },
     {
       name: 'to-interro2',
+      screen: 'scene',
       target: () => gotoBtn('interrogate'),
       title: '④ 증거 제시',
       html: '<b>[💬 용의자 심문하러 가기]</b>를 누르세요.',
@@ -144,6 +159,7 @@ function buildSteps(G) {
     },
     {
       name: 'pick-rookie',
+      screen: 'interrogate',
       target: () => $('#interrogate-suspect-list li[data-id="rookie"]'),
       title: '④ 사물함 주인 부르기',
       html: '사물함 주인인 <b>신입 형사 나신입</b>을 선택하세요.',
@@ -151,6 +167,7 @@ function buildSteps(G) {
     },
     {
       name: 'pick-clue',
+      screen: 'interrogate',
       target: () => $('#interrogate-clue-list li[data-id="k04"]'),
       title: '④ 제시할 단서 고르기',
       html: `<b>제시할 단서</b> 목록에서 <b>사물함 속 포크와 휴지</b>를 고르세요.<br>
@@ -160,6 +177,7 @@ function buildSteps(G) {
     },
     {
       name: 'present',
+      screen: 'interrogate',
       target: () => $('.chat-panel'),
       enter: () => prefill('이 포크가 당신 사물함에서 나왔어요. 설명해 보시죠.'),
       title: '④ 증거 들이밀기',
@@ -256,6 +274,8 @@ export function startTutorial() {
 
   function enter(step, review) {
     entered = `${i}:${review}`;
+    // 이전/다음으로 오가면 설명만 바뀌고 게임 화면은 그대로여서, 단계가 가리키는 화면으로 함께 옮긴다.
+    if (step.screen && G.screen() !== step.screen) G.goto(step.screen);
     if (!review) step.enter?.();
     card.classList.toggle('is-review', review);
     card.querySelector('.coach-step').textContent = `STEP ${i + 1} / ${steps.length}${review ? ' · 다시 보기' : ''}`;
