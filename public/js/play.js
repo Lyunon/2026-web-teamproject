@@ -2354,6 +2354,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   $('btn-notes-close')?.addEventListener('click', closeNotes);
   notesModal.addEventListener('click', (e) => { if (e.target === notesModal) closeNotes(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && notesModal.classList.contains('open')) closeNotes(); });
+  // N 키로도 연다. 글자를 입력하는 중이거나 다른 창이 열려 있을 때는 건드리지 않는다.
+  // e.code 를 써서 한글 자판(ㅜ)에서도 같은 키로 동작한다.
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyN' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const el = e.target;
+    if (el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+    if (document.querySelector('.evidence-Popup-backdrop.open, .modal-backdrop.open')) return;
+    e.preventDefault();
+    openNotes();
+  });
   notesPopup.addEventListener('input', () => {
     notesMain.value = notesPopup.value;
     notesMain.dispatchEvent(new Event('input')); // 위의 저장 처리를 그대로 탄다
