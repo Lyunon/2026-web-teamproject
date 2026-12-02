@@ -1409,6 +1409,28 @@ document.addEventListener('DOMContentLoaded', async () => {
     return li;
   }
 
+  // 증거 카드: 현장에서 본 물건 그림 + 이름 + 발견 위치. 사건 수첩·심문실의 단서 목록에 쓴다.
+  function evidenceCard({ clue, selected, onClick, onInfo }) {
+    const li = document.createElement('li');
+    li.dataset.id = clue.id; // 수사 매뉴얼이 가리킬 항목을 찾을 때 쓴다
+    li.className = 'evidence-item';
+    const btn = mk('button', `selectable-item evidence-card${selected ? ' selected' : ''}`);
+    btn.type = 'button';
+    const art = mk('span', 'evidence-art');
+    art.innerHTML = OBJECT_SVG_LIBRARY[iconForClue(clue.id)] || OBJECT_SVG_LIBRARY.document;
+    art.setAttribute('aria-hidden', 'true');
+    btn.append(art, mk('strong', 'evidence-title', clue.title), mk('span', 'evidence-loc', `📍 ${clue.location}`));
+    btn.addEventListener('click', onClick);
+    li.appendChild(btn);
+    const info = mk('button', 'evidence-zoom', '🔍');
+    info.type = 'button';
+    info.title = `${clue.title} 내용 보기`;
+    info.setAttribute('aria-label', `${clue.title} 내용 보기`);
+    info.addEventListener('click', onInfo);
+    li.appendChild(info);
+    return li;
+  }
+
   // ---------- 현장 오브젝트 ----------
   function renderHotspots() {
     const container = $('dynamic-scene-hotspots');
@@ -1824,14 +1846,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     Array.from(unlockedClueIds).sort().forEach((cid) => {
       const c = allCluesMap[cid];
       if (!c) return;
-      list.appendChild(selectableItem({
-        icon: '📌', strong: c.title, sub: c.location,
-        onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id)),
+      list.appendChild(evidenceCard({
+        clue: c,
         onClick: (e) => {
           clearNotebookSelection();
           e.currentTarget.classList.add('selected');
           showDetailInNotebook(`확보 단서 · ${c.role || '일반'}`, c.title, `발견 위치: ${c.location}`, c.text);
         },
+        onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id)),
       }));
     });
     $('notebook-clue-count').textContent = `${unlockedClueIds.size}건`;
@@ -1890,6 +1912,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const list = $('interrogate-clue-list');
     list.innerHTML = '';
     const none = document.createElement('li');
+    none.className = 'evidence-none';
     const noneBtn = mk('button', `selectable-item${selectedClueIdForChat === '' ? ' selected' : ''}`);
     noneBtn.type = 'button';
     noneBtn.appendChild(mk('span', null, '💬 단서 없이 질문하기'));
@@ -1900,8 +1923,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     Array.from(unlockedClueIds).sort().forEach((cid) => {
       const c = allCluesMap[cid];
       if (!c) return;
-      list.appendChild(selectableItem({
-        icon: '📌', strong: c.title, sub: c.location, selected: selectedClueIdForChat === cid, id: cid,
+      list.appendChild(evidenceCard({
+        clue: c,
+        selected: selectedClueIdForChat === cid,
         onClick: () => selectClueForChat(cid),
         onInfo: () => openClueCloseupModal(c, false, iconForClue(c.id), 'interrogate'),
       }));
